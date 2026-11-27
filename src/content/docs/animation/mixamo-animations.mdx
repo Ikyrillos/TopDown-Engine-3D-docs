@@ -83,6 +83,10 @@ Adobe lets you use Mixamo characters and animations in your game without royalti
   <strong>Capture Slot (<code>assets/3.3/</code>):</strong> Add a screenshot of the Rig tab and the Animation tab settings for one movement clip. Do not publish the Mixamo files.
 </div>
 
+## Footstep sounds (optional)
+
+Add **Character Animation Feedbacks** to the Animator object and give **Walk Feedbacks** and **Run Feedbacks** an `MMF_Player` each. Then open a walk clip's **Animation** tab, expand **Events**, and add an event where each foot lands, with **Function** `WalkStep`. Use `RunStep` on run clips. In a blend tree, listen for steps that play twice.
+
 ## Verification check
 
 <Checkpoint

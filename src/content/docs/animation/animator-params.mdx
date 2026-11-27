@@ -26,7 +26,7 @@ The engine does not play your animation clips. It reports what the character is 
 
 ## How TopDown Engine Talks to Unity's Animator
 
-TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` / `Weapon` simply write named `Bool`, `Float` and `Int` parameters on the bound `Animator` as the game runs. Your Animator Controller decides which clips and transitions react to those parameters. Module 3.0 lists [what the engine writes](/animation/basics/#what-topdown-engine-writes).
+TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` / `Weapon` simply write named parameters, mostly `Bool`, `Float` and `Int`, on the bound `Animator` as the game runs. Health also fires `Damage` and `Death`, which are `Trigger`s. Your Animator Controller decides which clips and transitions react to those parameters. Module 3.0 lists [the common ones](/animation/basics/#what-topdown-engine-writes), and the reference has [every name](/reference/animation-helpers/#parameters-the-engine-writes).
 
 ## Steps
 
@@ -47,6 +47,10 @@ TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` /
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/3.1/</code>):</strong> Add a screenshot of your Animator Parameters panel alongside the <code>Weapon</code> Inspector's Animation Parameters Names foldout.
 </div>
+
+:::tip[Add the names with one button]
+Add **Character Animation Parameters Initializer** to the Animator object (**Add Component**, then search) and press its button. It adds up to 48 of the engine's parameters, including some you will not need. Run it on a plain Animator Controller, before you make an Override Controller: with an Override Controller assigned it fails. It does not correct a name that already has the wrong type. Afterwards, check the list for copies ending in a number, such as `Speed 0`. [More helpers](/reference/animation-helpers/).
+:::
 
 ## Verification Check
 

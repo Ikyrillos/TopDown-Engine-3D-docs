@@ -31,7 +31,7 @@ Once damage numbers flow reliably, `Health` gives you non-code controls for hit 
 - **Invincibility after a hit**: set on whatever deals the damage (`MeleeWeapon` or `DamageOnTouch` → **Invincibility Duration**), not on `Health`.
 - **Damage MMFeedbacks**: trigger hit flashes, scale punches, sparks, or sound effects whenever `CurrentHealth` drops.
 - **Knockback Multiplier**: `0` makes a heavy turret immovable; `1` applies full knockback; `0.5` halves pushback.
-- **Death Section**: controls disabling the collider immediately on death while waiting `DelayBeforeDestruction` seconds before destroying the object so death particles/animations finish.
+- **Death Section**: **Disable Collisions On Death** turns collisions off at once, and **Delay Before Destruction** sets how long the object stays before it is removed. A death clip also needs the model to stay visible (step 4).
 
 ## Steps
 
@@ -46,6 +46,7 @@ Once damage numbers flow reliably, `Health` gives you non-code controls for hit 
 4. Under **Death**:
    - Check **Disable Collisions On Death** so a dying enemy stops blocking projectiles or movement immediately.
    - Check **Destroy On Death** and set **Delay Before Destruction** (`0.2`s if playing a death feedback, `0`s for instant removal).
+   - To show a death clip, add a `Death` parameter of type `Trigger` to the Animator. If **Health → Model** is assigned, turn **Disable Model On Death** off, or the model is hidden the moment it dies. Set **Delay Before Destruction** to at least the clip's length.
 
 </Steps>
 

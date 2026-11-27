@@ -130,6 +130,10 @@ The hand stays free for the weapon's **Reload Time**, then returns.
 A weapon equipped from the inventory is identified by its **Item ID**, not its Weapon Name. If you made a `RifleItem` in module 6, set **Weapon ID** to `RifleItem`. A gun that must work both ways needs the Item ID and Weapon Name to be the same text.
 :::
 
+:::tip[Related helpers]
+A gun with its own moving parts can have its own Animator: turn **Add Animator** on in Weapon Model and set **Target Animator**. To free the hands during a roll or a strike, there is **Weapon IK Disabler**; do not combine it with Character Disable IK On Reload. See [animation helpers](/reference/animation-helpers/#hands-and-held-weapons).
+:::
+
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/4.3/</code>):</strong> Add a clip of the rifle held in both hands while strafing and reloading, with <code>LeftHandHandle</code> shown in the Scene view.
 </div>

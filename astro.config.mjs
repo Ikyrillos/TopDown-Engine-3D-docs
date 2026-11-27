@@ -93,6 +93,7 @@ export default defineConfig({
           items: [
             { label: 'Glossary', slug: 'reference/glossary' },
             { label: 'Values sheet', slug: 'reference/values' },
+            { label: 'Animation helpers', slug: 'reference/animation-helpers' },
           ],
         },
       ],

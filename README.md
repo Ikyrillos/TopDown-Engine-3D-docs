@@ -39,7 +39,7 @@ The output in `dist/` is a static site that needs no backend. Set `site` in `ast
 | 4 · Equip and grip | Hand socket, weapon switching, two-hand IK for long guns |
 | 5 · Damage | Damage and layers, health reactions, first hit check |
 | 6 · Inventory | Inventory setup, item pickers |
-| Reference | Glossary, printable values sheet |
+| Reference | Glossary, printable values sheet, animation helpers and parameters |
 
 The shortest path to a first melee hit is `0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3`. The route to an animated rifle is `2.3 → 3.3 → 3.4 → 4.3`.
 
@@ -51,7 +51,7 @@ Version 1 is 3D only. 2D, enemy AI, multiplayer, accounts, comments, a CMS and t
 astro.config.mjs           Site title, sidebar, fonts
 src/
   content/docs/            One .mdx file per module, grouped by category
-    reference/             Glossary and values sheet
+    reference/             Glossary, values sheet, animation helpers
   components/              Module header, checkpoint, quiz, prediction, calculators
     diagrams/              Diagrams used inside modules
   data/                    Recall questions, spot-the-mistake examples, weapon animation sets
