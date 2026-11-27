@@ -1,0 +1,64 @@
+---
+// The three things that happen separately when a character moves and attacks.
+const rows = [
+  {
+    label: 'Movement: where the character is',
+    tone: 'purple',
+    y: 28,
+    boxes: [
+      { title: 'Your input', sub: 'WASD' },
+      { title: 'Engine moves', sub: 'the logic root' },
+    ],
+  },
+  {
+    label: 'Pose: what the body looks like',
+    tone: 'blue',
+    y: 128,
+    boxes: [
+      { title: 'Parameters', sub: 'written by the engine' },
+      { title: 'Controller', sub: 'picks and mixes clips' },
+      { title: 'Avatar', sub: 'fits them to your rig' },
+      { title: 'IK', sub: 'adjusts the hands' },
+    ],
+  },
+  {
+    label: 'Damage: what gets hurt',
+    tone: 'amber',
+    y: 228,
+    boxes: [
+      { title: 'Weapon timers', sub: 'delay, then duration' },
+      { title: 'Damage area', sub: 'on, then off' },
+    ],
+  },
+];
+---
+
+<figure class="tde-diagram not-content">
+  <div class="tde-diagram-header">
+    <span class="tde-diagram-title">Three tracks that run side by side</span>
+    <span class="tde-diagram-tag">Melee attack shown</span>
+  </div>
+  <svg viewBox="0 0 640 300" role="img" aria-label="Movement: your input makes the engine move the logic root. Pose: parameters written by the engine drive the controller, which picks and mixes clips; the avatar fits them to your rig and IK adjusts the hands. Damage: weapon timers switch the damage area on and off.">
+    <defs>
+      <marker id="at-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tde-text-muted)" />
+      </marker>
+    </defs>
+    {rows.map((row) => (
+      <g>
+        <text x="10" y={row.y - 10} font-size="13" font-weight="700" fill={`var(--tde-${row.tone}-text)`} font-family="var(--sl-font)">{row.label}</text>
+        {row.boxes.map((b, i) => (
+          <g>
+            {i > 0 && <path d={`M ${i * 160 - 10} ${row.y + 28} L ${i * 160 + 5} ${row.y + 28}`} stroke="var(--tde-text-muted)" stroke-width="1.5" marker-end="url(#at-arrow)" />}
+            <rect x={i * 160 + 10} y={row.y} width="140" height="56" rx="8" fill={`var(--tde-${row.tone}-bg)`} stroke={`var(--tde-${row.tone}-border)`} stroke-width="1.5" />
+            <text x={i * 160 + 80} y={row.y + 24} text-anchor="middle" font-size="13" font-weight="700" fill="var(--tde-text)" font-family="var(--sl-font)">{b.title}</text>
+            <text x={i * 160 + 80} y={row.y + 43} text-anchor="middle" font-size="11.5" fill="var(--tde-text-muted)" font-family="var(--sl-font)">{b.sub}</text>
+          </g>
+        ))}
+      </g>
+    ))}
+  </svg>
+  <figcaption class="tde-diagram-caption">
+    A clip can look right while the movement or the damage is wrong. Find the broken track first.
+  </figcaption>
+</figure>

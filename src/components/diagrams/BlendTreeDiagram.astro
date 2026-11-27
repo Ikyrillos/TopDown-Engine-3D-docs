@@ -1,0 +1,48 @@
+---
+// Where each clip sits in the 2D blend tree, drawn to scale for Walk Speed 6 and Run Speed 16.
+const C = 200; // centre
+const R = 150; // pixels for a value of 1
+const walk = 6 / 16;
+const dirs: [number, number][] = [
+  [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1],
+];
+const at = (dir: [number, number], size: number) => {
+  const len = Math.hypot(...dir);
+  return { x: C + (dir[0] / len) * size * R, y: C - (dir[1] / len) * size * R };
+};
+---
+
+<figure class="tde-diagram not-content">
+  <div class="tde-diagram-header">
+    <span class="tde-diagram-title">Blend tree positions</span>
+    <span class="tde-diagram-tag">Walk Speed 6 · Run Speed 16</span>
+  </div>
+  <svg viewBox="0 0 640 400" role="img" aria-label="Idle sits at the centre, eight walk clips on a ring of radius 0.375, and eight run clips on a ring of radius 1.">
+    <g fill="none" stroke="var(--tde-border-strong)" stroke-dasharray="4 4">
+      <circle cx={C} cy={C} r={R} />
+      <circle cx={C} cy={C} r={walk * R} />
+    </g>
+    <g stroke="var(--tde-border)">
+      <line x1={C - R - 20} y1={C} x2={C + R + 20} y2={C} />
+      <line x1={C} y1={C - R - 20} x2={C} y2={C + R + 20} />
+    </g>
+    {dirs.map((d) => <circle cx={at(d, 1).x} cy={at(d, 1).y} r="7" fill="var(--tde-blue-text)" />)}
+    {dirs.map((d) => <circle cx={at(d, walk).x} cy={at(d, walk).y} r="6" fill="var(--tde-green-text)" />)}
+    <circle cx={C} cy={C} r="7" fill="var(--tde-amber-text)" />
+    <g font-family="var(--sl-font)" font-size="13" fill="var(--tde-text)">
+      <text x={C + 8} y={C - R - 10}>forward</text>
+      <text x={C + 8} y={C + R + 20}>backward</text>
+      <circle cx="400" cy="130" r="7" fill="var(--tde-amber-text)" />
+      <text x="416" y="135">Aiming idle at (0, 0)</text>
+      <circle cx="400" cy="165" r="6" fill="var(--tde-green-text)" />
+      <text x="416" y="170">Walk clips, 0.375 from centre</text>
+      <circle cx="400" cy="200" r="7" fill="var(--tde-blue-text)" />
+      <text x="416" y="205">Run clips, 1 from centre</text>
+      <text x="393" y="245" fill="var(--tde-text-muted)">X = lateral, Y = forward,</text>
+      <text x="393" y="263" fill="var(--tde-text-muted)">measured from where you aim.</text>
+    </g>
+  </svg>
+  <figcaption class="tde-diagram-caption">
+    A pack with four directions uses the same idea with only the points on the two axes.
+  </figcaption>
+</figure>

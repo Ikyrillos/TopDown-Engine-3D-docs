@@ -15,16 +15,29 @@ const sources: Record<string, [page: string, title: string]> = {
   '2.1': ['weapons.html', 'Weapons'],
   '2.2': ['weapons.html', 'Weapons'],
   '2.3': ['weapons.html', 'Weapons'],
+  '3.0': ['animations.html', 'Animations'],
   '3.1': ['animations.html', 'Animations'],
   '3.2': ['animations.html', 'Animations'],
+  '3.3': ['animations.html', 'Animations'],
+  '3.4': ['animations.html', 'Animations'],
   '4.1': ['weapons.html', 'Weapons'],
   '4.2': ['weapons.html', 'Weapons'],
+  '4.3': ['weapons.html', 'Weapons'],
   '5.1': ['health-damage.html', 'Health & Damage'],
   '5.2': ['health-damage.html', 'Health & Damage'],
   '5.3': ['health-damage.html', 'Health & Damage'],
   '6.1': ['inventory.html', 'Inventory'],
   '6.2': ['inventory.html', 'Inventory'],
 };
+
+const unity = 'https://docs.unity.com/en-us/engine/current/manual/';
+const unitySources: Record<string, [url: string, title: string]> = {
+  '3.0': [unity + 'animation-section/animation-mecanim/animation-animator-controller/animation-state-machines', 'Animation state machines'],
+  '3.3': [unity + 'assets-and-media/asset-types/models/importing/configuringthe-avatar', 'Importing a model with humanoid animations'],
+  '3.4': [unity + 'animation-section/animation-mecanim/animation-animator-controller/animation-state-machines/animation-layers', 'Animation Layers'],
+  '4.3': [unity + 'animation-section/animation-mecanim/avatar-creationand-setup/inverse-kinematics', 'Inverse Kinematics'],
+};
+const extra = unitySources[Astro.props.id];
 
 const entry = sources[Astro.props.id];
 if (!entry) throw new Error(`No source listed for module ${Astro.props.id}`);
@@ -35,6 +48,11 @@ const [page, title] = entry;
   <p>
     Read the official source: <a href={docs + page}>{title}</a> (More Mountains).
   </p>
+  {extra && (
+    <p>
+      For the Unity side: <a href={extra[0]}>{extra[1]}</a> (Unity Manual).
+    </p>
+  )}
   <p>
     Stuck? Check the words in the <a href="/reference/glossary/">glossary</a>, or ask through the{' '}
     <a href="https://topdown-engine.moremountains.com/topdown-engine-contact">TopDown Engine contact and FAQ page</a>.

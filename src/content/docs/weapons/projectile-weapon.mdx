@@ -243,6 +243,8 @@ On **Projectile Weapon**, turn **Magazine Based** on, then set **Magazine Size**
 
 On its own this gives unlimited reserve ammo. Limited ammo taken from an inventory needs a **Weapon Ammo** component and an ammo item, which this guide does not cover yet.
 
+To give the gun real animations and a two-handed grip, continue with [3.3 Choosing Mixamo Animations](/animation/mixamo-animations/).
+
 ## Common failures
 
 <Troubleshoot
@@ -285,7 +287,7 @@ On its own this gives unlimited reserve ammo. Limited ammo taken from an invento
     {
       symptom: "Bullets spawn somewhere other than Projectile Spawn Offset.",
       cause: "Projectile Spawn on Character Handle Weapon, Weapon Use Transform, or Spawn Transforms is set. Each one overrides the offset.",
-      fix: "Leave those empty while following this module."
+      fix: "Leave those empty while following this module. Module 4.3 sets Weapon Use Transform on purpose, to fire from the muzzle."
     },
     {
       symptom: "Your character disappears when a bullet hits something.",

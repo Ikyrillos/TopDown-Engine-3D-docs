@@ -58,8 +58,11 @@ export default defineConfig({
         {
           label: '3 · Animation',
           items: [
+            { label: '3.0 Animation Basics', slug: 'animation/basics' },
             { label: '3.1 Animator Parameters & Overrides', slug: 'animation/animator-params' },
             { label: '3.2 Attack Timing & Calculator', slug: 'animation/attack-timing' },
+            { label: '3.3 Choosing Mixamo Animations', slug: 'animation/mixamo-animations' },
+            { label: '3.4 Aimed Movement & Layers', slug: 'animation/aimed-movement' },
           ],
         },
         {
@@ -67,6 +70,7 @@ export default defineConfig({
           items: [
             { label: '4.1 Hand Socket & Grip Offset', slug: 'equip/hand-socket', attrs: firstHit },
             { label: '4.2 Runtime Equip & Switching', slug: 'equip/switching' },
+            { label: '4.3 Two-Hand IK for Long Guns', slug: 'equip/two-hand-ik' },
           ],
         },
         {

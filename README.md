@@ -24,7 +24,7 @@ Then open the address printed in the terminal.
 | `npm run dev` | Starts the local development server |
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site |
-| `npm test` | Checks the quiz rules, the firing-range timing model, the wording, and the mistake examples |
+| `npm test` | Checks the quiz rules, the firing-range timing model, the wording, the mistake examples, and the weapon animation sets |
 
 The output in `dist/` is a static site that needs no backend. Set `site` in `astro.config.mjs` before deploying if you want a sitemap.
 
@@ -35,13 +35,13 @@ The output in `dist/` is a static site that needs no backend. Set `site` in `ast
 | 0 · Start here | Test scene, project versions and layers |
 | 1 · Character | Logic root and Model, spawning, abilities, target dummy |
 | 2 · Weapons | Weapon anatomy, melee weapon, projectile weapons |
-| 3 · Animation | Animator parameters, attack timing |
-| 4 · Equip and grip | Hand socket, weapon switching |
+| 3 · Animation | Animation basics, Animator parameters, attack timing, choosing Mixamo animations, aimed movement and layers |
+| 4 · Equip and grip | Hand socket, weapon switching, two-hand IK for long guns |
 | 5 · Damage | Damage and layers, health reactions, first hit check |
 | 6 · Inventory | Inventory setup, item pickers |
 | Reference | Glossary, printable values sheet |
 
-The shortest path to a first melee hit is `0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3`.
+The shortest path to a first melee hit is `0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3`. The route to an animated rifle is `2.3 → 3.3 → 3.4 → 4.3`.
 
 Version 1 is 3D only. 2D, enemy AI, multiplayer, accounts, comments, a CMS and translations are out of scope.
 
@@ -54,7 +54,7 @@ src/
     reference/             Glossary and values sheet
   components/              Module header, checkpoint, quiz, prediction, calculators
     diagrams/              Diagrams used inside modules
-  data/                    Recall questions and spot-the-mistake examples
+  data/                    Recall questions, spot-the-mistake examples, weapon animation sets
   lib/                     Firing-range timing model, isometric drawing helpers
   styles/custom.css        Theme, layout and print styles
   assets/                  Screenshots and clips, grouped by module id
@@ -94,6 +94,10 @@ Only ask about, or predict, behaviour you have checked in the engine scripts or 
 ### Spot the mistake
 
 Examples live in `src/data/mistakes.ts`. Each has exactly one wrong value, a reason for every row, and no highlighting that gives the answer away. Place them after the correct steps, never before: a reader needs to know the right version first.
+
+### Mixamo animation sets
+
+The weapon picker in module 3.3 reads `src/data/animationSets.ts`. Give a clip a `name` only if you have confirmed the exact Mixamo name; otherwise give a `search` term. The current names come from public listings of the library, so check them on mixamo.com when you test module 3.3. Never commit downloaded Mixamo files to a public repository.
 
 ### Progress saved in the browser
 

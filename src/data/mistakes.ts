@@ -60,6 +60,28 @@ export const mistakes: Record<string, Mistake[]> = {
       ],
     },
   ],
+  '3.4': [
+    {
+      symptom: 'The legs strafe correctly, but the arms never move when you fire.',
+      rows: [
+        { component: 'Animator parameter', name: 'Shoot', value: 'Bool', why: 'This is the type the engine’s own rifle demo uses.' },
+        { component: 'Projectile Weapon', name: 'Single Use Animation Parameter', value: 'Fire', wrong: true, why: 'The weapon updates a parameter called Fire, so Shoot is never set. Type Shoot here.' },
+        { component: 'UpperBody layer', name: 'Weight', value: '1', why: 'The layer is fully applied.' },
+        { component: 'UpperBody layer', name: 'Blending', value: 'Override', why: 'This is how the arms replace the pose below.' },
+      ],
+    },
+  ],
+  '4.3': [
+    {
+      symptom: 'The rifle fires, but no gun appears in the hand and nothing is logged.',
+      rows: [
+        { component: 'Weapon Model', name: 'Target Model', value: 'Gun', why: 'This is the object the component shows and hides.' },
+        { component: 'Weapon Model', name: 'Use IK', value: 'true', why: 'This controls the left hand, not whether the gun is shown.' },
+        { component: 'Weapon IK', name: 'Attach Right Hand', value: 'false', why: 'The clip places the right hand, as intended.' },
+        { component: 'Weapon Model', name: 'Weapon ID', value: 'RifleModel', wrong: true, why: 'The weapon is named BasicRifleWeapon, so this component is never matched. Use that text.' },
+      ],
+    },
+  ],
   '4.1': [
     {
       symptom: 'The sword appears at the character’s root and keeps facing one way when you turn.',

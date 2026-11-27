@@ -1,0 +1,132 @@
+---
+title: 3.3 Choosing Mixamo Animations
+description: Pick the right Mixamo animations for rifles, pistols, shotguns and swords, download them with the right settings, and import them into Unity as Humanoid clips.
+---
+
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import AnimationPicker from '../../../components/AnimationPicker.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="3.3"
+  goal="Choose one matching set of Mixamo animations for your weapon and import it so it plays on your character."
+  needs={[
+    { id: '3.1', label: 'Animator Parameters & Overrides', href: '/animation/animator-params/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Pack and clip names on this page were checked against public listings of the Mixamo library, not against mixamo.com itself, and Mixamo can rename them. The import steps have **not** been run in the Unity Editor yet.
+
+## The idea
+
+A weapon needs a **set** of clips: stand, move, attack, reload. Clips from one set hold the weapon the same way, so the gun stays in the hands when they blend. Clips mixed from different sets make the hands jump.
+
+Choose by weapon shape, not by weapon name. An SMG, a rifle and a shotgun are all long guns held with two hands, so they can share one set.
+
+## Pick your weapon
+
+<AnimationPicker />
+
+## What matters in a top-down view
+
+- **The direction of movement.** You walk one way while aiming another, so you need sideways and backward clips. Four directions work; eight look smoother.
+- **The outline from above.** Arms and gun position read clearly. Finger poses and small head movements do not.
+- **A short, snappy fire clip.** A long one is still playing when the next shot leaves.
+
+Leave crouch, prone and death clips for later unless your game uses them. The movement packs are for moving, so expect to download fire and reload clips one at a time.
+
+:::note[Licence]
+Adobe lets you use Mixamo characters and animations in your game without royalties. Do not share the downloaded files themselves, for example in a public repository. Read the current terms in [Adobe's Mixamo FAQ](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) before release.
+:::
+
+## Download from Mixamo
+
+<Steps>
+
+1. Sign in at [mixamo.com](https://www.mixamo.com) and pick **one character**, for example `Y Bot`. Keep it selected for every download, so all files share one skeleton.
+
+2. Download the character itself first: **Format** `FBX for Unity`, **Skin** `With Skin`, in a T-pose.
+
+3. For each clip in your set, preview it, then tick **In Place** if the clip offers it. Without it, the clip carries the character forward.
+
+4. Download each clip with **Format** `FBX for Unity` and **Skin** `Without Skin`.
+
+5. Put everything in `Assets/_Guide/Animations/Rifle/` (one folder per set).
+
+</Steps>
+
+## Import into Unity
+
+<Steps>
+
+1. Select the character file. On the **Rig** tab set **Animation Type** `Humanoid` and **Avatar Definition** `Create From This Model`, then **Apply**. Two-hand IK in module 4.3 only works with a Humanoid.
+
+2. Select all the clip files. Set **Animation Type** `Humanoid`, **Avatar Definition** `Copy From Other Avatar`, and **Source** to the character's avatar.
+
+3. On the **Animation** tab of each file, give the clip a clear name such as `Rifle_RunForward`.
+
+4. Set **Loop Time** on for idle and movement clips. Leave it off for fire, reload and throw.
+
+5. For movement clips, tick **Bake Into Pose** under **Root Transform Rotation** and **Root Transform Position (Y)**. Leave it **unticked** for **Root Transform Position (XZ)**. With **Apply Root Motion** off (module 3.1), any travel left in the clip is then ignored, and the engine alone moves your character.
+
+6. Replace the visuals under your character's `Model` with the Mixamo character. Keep the `Animator` where Unity puts it, on the character you just added, and remove any other `Animator` on `Model`. Give it your Animator Controller, turn **Apply Root Motion** off, and drag that object into **Character → Character Animator**.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/3.3/</code>):</strong> Add a screenshot of the Rig tab and the Animation tab settings for one movement clip. Do not publish the Mixamo files.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="3.3"
+  checks={[
+    "Every clip in the set was downloaded with the same character selected.",
+    "The character and all clips are Humanoid, and the clips copy the character's avatar.",
+    "Movement clips loop; fire and reload clips do not.",
+    "In the clip preview, a movement clip plays without the character drifting away or snapping back."
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The character is bent, twisted or lies on the floor when a clip plays.",
+      cause: "The clip is still Generic, or its avatar does not come from the same skeleton.",
+      fix: "Set the clip to Humanoid and copy the avatar of the character you downloaded it with."
+    },
+    {
+      symptom: "The character drifts forward during a walk, then jumps back.",
+      cause: "The clip was downloaded without In Place and its travel is baked into the pose.",
+      fix: "Untick Bake Into Pose for Root Transform Position (XZ), or download the clip again with In Place."
+    },
+    {
+      symptom: "The hands jump apart when going from walking to shooting.",
+      cause: "The two clips come from different sets that hold the weapon differently.",
+      fix: "Take the clips from one set. Module 4.3 pins the left hand to the gun."
+    },
+    {
+      symptom: "A walk plays once and then freezes.",
+      cause: "Loop Time is off.",
+      fix: "Turn Loop Time on for that clip and apply."
+    }
+  ]}
+/>
+
+<Sources id="3.3" />
+
+<NextModule
+  id="3.4"
+  title="Aimed Movement & Weapon Layers"
+  href="/animation/aimed-movement/"
+  summary="Make the legs walk one way while the character aims another, and play fire and reload on the upper body."
+/>

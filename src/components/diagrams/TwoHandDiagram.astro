@@ -1,0 +1,47 @@
+---
+// Who positions what in a two-handed grip: the clip, the gun model, IK, and the unseen weapon.
+const boxes = [
+  { x: 20, y: 40, title: 'Mixamo rifle clip', sub: 'poses both arms', tone: 'blue' },
+  { x: 240, y: 40, title: 'Right hand bone', sub: 'follows the clip', tone: 'blue' },
+  { x: 460, y: 40, title: 'Gun model', sub: 'child of that bone', tone: 'green' },
+  { x: 460, y: 170, title: 'LeftHandHandle', sub: 'child of the gun', tone: 'green' },
+  { x: 240, y: 170, title: 'Left hand', sub: 'moved there by IK', tone: 'amber' },
+  { x: 20, y: 300, title: 'Hand socket', sub: 'under Model', tone: 'purple' },
+  { x: 240, y: 300, title: 'BasicRifleWeapon', sub: 'fire rate, ammo, damage', tone: 'purple' },
+  { x: 460, y: 300, title: 'Muzzle', sub: 'bullets start here', tone: 'green' },
+];
+---
+
+<figure class="tde-diagram not-content">
+  <div class="tde-diagram-header">
+    <span class="tde-diagram-title">Two-handed grip: who places what</span>
+    <span class="tde-diagram-tag">Right hand from the clip, left hand from IK</span>
+  </div>
+  <svg viewBox="0 0 640 380" role="img" aria-label="The clip moves the right hand, which carries the gun. IK moves the left hand to a handle on the gun. The weapon itself sits unseen at the hand socket and fires from the gun's muzzle.">
+    <defs>
+      <marker id="th-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tde-text-muted)" />
+      </marker>
+    </defs>
+    <g stroke="var(--tde-text-muted)" stroke-width="1.5" fill="none" marker-end="url(#th-arrow)">
+      <path d="M 180 70 L 234 70" />
+      <path d="M 400 70 L 454 70" />
+      <path d="M 540 100 L 540 164" />
+      <path d="M 460 200 L 406 200" />
+      <path d="M 180 330 L 234 330" />
+      <path d="M 400 330 L 454 330" />
+      <path d="M 620 70 L 632 70 L 632 330 L 626 330" stroke-dasharray="4 3" />
+    </g>
+    {boxes.map((b) => (
+      <g>
+        <rect x={b.x} y={b.y} width="160" height="60" rx="8" fill={`var(--tde-${b.tone}-bg)`} stroke={`var(--tde-${b.tone}-border)`} stroke-width="1.5" />
+        <text x={b.x + 80} y={b.y + 26} text-anchor="middle" font-size="13" font-weight="700" fill="var(--tde-text)" font-family="var(--sl-font)">{b.title}</text>
+        <text x={b.x + 80} y={b.y + 45} text-anchor="middle" font-size="11.5" fill="var(--tde-text-muted)" font-family="var(--sl-font)">{b.sub}</text>
+      </g>
+    ))}
+    <text x="20" y="282" font-size="12" fill="var(--tde-text-muted)" font-family="var(--sl-font)">The weapon object has no mesh of its own:</text>
+  </svg>
+  <figcaption class="tde-diagram-caption">
+    The dashed line shows that the muzzle is a child of the gun model, even though the weapon fires from it.
+  </figcaption>
+</figure>

@@ -9,7 +9,7 @@
     <span class="tde-diagram-tag" data-lp-status>Click any module node to jump directly</span>
   </div>
 
-  <svg viewBox="0 0 920 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Learning path dependency graph from 0.1 Test Scene to 5.3 First Hit Check and 6.2 Pickers">
+  <svg viewBox="0 0 920 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Learning path dependency graph from 0.1 Test Scene to 5.3 First Hit Check and 6.2 Pickers">
     <defs>
       <marker id="lp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tde-border-strong)" />
@@ -112,10 +112,10 @@
         <circle class="lp-done-dot" cx="509" cy="183" r="4.5" fill="var(--tde-green-text)" opacity="0" />
       </a>
 
-      <a class="lp-node" href="/animation/animator-params/" data-lp-id="3.1">
+      <a class="lp-node" href="/animation/basics/" data-lp-id="3.1">
         <rect x="575" y="172" width="130" height="52" rx="8" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border-strong)" stroke-width="1.5" />
-        <text x="587" y="192" font-size="11" font-weight="700" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">3.1 · ANIMATION</text>
-        <text x="587" y="210" font-size="12" font-weight="600" fill="var(--tde-text)" font-family="var(--sl-font)">Animator Params</text>
+        <text x="587" y="192" font-size="11" font-weight="700" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">3.0–3.1 · ANIM</text>
+        <text x="587" y="210" font-size="12" font-weight="600" fill="var(--tde-text)" font-family="var(--sl-font)">Basics &amp; Params</text>
         <circle class="lp-done-dot" cx="694" cy="183" r="4.5" fill="var(--tde-green-text)" opacity="0" />
       </a>
 
@@ -195,6 +195,31 @@
         <circle class="lp-done-dot" cx="889" cy="375" r="4.5" fill="var(--tde-green-text)" opacity="0" />
       </a>
     </g>
+
+    <!-- ROW 5: Guns: animations and two-hand grip -->
+    <g class="lp-extra">
+      <path d="M 250 416 L 250 482 L 385 482" stroke="var(--tde-border-strong)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#lp-arrow)" />
+      <path d="M 520 482 L 570 482" stroke="var(--tde-border-strong)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#lp-arrow)" />
+      <path d="M 705 482 L 755 482" stroke="var(--tde-border-strong)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#lp-arrow)" />
+      <a class="lp-node" href="/animation/mixamo-animations/" data-lp-id="3.3">
+        <rect x="390" y="456" width="130" height="52" rx="8" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border-strong)" stroke-width="1.5" />
+        <text x="402" y="476" font-size="11" font-weight="700" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">3.3 · ANIMATION</text>
+        <text x="402" y="494" font-size="12" font-weight="600" fill="var(--tde-text)" font-family="var(--sl-font)">Mixamo Clips</text>
+        <circle class="lp-done-dot" cx="509" cy="467" r="4.5" fill="var(--tde-green-text)" opacity="0" />
+      </a>
+      <a class="lp-node" href="/animation/aimed-movement/" data-lp-id="3.4">
+        <rect x="575" y="456" width="130" height="52" rx="8" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border-strong)" stroke-width="1.5" />
+        <text x="587" y="476" font-size="11" font-weight="700" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">3.4 · ANIMATION</text>
+        <text x="587" y="494" font-size="12" font-weight="600" fill="var(--tde-text)" font-family="var(--sl-font)">Aimed Movement</text>
+        <circle class="lp-done-dot" cx="694" cy="467" r="4.5" fill="var(--tde-green-text)" opacity="0" />
+      </a>
+      <a class="lp-node" href="/equip/two-hand-ik/" data-lp-id="4.3">
+        <rect x="760" y="456" width="140" height="52" rx="8" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border-strong)" stroke-width="1.5" />
+        <text x="772" y="476" font-size="11" font-weight="700" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">4.3 · EQUIP</text>
+        <text x="772" y="494" font-size="12" font-weight="600" fill="var(--tde-text)" font-family="var(--sl-font)">Two-Hand IK</text>
+        <circle class="lp-done-dot" cx="889" cy="467" r="4.5" fill="var(--tde-green-text)" opacity="0" />
+      </a>
+    </g>
   </svg>
 
   <div class="tde-ctrl-bar">
@@ -210,7 +235,7 @@
   </div>
 
   <figcaption class="tde-diagram-caption">
-    Follow the solid purple chain (<code>0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3</code>) to reach your first working melee kill as fast as possible, then branch into animations, projectiles, and inventory.
+    Follow the solid purple chain (<code>0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3</code>) to reach your first working melee kill as fast as possible, then branch into animations, projectiles, and inventory. The bottom row is the route to animated guns.
   </figcaption>
 </figure>
 

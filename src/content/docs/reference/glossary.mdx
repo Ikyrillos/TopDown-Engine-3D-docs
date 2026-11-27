@@ -24,6 +24,15 @@ Every module uses these words, and only these words, for these things. Names in 
 - **Active Duration**: Seconds the damage area stays on.
 - **Time Between Uses**: Seconds the weapon waits after one use before the next. By default, releasing the button cancels this wait; this guide turns **Time Between Uses Release Interruption** off. The Dash ability has its own Inspector section called **Cooldown**, and that name is used only for it. *Not: cooldown.*
 
+## Animation and grip
+
+- **Blend tree**: An Animator state that mixes several clips according to parameter values.
+- **Avatar Mask**: An asset that limits an Animator layer to some body parts.
+- **Humanoid**: Unity's rig type for two-armed, two-legged characters. Retargeting and hand IK need it.
+- **IK**: Inverse kinematics. You give the hand a target and Unity bends the arm to reach it.
+- **Hand handle**: An empty object on a gun that marks where IK puts a hand. Named `LeftHandHandle` in this guide.
+- **Gun model**: The visible gun parented to the right hand bone. It carries the engine's **Weapon Model** component. It is not the `WeaponModel` cube inside a weapon prefab.
+
 ## Damage
 
 - **Health**: The component that stores hit points and decides what happens at zero.

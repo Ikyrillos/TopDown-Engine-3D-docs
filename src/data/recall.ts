@@ -29,11 +29,57 @@ export const moduleLinks: Record<string, string> = {
   '1.4': '/character/dummy/',
   '2.1': '/weapons/weapon-anatomy/',
   '2.2': '/weapons/melee-weapon/',
+  '3.1': '/animation/animator-params/',
+  '3.3': '/animation/mixamo-animations/',
   '4.1': '/equip/hand-socket/',
   '5.1': '/damage/damage-on-touch/',
 };
 
 export const recall: Record<string, Question[]> = {
+  '3.4': [
+    {
+      from: '3.1',
+      prompt: 'How should Apply Root Motion be set for your character?',
+      answer: 1,
+      options: [
+        { text: 'Always switched on', why: 'The clip would then move the visuals away from the collider.' },
+        { text: 'Always switched off', why: 'The engine alone moves the character.' },
+        { text: 'On while walking', why: 'Walking is moved by the controller, not by the clip.' },
+      ],
+    },
+    {
+      from: '3.3',
+      prompt: 'Why take every clip for one weapon from one set?',
+      answer: 2,
+      options: [
+        { text: 'Unity refuses mixed sets', why: 'Unity will happily blend any two Humanoid clips.' },
+        { text: 'The licence demands it', why: 'The licence does not care which clips you combine.' },
+        { text: 'Their grips then match', why: 'Different sets hold the weapon differently, so hands jump.' },
+      ],
+    },
+  ],
+  '4.3': [
+    {
+      from: '3.3',
+      prompt: 'Which rig type must your character use for hand IK?',
+      answer: 0,
+      options: [
+        { text: 'Humanoid with avatar', why: 'Unity supports hand IK only on Humanoid avatars.' },
+        { text: 'Generic with skeleton', why: 'Generic rigs have no hand goals to move.' },
+        { text: 'Legacy with clips', why: 'Legacy animation does not run an Animator at all.' },
+      ],
+    },
+    {
+      from: '4.1',
+      prompt: 'Which object holds the weapon that Initial Weapon creates?',
+      answer: 1,
+      options: [
+        { text: 'The root object', why: 'That only happens when Weapon Attachment is left empty.' },
+        { text: 'The hand socket', why: 'The weapon is placed under WeaponAttachment.' },
+        { text: 'The hand bone', why: 'Only the gun model you add in this module goes there.' },
+      ],
+    },
+  ],
   '1.1': [
     {
       from: '0.1',

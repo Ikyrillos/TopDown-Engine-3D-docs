@@ -10,8 +10,8 @@ const glossary = readFileSync(join(src, 'content/docs/reference/glossary.mdx'), 
 const banned = [...glossary.matchAll(/\*Not: ([^*]+?)\.\*/g)].flatMap((m) => m[1].split(',').map((w) => w.trim()));
 assert.ok(banned.length >= 8, 'no banned words found in the glossary');
 
-// Inspector section names that happen to contain a banned word, as explained in the glossary
-const allowed = ['**Cooldown**'];
+// Names from Unity or Mixamo that happen to contain a banned word
+const allowed = ['**Cooldown**', '**Skin** `With Skin`', '**Skin** `Without Skin`'];
 
 const files = readdirSync(src, { recursive: true })
   .map(String)

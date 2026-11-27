@@ -1,0 +1,148 @@
+---
+// Choose a weapon, see what to download. All sets are in the page, so it still reads without JavaScript.
+import { animationSets } from '../data/animationSets';
+---
+
+<div class="tde-picker not-content" data-tde-picker>
+  <div class="tde-picker-tabs" role="group" aria-label="Choose a weapon type">
+    {animationSets.map((set, i) => (
+      <button type="button" class="tde-ctrl-btn" class:list={{ 'is-active': i === 0 }} aria-pressed={i === 0 ? 'true' : 'false'} data-set={set.id}>
+        {set.label}
+      </button>
+    ))}
+  </div>
+
+  {animationSets.map((set) => (
+    <section class="tde-picker-panel" data-panel={set.id} aria-label={set.label}>
+      <h3>{set.label}</h3>
+      <dl>
+        <dt>Pack</dt>
+        <dd>
+          {set.packs.map((pack, i) => (
+            <>{i > 0 && ' or '}<code>{pack}</code></>
+          ))}
+        </dd>
+        <dt>Weapon Animation ID</dt>
+        <dd><code>{set.animationId}</code></dd>
+        <dt>IK</dt>
+        <dd>{set.ik}</dd>
+      </dl>
+      <table>
+        <thead>
+          <tr><th scope="col">Job</th><th scope="col">Clip</th></tr>
+        </thead>
+        <tbody>
+          {set.clips.map((clip) => (
+            <tr>
+              <th scope="row">{clip.role}</th>
+              <td>{clip.name ? <code>{clip.name}</code> : <span class="tde-picker-search">Search: {clip.search}</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{set.note}</p>
+    </section>
+  ))}
+</div>
+
+<script>
+  function initPickers() {
+    document.querySelectorAll<HTMLElement>('[data-tde-picker]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-set]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+
+      function show(id: string) {
+        buttons.forEach((b) => {
+          const active = b.dataset.set === id;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+      }
+
+      buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.set!)));
+      show(buttons[0].dataset.set!);
+    });
+  }
+
+  initPickers();
+  document.addEventListener('astro:page-load', initPickers);
+</script>
+
+<style>
+  .tde-picker {
+    margin: 1.5rem 0;
+    padding: 1rem 1.15rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.75rem;
+  }
+
+  .tde-picker-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tde-picker-panel h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.05rem;
+    color: var(--tde-text);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  dt {
+    font-weight: 700;
+    color: var(--tde-text);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 0.4rem 0.5rem;
+    border-top: 1px solid var(--tde-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tbody th {
+    font-weight: 600;
+    color: var(--tde-text);
+    width: 40%;
+  }
+
+  code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  .tde-picker-search {
+    color: var(--tde-text-muted);
+  }
+
+  .tde-picker-panel p {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: var(--tde-text-muted);
+  }
+</style>

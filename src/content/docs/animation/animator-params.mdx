@@ -12,7 +12,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="3.1"
-  goal="Bind your Model's Animator to Character so locomotion and weapon use drive Unity Animator parameters automatically."
+  goal="Bind your character model's Animator to Character so locomotion and weapon use drive Unity Animator parameters automatically."
   needs={[
     { id: '1.3', label: 'Movement & Abilities', href: '/character/abilities/' },
   ]}
@@ -26,14 +26,14 @@ The engine does not play your animation clips. It reports what the character is 
 
 ## How TopDown Engine Talks to Unity's Animator
 
-TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` / `Weapon` simply update named `bool`, `float`, and `trigger` parameters on the bound `Animator` every frame. Your Animator Controller decides which clips and transitions react to those parameters.
+TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` / `Weapon` simply write named `Bool`, `Float` and `Int` parameters on the bound `Animator` as the game runs. Your Animator Controller decides which clips and transitions react to those parameters. Module 3.0 lists [what the engine writes](/animation/basics/#what-topdown-engine-writes).
 
 ## Steps
 
 <Steps>
 
-1. Ensure your `Animator` component sits on the child `Model` (not the `PlayerCharacter` logic root).
-2. Select `PlayerCharacter` root → `Character` Inspector → **Character Animator**: drag `Model`'s `Animator` into the slot (or enable auto-grab if nested).
+1. Ensure your `Animator` component sits on `Model`, or on the character under it, never on the `PlayerCharacter` logic root.
+2. Select `PlayerCharacter` root → `Character` Inspector → **Character Animator**: drag that `Animator` into the slot (or enable auto-grab if nested).
 3. Create (or duplicate and override via **Animator Override Controller**) an `AnimatorController` with standard TDE parameters you actually use:
    - `Idle` (`Bool`)
    - `Walking` (`Bool`)
@@ -53,8 +53,8 @@ TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` /
 <Checkpoint
   moduleId="3.1"
   checks={[
-    "Animator sits on the Model child with Apply Root Motion unchecked.",
-    "Character → Character Animator references the Model's Animator.",
+    "Animator sits on Model or the character under it, with Apply Root Motion unchecked.",
+    "Character → Character Animator references that Animator.",
     "Parameter names in the Animator Controller match exact spelling and type in TDE Inspectors."
   ]}
 />

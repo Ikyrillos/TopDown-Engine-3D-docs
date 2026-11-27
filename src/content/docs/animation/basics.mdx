@@ -1,0 +1,238 @@
+---
+title: 3.0 Animation Basics
+description: Eight animation ideas for TopDown Engine characters, each with an everyday comparison, and the Animator parameters the engine writes for you.
+---
+
+import Predict from '../../../components/Predict.astro';
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import AnimationTracksDiagram from '../../../components/diagrams/AnimationTracksDiagram.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="3.0"
+  goal="Understand the few animation ideas the rest of this guide builds on, see how TopDown Engine plugs into them, and know which one to check when something looks wrong."
+  needs={[
+    { id: '1.3', label: 'Movement & Abilities', href: '/character/abilities/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+## The idea
+
+Moving, looking and hurting are three separate jobs. The engine moves your character, Unity's **Animator** poses the body, and the weapon decides when damage happens. They only look like one action when you line them up.
+
+<AnimationTracksDiagram />
+
+## Eight ideas
+
+Each one has a comparison to help you remember it. No comparison is perfect, so each also says where it stops being true.
+
+### 1. Parameters are notes on a whiteboard
+
+The engine writes facts such as "Walking: yes" or "Speed: how fast I am moving". Your **Animator Controller** reads them and decides what to play. The engine does not choose the clip.
+
+**Where that stops being true:** a person would guess what `walking` means when expecting `Walking`. Unity does not: the name must match exactly, and so should the type.
+
+**In TopDown Engine:** the character, its abilities and the weapon all write on the board. See [what the engine writes](#what-topdown-engine-writes). Build on it in [3.1](/animation/animator-params/).
+
+### 2. States and transitions are a playlist with rules
+
+A **state** is the track playing now. A **transition** is the crossfade to another track, and its **condition** says when to start. **Has Exit Time** means "first let this track reach a set point".
+
+**Where that stops being true:** a player has one track list. An Animator can run several at once, one per layer.
+
+**In TopDown Engine:** your conditions test what the engine wrote, such as `Walking` is true, or `WeaponEquippedID` **Equals** `1`. Build on it in [3.1](/animation/animator-params/), and try it below.
+
+### 3. A blend tree is mixing paint
+
+Halfway between the walk value and the run value, you get half walk and half run. Two values, forward and sideways, let it mix directions too.
+
+**Where that stops being true:** any two paints mix. Two clips only mix well if they hold the body in a similar way, so take them from one set.
+
+**In TopDown Engine:** the two values can be `RemappedForwardSpeedNormalized` and `RemappedLateralSpeedNormalized`, which compare your movement with where the character faces. That is your aim once **Rotation Mode** is `Both` (module 3.4). Build on it in [3.3](/animation/mixamo-animations/) and [3.4](/animation/aimed-movement/).
+
+### 4. A layer is a clear sheet over a drawing
+
+The base drawing walks. On a clear sheet above it you repaint only the arms, and the legs show through. The **Avatar Mask** says which body parts the sheet may cover, and the layer's **Weight** is how solid the paint is. This describes an `Override` layer, the kind this guide uses.
+
+**Where that stops being true:** an artist would smooth the join at the waist. A mask cuts by body part, so check how the torso looks.
+
+**In TopDown Engine:** the legs follow the movement parameters while the sheet above waits for the weapon's `Shoot` or `Reload`. Build on it in [3.4](/animation/aimed-movement/).
+
+### 5. A Humanoid avatar lets you reuse sheet music
+
+A tune written once can be played on another instrument. A **Humanoid** clip can likewise play on another Humanoid character with different bones underneath.
+
+**Where that stops being true:** bodies differ. With longer or shorter arms, the same clip puts the hands in slightly different places.
+
+**In TopDown Engine:** no parameter is involved. You set this when you import the clips, then assign the Animator to **Character → Character Animator**. Build on it in [3.3](/animation/mixamo-animations/).
+
+### 6. An in-place clip is walking on a treadmill
+
+The legs step but the body stays put. The engine carries the character across the floor, which is why **Apply Root Motion** stays off. A clip that travels by itself is trying to do the engine's job.
+
+**Where that stops being true:** a treadmill belt matches your steps by itself. Here nothing does: if the stride and the movement speed disagree, the feet slide.
+
+**In TopDown Engine:** `TopDownController3D` moves the logic root. The parameters only tell the Animator how that movement is going. Build on it in [3.3](/animation/mixamo-animations/) and [3.4](/animation/aimed-movement/).
+
+### 7. IK is holding a door handle
+
+A normal clip turns the shoulder, then the elbow, and the hand ends up wherever that leads. **IK** works backwards: you say where the hand goes, and Unity bends the arm to get it there. This keeps a left hand on a rifle.
+
+**Where that stops being true:** you would step closer to a handle you cannot reach. IK only moves the arm, so the hand stops short, and the elbow may bend oddly.
+
+**In TopDown Engine:** you set this up with the **Weapon IK** component and a handle on the gun, not with a parameter. Build on it in [4.3](/equip/two-hand-ik/).
+
+### 8. Damage timing is dubbing a film
+
+The punch sound is added on its own track and lined up with the picture. This guide's melee damage is the same: timers on the weapon switch the **Damage area** on and off, beside the swing clip.
+
+**Where that stops being true:** a finished film stays in sync. Change the clip or its speed and you must set the timers again.
+
+**In TopDown Engine:** the weapon's parameter tells the Animator that a swing started. **Initial Delay** and **Active Duration** decide when it hurts. Build on it in [3.2](/animation/attack-timing/).
+
+## What TopDown Engine writes
+
+The engine writes values; it does not make the parameters. You add the ones you need to your Animator Controller, with the same name and type.
+
+### Names the engine has already chosen
+
+Spell these exactly. You cannot rename them in the Inspector.
+
+| Parameter | Type | What it says | Written by |
+| --- | --- | --- | --- |
+| `Idle` | Bool | Standing still | Character, Character Movement |
+| `Walking` | Bool | Walking. It is off while running | Character Movement |
+| `Running` | Bool | Running | Character Run |
+| `Speed` | Float | How fast the character is moving | Character Movement |
+| `Alive` | Bool | Not dead | Character |
+| `WeaponEquipped` | Bool | Holding a weapon | Character Handle Weapon |
+| `WeaponEquippedID` | Int | The weapon's **Weapon Animation ID**, or `-1` for none | Character Handle Weapon |
+| `RemappedForwardSpeedNormalized` | Float | Movement forward or back from where you face | Character Orientation 3D |
+| `RemappedLateralSpeedNormalized` | Float | Movement sideways from where you face | Character Orientation 3D |
+
+The two `Remapped` values follow your aim only when the character faces it (**Rotation Mode**, module 3.4). An ability writes only while it is on the character and enabled. Without **Character Run**, nothing writes `Running`.
+
+Because `Walking` turns off when you start running, do not use "`Walking` is false" to go back to idle. Use "`Idle` is true".
+
+### Names you choose on the weapon
+
+On the weapon, **Animation Parameters Names** has a field for each moment. The engine writes to whatever name you type there, as a `Bool`. An empty field sends nothing.
+
+| Weapon field | On when | This guide types |
+| --- | --- | --- |
+| **Single Use Animation Parameter** | A shot or swing happens, for a moment only | `Shoot` for the rifle |
+| **Use Animation Parameter** | The attack lasts, including the wait between uses | Nothing |
+| **Reload Start Animation Parameter** | A reload begins, for a moment only | `Reload` |
+| **Reload Animation Parameter** | The whole reload is running | Nothing |
+
+A "for a moment" value is more like a doorbell than a light switch. Turn **Has Exit Time** off on the transition that waits for it, or it can ring and be gone before the transition is ready to listen.
+
+### One rifle shot, start to finish
+
+You click. The weapon fires and turns `Shoot` on for a moment in your character's Animator. The upper-body layer takes its transition to `Fire`. **Weapon IK** keeps the left hand on the gun. Meanwhile the legs keep following the movement values, and the bullet flies on its own.
+
+### See it on your own character
+
+After module 3.1, press **Play**, select the object that has your character's Animator, and open the Animator window. Walk around and watch `Walking` tick itself. Ticking it by hand will not stick: the engine soon writes it again.
+
+## Try it: a state machine with no clips
+
+You can watch ideas 1 and 2 work in a few minutes, without any character or animation.
+
+<Steps>
+
+1. In the Project window, create an **Animator Controller** named `Practice`. Open it with **Window → Animation → Animator**.
+
+2. Right-click the grid, choose **Create State → Empty**, and name it `Idle`. Make a second one named `Walking`. The orange state is where it starts, so `Idle` should be orange.
+
+3. On the **Parameters** tab, add a `Bool` named `Walking`.
+
+4. Right-click `Idle` → **Make Transition** → click `Walking`. Add the condition `Walking` `true`. Make one back with `Walking` `false`. Turn **Has Exit Time** off on both. This practice has only one parameter; on a real character, go back to idle with `Idle`, as above.
+
+5. Create an empty GameObject named `AnimatorPractice`, add an **Animator** component, and drag `Practice` into **Controller**.
+
+6. Press **Play** with `AnimatorPractice` selected. Tick and untick `Walking` in the Animator window and watch which state is running.
+
+   <Predict ask="you turn Has Exit Time back on for Idle → Walking. What changes when you tick the box?">
+   The switch no longer happens at once. It waits until Idle reaches its exit point, so on a real character the walk would start late.
+   </Predict>
+
+7. Stop Play mode, then delete `AnimatorPractice` and `Practice`.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/3.0/</code>):</strong> Add a clip of the Animator window while the <code>Walking</code> box is ticked and unticked.
+</div>
+
+## Which idea to check
+
+| You see | Check idea |
+| --- | --- |
+| Stuck in idle while moving | 1 and 2: names, conditions |
+| The walk starts late | 2: Has Exit Time |
+| Hands jump between walking and shooting | 3: clips from different sets |
+| Legs stop when the character fires | 4: Avatar Mask |
+| Body bent or twisted | 5: avatar settings |
+| Feet slide, or the body drifts and snaps back | 6: speed, root motion |
+| Left hand floats off the gun | 7: IK setup |
+| Damage lands before the blade does | 8: weapon timers |
+
+## Verification check
+
+<Checkpoint
+  moduleId="3.0"
+  checks={[
+    "Ticking Walking switched the practice Animator to the Walking state, and unticking switched it back.",
+    "You can name the three tracks: movement, pose and damage.",
+    "For feet that slide and for damage that lands early, you can say which track to look at.",
+    "You can say which parameter names the engine has chosen and which you type on the weapon."
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Ticking the box in Play mode changes nothing on screen.",
+      cause: "The object with the Animator is not selected, or its Controller field is empty.",
+      fix: "Select AnimatorPractice in the Hierarchy and check that Practice is assigned."
+    },
+    {
+      symptom: "The state changes only after a pause.",
+      cause: "Has Exit Time is still on.",
+      fix: "Click each transition arrow and turn Has Exit Time off."
+    },
+    {
+      symptom: "Nothing visibly moves, even though the state changes.",
+      cause: "This is expected: the practice states hold no clips.",
+      fix: "Watch the Animator window. Clips arrive in module 3.3."
+    },
+    {
+      symptom: "No movement parameter such as Idle, Walking or Speed ever changes.",
+      cause: "Character has no Character Animator assigned, or Use Default Mecanim is off, or you are watching a different Animator.",
+      fix: "Assign the Animator on Character, keep Use Default Mecanim on, and select that same object in Play mode."
+    },
+    {
+      symptom: "One parameter never changes, and the Console says nothing.",
+      cause: "Its name or type does not match, the ability that writes it is missing, or the weapon field is empty. The engine keeps these warnings quiet.",
+      fix: "Compare the name and type with the tables above, then check the ability or the weapon field."
+    }
+  ]}
+/>
+
+<Sources id="3.0" />
+
+<NextModule
+  id="3.1"
+  title="Animator Parameters & Overrides"
+  href="/animation/animator-params/"
+  summary="Connect your own character's Animator to the engine."
+/>
