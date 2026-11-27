@@ -1,0 +1,22 @@
+{
+  "name": "tde-3d-modular-guide",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Unofficial modular TopDown Engine 3D build guide built with Astro Starlight",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "node tests/recall.test.mjs && node tests/ballistics.test.mjs && node tests/terms.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "astro": "^7.4.13",
+    "sharp": "^0.34.3"
+  }
+}

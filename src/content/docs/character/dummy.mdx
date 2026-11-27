@@ -1,0 +1,119 @@
+---
+title: 1.4 Target Dummy with Health
+description: Build a stationary 3D target dummy with a Collider and Health component configured to die in three hits.
+---
+
+import Predict from '../../../components/Predict.astro';
+import Sources from '../../../components/Sources.astro';
+import Recall from '../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="1.4"
+  goal="Place a 3D Target Dummy on the Enemies layer with a Health component (30 HP) ready to receive damage."
+  needs={[
+    { id: '1.2', label: 'Spawning via LevelManager', href: '/character/spawn/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+  shortestPath={true}
+/>
+
+<Recall id="1.4" />
+
+## The idea
+
+Before building a weapon, build something to hit. A dummy that stands still has only two parts that matter: a **collider**, so a hit can find it, and **Health**, so the hit can count. Both go on the same GameObject.
+
+## Steps
+
+<Steps>
+
+1. Create an empty GameObject in `Sandbox3D` named `TargetDummy` at `(0, 1, 4)` (a few units in front of `InitialSpawnPoint`).
+2. Set `TargetDummy`'s **Layer** to `Enemies`.
+3. Add a `BoxCollider` (or `CapsuleCollider`) on `TargetDummy` sized `(1, 2, 1)` so it sits cleanly on the ground. Keep **Is Trigger** unchecked if you want the player to collide solidly with it, or checked if testing overlap only.
+4. Create a child 3D `Cube` or `Capsule` named `DummyModel` under `TargetDummy` (remove its child collider so only the `TargetDummy` root owns the collider). Give it a distinct material color (e.g. red/orange).
+5. Add the `Health` component to `TargetDummy` (the same root object that holds the collider!).
+6. In the `Health` Inspector:
+   - **Bindings → Model**: drag `DummyModel` here (optional, allows disabling visuals on death).
+   - **Health → Initial Health**: `30`
+   - **Health → Maximum Health**: `30`
+   - **Death → Destroy On Death**: checked (`Delay Before Destruction`: `0.2` or `0`).
+
+   <Predict ask="with 30 health, how many 10-damage hits will it take?">
+   Three: 30, then 20, then 10, then gone.
+   </Predict>
+
+7. Save `TargetDummy` as a prefab at `Assets/_Guide/Prefabs/TargetDummy.prefab` (keep one instance placed in `Sandbox3D`).
+
+</Steps>
+
+<UnityInspector
+  objectName="TargetDummy"
+  layer="Enemies"
+  caption="TargetDummy keeps both the active BoxCollider and Health component on the same root GameObject."
+  components={[
+    {
+      name: 'BoxCollider',
+      fields: [
+        { name: 'Is Trigger', value: 'false' },
+        { name: 'Size', value: '(1, 2, 1)' },
+      ],
+    },
+    {
+      name: 'Health',
+      fields: [
+        { name: 'Initial Health', value: '30', tone: 'green', note: '3 hits at 10 dmg' },
+        { name: 'Maximum Health', value: '30' },
+        { name: 'Destroy On Death', value: 'true', tone: 'lit' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/1.4/</code>):</strong> Add a screenshot of <code>TargetDummy</code> in the Inspector showing <code>Layer: Enemies</code>, its root Collider, and <code>Health = 30 / 30</code>.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="1.4"
+  checks={[
+    "TargetDummy root is on Layer Enemies.",
+    "TargetDummy root has both the Collider and Health components on the same GameObject.",
+    "Initial Health and Maximum Health are both set to 30 (3 hits at 10 damage).",
+    "Destroy On Death is enabled so killing the dummy visibly removes it."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Later weapon hits collide with the dummy visually, but CurrentHealth stays at 30.",
+      cause: "Health was placed on the parent while the Collider is on a child mesh (or vice versa), or the layer is still Default instead of Enemies.",
+      fix: "Put both the active Collider and the Health component on the TargetDummy root, and set its Layer to Enemies."
+    },
+    {
+      symptom: "Dummy dies on the first hit instead of taking three hits.",
+      cause: "Initial Health was left at 0 or weapon Damage Caused is >= 30.",
+      fix: "Confirm Initial Health = 30, Maximum Health = 30, and later set your MeleeWeapon damage to 10."
+    }
+  ]}
+/>
+
+<Sources id="1.4" />
+
+<NextModule
+  id="2.2"
+  title="MeleeWeapon Setup"
+  href="/weapons/melee-weapon/"
+  summary="Create a MeleeWeapon prefab with a forward DamageArea targeting the Enemies layer (Shortest Path)."
+/>

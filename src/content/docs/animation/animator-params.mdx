@@ -1,0 +1,86 @@
+---
+title: 3.1 Animator Parameters & Overrides
+description: Connect a Unity Animator Controller to TopDown Engine's Character and Weapon animation parameter pipeline.
+---
+
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="3.1"
+  goal="Bind your Model's Animator to Character so locomotion and weapon use drive Unity Animator parameters automatically."
+  needs={[
+    { id: '1.3', label: 'Movement & Abilities', href: '/character/abilities/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+## The idea
+
+The engine does not play your animation clips. It reports what the character is doing, such as walking or idle, as **Animator parameters**. Your Animator Controller listens and picks the clip. A misspelled parameter is silently ignored.
+
+## How TopDown Engine Talks to Unity's Animator
+
+TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` / `Weapon` simply update named `bool`, `float`, and `trigger` parameters on the bound `Animator` every frame. Your Animator Controller decides which clips and transitions react to those parameters.
+
+## Steps
+
+<Steps>
+
+1. Ensure your `Animator` component sits on the child `Model` (not the `PlayerCharacter` logic root).
+2. Select `PlayerCharacter` root → `Character` Inspector → **Character Animator**: drag `Model`'s `Animator` into the slot (or enable auto-grab if nested).
+3. Create (or duplicate and override via **Animator Override Controller**) an `AnimatorController` with standard TDE parameters you actually use:
+   - `Idle` (`Bool`)
+   - `Walking` (`Bool`)
+   - `Speed` (`Float`)
+   - For weapon swings: match the **Single Use** / **Use** animation parameter name configured on your `Weapon` Inspector (under **Animation Parameters**).
+4. Keep transitions crisp: disable **Has Exit Time** on Idle ↔ Walking transitions so movement stops feel immediate.
+5. Check **Apply Root Motion** is **unchecked** on the `Animator`, because `TopDownController3D` owns character translation.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/3.1/</code>):</strong> Add a screenshot of your Animator Parameters panel alongside the <code>Weapon</code> Inspector's Animation Parameters foldout.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="3.1"
+  checks={[
+    "Animator sits on the Model child with Apply Root Motion unchecked.",
+    "Character → Character Animator references the Model's Animator.",
+    "Parameter names in the Animator Controller match exact spelling and type in TDE Inspectors."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Character slides in T-pose or stays stuck in Idle while moving.",
+      cause: "Character → Character Animator is unassigned, or parameter name casing (e.g. walking vs Walking) does not match.",
+      fix: "Bind the Animator on Character and verify exact case-sensitive parameter names in the Animator window."
+    },
+    {
+      symptom: "Character drifts off its collider capsule during attack animations.",
+      cause: "Apply Root Motion is enabled on the Animator, letting the clip move the Model child independently of TopDownController3D.",
+      fix: "Uncheck Apply Root Motion on the Animator component."
+    }
+  ]}
+/>
+
+<Sources id="3.1" />
+
+<NextModule
+  id="3.2"
+  title="Attack Timing & Calculator"
+  href="/animation/attack-timing/"
+  summary="Synchronize MeleeWeapon InitialDelay and ActiveDuration with your swing animation's exact contact frames."
+/>

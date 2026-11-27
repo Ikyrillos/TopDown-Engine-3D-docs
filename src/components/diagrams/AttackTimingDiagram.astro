@@ -1,0 +1,254 @@
+---
+// Diagram 5: Attack timing: InitialDelay vs DelayBeforeUse against the clip, with animated playhead
+---
+
+<figure class="tde-diagram not-content" data-tde-timing-diagram aria-label="Attack timing timeline diagram">
+  <div class="tde-diagram-header">
+    <span class="tde-diagram-title">5 · Attack Timing: InitialDelay vs. DelayBeforeUse</span>
+    <span class="tde-diagram-tag" data-at-readout>InitialDelay Mode · t = 0.000s</span>
+  </div>
+
+  <svg viewBox="0 0 820 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive timeline comparing InitialDelay and DelayBeforeUse against animation clip windup, contact, and recovery">
+    <defs>
+      <marker id="at-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tde-text-muted)" />
+      </marker>
+    </defs>
+
+    <!-- Input trigger line -->
+    <line x1="70" y1="26" x2="70" y2="240" stroke="var(--tde-blue-text)" stroke-width="1.5" stroke-dasharray="4 3" />
+    <rect x="20" y="10" width="100" height="22" rx="4" fill="var(--tde-blue-bg)" stroke="var(--tde-blue-border)" />
+    <text x="70" y="25" font-size="11" font-weight="700" text-anchor="middle" fill="var(--tde-blue-text)" font-family="var(--sl-font-mono)">Shoot Input</text>
+
+    <!-- Track 1: Animation Clip (shifts if DelayBeforeUse is active!) -->
+    <text x="20" y="60" font-size="11.5" font-weight="700" fill="var(--tde-text)" font-family="var(--sl-font-mono)">1. ANIMATION CLIP (30f @ 30fps = 1.00s)</text>
+
+    <g data-at-clip-track class="at-track">
+      <rect x="70" y="72" width="160" height="36" rx="4" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border-strong)" />
+      <text x="150" y="94" font-size="12" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Wind-up (f0 → f8)</text>
+
+      <rect x="230" y="72" width="150" height="36" rx="4" fill="var(--tde-green-bg)" stroke="var(--tde-green-border)" stroke-width="1.5" />
+      <text x="305" y="94" font-size="12" font-weight="700" text-anchor="middle" fill="var(--tde-green-text)" font-family="var(--sl-font)">Swing Arc (f8 → f15)</text>
+
+      <rect x="380" y="72" width="240" height="36" rx="4" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border-strong)" />
+      <text x="500" y="94" font-size="12" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Recovery (f15 → f30)</text>
+    </g>
+
+    <!-- Optional DelayBeforeUse gap indicator (visible when toggled) -->
+    <g data-at-dbu-gap opacity="0">
+      <rect x="70" y="72" width="120" height="36" rx="4" fill="var(--tde-amber-bg)" stroke="var(--tde-amber-border)" stroke-dasharray="4 3" />
+      <text x="130" y="94" font-size="11" font-weight="700" text-anchor="middle" fill="var(--tde-amber-text)" font-family="var(--sl-font-mono)">Frozen Wait</text>
+    </g>
+
+    <!-- Track 2: MeleeWeapon & DamageArea -->
+    <text x="20" y="138" font-size="11.5" font-weight="700" fill="var(--tde-text)" font-family="var(--sl-font-mono)">2. MELEEWEAPON + DAMAGEAREA TIMERS</text>
+
+    <g data-at-weapon-track class="at-track">
+      <rect x="70" y="150" width="160" height="34" rx="4" fill="var(--tde-amber-bg)" stroke="var(--tde-amber-border)" stroke-width="1.5" />
+      <text data-at-delay-lbl x="150" y="171" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-amber-text)" font-family="var(--sl-font-mono)">InitialDelay: 0.267s</text>
+
+      <rect data-at-active-box x="230" y="150" width="150" height="34" rx="4" fill="var(--tde-red-bg)" stroke="var(--tde-red-border)" stroke-width="1.75" />
+      <text x="305" y="171" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-red-text)" font-family="var(--sl-font-mono)">ActiveDuration: 0.233s</text>
+
+      <rect x="380" y="150" width="240" height="34" rx="4" fill="var(--tde-card-bg)" stroke="var(--tde-border)" stroke-dasharray="4 3" />
+      <text x="500" y="171" font-size="11.5" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">DamageArea OFF</text>
+    </g>
+
+    <!-- Time Between Uses bracket -->
+    <line x1="70" y1="212" x2="616" y2="212" stroke="var(--tde-blue-text)" stroke-width="1.5" marker-end="url(#at-arrow)" />
+    <line x1="620" y1="194" x2="620" y2="222" stroke="var(--tde-blue-text)" stroke-width="1.5" />
+    <text x="345" y="232" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-blue-text)" font-family="var(--sl-font-mono)">TimeBetweenUses ≈ 1.000s (prevents swing-spam before recovery ends)</text>
+
+    <!-- Live Playhead -->
+    <g data-at-playhead opacity="0">
+      <line x1="70" y1="36" x2="70" y2="200" stroke="var(--tde-text)" stroke-width="2" />
+      <circle cx="70" cy="36" r="4" fill="var(--tde-text)" />
+    </g>
+
+    <!-- Live Phase Status Box on Right -->
+    <rect x="650" y="72" width="152" height="112" rx="8" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border-strong)" />
+    <text x="726" y="96" font-size="11" font-weight="700" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">BLADE STATE</text>
+    <circle data-at-lamp cx="726" cy="126" r="14" fill="var(--tde-card-bg)" stroke="var(--tde-border-strong)" stroke-width="2" />
+    <text data-at-lamp-txt x="726" y="160" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">IDLE</text>
+    <text data-at-lamp-sub x="726" y="176" font-size="10.5" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Area OFF</text>
+  </svg>
+
+  <div class="tde-ctrl-bar">
+    <div class="tde-ctrl-group" role="group" aria-label="Delay property mode">
+      <button type="button" class="tde-ctrl-btn is-success" aria-pressed="true" data-at-mode="initial">
+        InitialDelay (Swing Starts Immediately)
+      </button>
+      <button type="button" class="tde-ctrl-btn" aria-pressed="false" data-at-mode="before-use">
+        DelayBeforeUse (Freezes Animation First)
+      </button>
+    </div>
+    <button type="button" class="tde-ctrl-btn is-active" data-at-play data-icon="play">
+      Play 1.0s Strike
+    </button>
+  </div>
+
+  <figcaption class="tde-diagram-caption">
+    <code>DelayBeforeUse</code> delays the entire weapon activation (animation included), whereas <code>InitialDelay</code> on <code>MeleeWeapon</code> starts the swing animation at <code>t = 0</code> and waits until the blade reaches the contact frame before enabling the <code>DamageArea</code> collider.
+  </figcaption>
+</figure>
+
+<script>
+  function initAttackTimingDiagrams() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll<HTMLElement>('[data-tde-timing-diagram]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const clipTrack = root.querySelector<SVGGElement>('[data-at-clip-track]')!;
+      const weaponTrack = root.querySelector<SVGGElement>('[data-at-weapon-track]')!;
+      const dbuGap = root.querySelector<SVGGElement>('[data-at-dbu-gap]')!;
+      const delayLbl = root.querySelector<SVGTextElement>('[data-at-delay-lbl]')!;
+      const playhead = root.querySelector<SVGGElement>('[data-at-playhead]')!;
+      const lamp = root.querySelector<SVGCircleElement>('[data-at-lamp]')!;
+      const lampTxt = root.querySelector<SVGTextElement>('[data-at-lamp-txt]')!;
+      const lampSub = root.querySelector<SVGTextElement>('[data-at-lamp-sub]')!;
+      const readout = root.querySelector<HTMLElement>('[data-at-readout]')!;
+      const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-at-mode]'));
+      const playBtn = root.querySelector<HTMLButtonElement>('[data-at-play]')!;
+
+      let mode: 'initial' | 'before-use' = 'initial';
+      let playing = false;
+      let elapsed = 0;
+      let last = 0;
+      let raf = 0;
+
+      function applyMode() {
+        const isDbu = mode === 'before-use';
+        clipTrack.setAttribute('transform', isDbu ? 'translate(120 0)' : 'translate(0 0)');
+        weaponTrack.setAttribute('transform', isDbu ? 'translate(120 0)' : 'translate(0 0)');
+        dbuGap.setAttribute('opacity', isDbu ? '1' : '0');
+        delayLbl.textContent = isDbu ? 'InitialDelay (after DBU)' : 'InitialDelay: 0.267s';
+        readout.textContent = isDbu ? 'DelayBeforeUse Mode · Animation Paused 0.22s' : 'InitialDelay Mode · Animation Starts at t=0';
+      }
+
+      function setLamp(state: 'idle' | 'wait' | 'windup' | 'active' | 'recovery') {
+        if (state === 'active') {
+          lamp.setAttribute('fill', 'var(--tde-red-bg)');
+          lamp.setAttribute('stroke', 'var(--tde-red-border)');
+          lampTxt.textContent = 'AREA ON';
+          lampSub.textContent = 'Dealing Damage';
+        } else if (state === 'windup') {
+          lamp.setAttribute('fill', 'var(--tde-amber-bg)');
+          lamp.setAttribute('stroke', 'var(--tde-amber-border)');
+          lampTxt.textContent = 'WIND-UP';
+          lampSub.textContent = 'Swinging (OFF)';
+        } else if (state === 'wait') {
+          lamp.setAttribute('fill', 'var(--tde-amber-bg)');
+          lamp.setAttribute('stroke', 'var(--tde-amber-border)');
+          lampTxt.textContent = 'FROZEN';
+          lampSub.textContent = 'DelayBeforeUse';
+        } else if (state === 'recovery') {
+          lamp.setAttribute('fill', 'var(--tde-blue-bg)');
+          lamp.setAttribute('stroke', 'var(--tde-blue-border)');
+          lampTxt.textContent = 'RECOVERY';
+          lampSub.textContent = 'Area OFF';
+        } else {
+          lamp.setAttribute('fill', 'var(--tde-card-bg)');
+          lamp.setAttribute('stroke', 'var(--tde-border-strong)');
+          lampTxt.textContent = 'IDLE';
+          lampSub.textContent = 'Area OFF';
+        }
+      }
+
+      function stop() {
+        playing = false;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+        playhead.setAttribute('opacity', '0');
+        setLamp('idle');
+        playBtn.textContent = 'Play 1.0s Strike';
+      }
+
+      function tick(now: number) {
+        if (!playing) return;
+        const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+        last = now;
+        elapsed += dt;
+
+        const isDbu = mode === 'before-use';
+        const totalDur = isDbu ? 1.22 : 1.0;
+        if (elapsed >= totalDur) {
+          stop();
+          return;
+        }
+
+        const shiftPx = isDbu ? 120 : 0;
+        const maxTrackPx = 550;
+        const xOffset = (elapsed / totalDur) * maxTrackPx;
+        playhead.setAttribute('transform', `translate(${xOffset.toFixed(1)} 0)`);
+        playhead.setAttribute('opacity', '1');
+
+        const px = 70 + xOffset;
+        if (isDbu && px < 70 + shiftPx) {
+          setLamp('wait');
+          readout.textContent = `t = ${elapsed.toFixed(2)}s · Frozen in DelayBeforeUse`;
+        } else if (px < 230 + shiftPx) {
+          setLamp('windup');
+          readout.textContent = `t = ${elapsed.toFixed(2)}s · Wind-up (DamageArea OFF)`;
+        } else if (px <= 380 + shiftPx) {
+          setLamp('active');
+          readout.textContent = `t = ${elapsed.toFixed(2)}s · DAMAGE AREA ON`;
+        } else {
+          setLamp('recovery');
+          readout.textContent = `t = ${elapsed.toFixed(2)}s · Follow-through (DamageArea OFF)`;
+        }
+
+        raf = requestAnimationFrame(tick);
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stop();
+          mode = (btn.dataset.atMode as 'initial' | 'before-use') || 'initial';
+          modeBtns.forEach((b) => {
+            const on = b === btn;
+            b.setAttribute('aria-pressed', String(on));
+            b.classList.toggle('is-success', on && mode === 'initial');
+            b.classList.toggle('is-active', on && mode === 'before-use');
+          });
+          applyMode();
+        });
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (playing) {
+          stop();
+          return;
+        }
+        if (reduceMotion.matches) {
+          setLamp('active');
+          readout.textContent = mode === 'before-use' ? 'DelayBeforeUse shifts animation + damage area' : 'InitialDelay keeps animation at t=0';
+          return;
+        }
+        playing = true;
+        elapsed = 0;
+        last = 0;
+        playBtn.textContent = '■ Stop';
+        raf = requestAnimationFrame(tick);
+      });
+
+      applyMode();
+    });
+  }
+
+  initAttackTimingDiagrams();
+  document.addEventListener('astro:page-load', initAttackTimingDiagrams);
+</script>
+
+<style>
+  .at-track {
+    transition: transform 240ms var(--tde-ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .at-track {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+title: 0.2 Project Versions & Layers
+description: Record your Unity and TopDown Engine versions and configure the physics layers needed for 3D characters, weapons, and enemies.
+---
+
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="0.2"
+  goal="Lock down your project's Unity/TDE versions and create clean Layer & Collision Matrix rules before building characters and weapons."
+  needs={[
+    { id: '0.1', label: 'Minimal 3D Test Scene', href: '/start/test-scene/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+## The idea
+
+A **layer** is a label on each object that says what kind of thing it is. Weapons, walls and enemies are told apart by layer, not by name. Create the layers now, because a missing layer later looks like a broken weapon.
+
+## Steps
+
+<Steps>
+
+1. Open **Edit → Project Settings → Tags and Layers** and confirm (or create) these layers:
+   - `Ground` (or `Platforms`) — walkable floor meshes
+   - `Obstacles` — walls, pillars, and solid props
+   - `Player` — player logic root
+   - `Enemies` — target dummies and enemy roots
+   - `Projectile` — player and enemy bullets (needed for 2.3, not for the melee path)
+2. Open **Edit → Project Settings → Physics** and inspect the **Layer Collision Matrix** at the bottom.
+3. Ensure `Player` and `Enemies` collide with `Ground` and `Obstacles`, while weapon trigger areas can overlap their target layers cleanly.
+4. Note your exact **Unity Editor version** (e.g. `6000.0.x`) and **TopDown Engine version** (from `Package Manager` or `Assets/TopDownEngine/Documentation`) in your project notes so every module you verify records the exact baseline.
+5. Keep all guide assets inside a dedicated folder such as `Assets/_Guide/` so you never modify TopDown Engine's built-in demo prefabs directly.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/0.2/</code>):</strong> Add a screenshot of <em>Tags and Layers</em> and the Physics <em>Layer Collision Matrix</em> once verified in Unity.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="0.2"
+  checks={[
+    "Unity Editor version and TopDown Engine package version are recorded.",
+    "Ground, Obstacles, Player, and Enemies layers exist in Tags and Layers.",
+    "Guide scenes and prefabs are isolated in an Assets/_Guide/ folder."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "TopDownController3D thinks the character is floating or stuck in mid-air.",
+      cause: "The floor GameObject is on a layer excluded from TopDownController3D's ground/obstacle layer masks.",
+      fix: "Verify your floor's Layer matches the ground/platform mask configured on TopDownController3D."
+    },
+    {
+      symptom: "Demo scenes break after editing a shared prefab.",
+      cause: "You modified a TopDown Engine asset prefab directly instead of creating a new prefab in Assets/_Guide/.",
+      fix: "Always build fresh prefabs in your own folder or duplicate demo prefabs before editing."
+    }
+  ]}
+/>
+
+<Sources id="0.2" />
+
+<NextModule
+  id="1.1"
+  title="Logic Root & Model Child"
+  href="/character/root-and-model/"
+  summary="Create your 3D character prefab with clean a logic root and a Model child that rotates."
+/>

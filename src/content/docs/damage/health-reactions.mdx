@@ -1,0 +1,86 @@
+---
+title: 5.2 Health Reactions, Invulnerability & Death
+description: Configure damage feedbacks, invincibility frames, knockback resistance, and death cleanup on Health components.
+---
+
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="5.2"
+  goal="Make hits feel readable using Health invulnerability windows, knockback scaling, hit feedbacks, and clean death cleanup."
+  needs={[
+    { id: '5.1', label: 'DamageOnTouch & Layer Masks', href: '/damage/damage-on-touch/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+## The idea
+
+**Health** decides what happens after a hit gets through: how much is left, what the player sees and hears, and what happens at zero. The weapon decides how much damage; Health decides the reaction.
+
+## Tuning Health Reactions
+
+Once damage numbers flow reliably, `Health` gives you non-code controls for hit feel:
+
+- **Invincibility after a hit**: set on whatever deals the damage (`MeleeWeapon` or `DamageOnTouch` → **Invincibility Duration**), not on `Health`.
+- **Damage MMFeedbacks**: trigger hit flashes, scale punches, sparks, or sound effects whenever `CurrentHealth` drops.
+- **Knockback Multiplier**: `0` makes a heavy turret immovable; `1` applies full knockback; `0.5` halves pushback.
+- **Death Section**: controls disabling the collider immediately on death while waiting `DelayBeforeDestruction` seconds before destroying the object so death particles/animations finish.
+
+## Steps
+
+<Steps>
+
+1. Open `TargetDummy.prefab` and select its `Health` component.
+2. Under **Damage**:
+   - Leave **Immune To Damage** off, or the dummy ignores every hit.
+   - Optionally bind a `MMF_Player` (Feel feedback) to **Damage MMFeedbacks** for a brief color flash or scale punch.
+3. Under **Knockback**:
+   - Check **Immune To Knockback** if you want a stationary training dummy, or leave unchecked to test directional pushback.
+4. Under **Death**:
+   - Check **Disable Collisions On Death** so a dying enemy stops blocking projectiles or movement immediately.
+   - Check **Destroy On Death** and set **Delay Before Destruction** (`0.2`s if playing a death feedback, `0`s for instant removal).
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/5.2/</code>):</strong> Add an Inspector capture of <code>Health</code> showing Damage, Knockback, and Death foldouts.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="5.2"
+  checks={[
+    "One swing takes exactly 10 HP (the weapon's Invincibility Duration is 0.3).",
+    "Disable Collisions On Death is enabled so dying targets don't absorb extra hits.",
+    "TargetDummy cleans itself up after Delay Before Destruction."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Player can't hit TargetDummy fast enough during rapid combos.",
+      cause: "The weapon's Invincibility Duration is longer than its Time Between Uses, so the dummy is still invincible when the next hit lands.",
+      fix: "On MeleeWeapon, set Invincibility Duration to 0.3: longer than Active Duration 0.2, shorter than Time Between Uses 0.4."
+    }
+  ]}
+/>
+
+<Sources id="5.2" />
+
+<NextModule
+  id="5.3"
+  title="Shortest Path Integration Check: 3-Hit Dummy Kill"
+  href="/damage/first-hit-check/"
+  summary="Run the full shortest-path verification in Sandbox3D."
+/>

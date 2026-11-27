@@ -1,0 +1,112 @@
+# TopDown Engine 3D: Modular Build Guide (unofficial)
+
+A tutorial site that takes a reader from an empty Unity scene to a character that equips a weapon and does damage, one small module at a time. Built with [Astro Starlight](https://starlight.astro.build/).
+
+This is an independent project. It is not affiliated with or endorsed by More Mountains, the makers of TopDown Engine.
+
+## Status
+
+**No module has been run in the Unity Editor yet**, so every module is marked `Draft · Unverified in Unity`. Many field names and behaviours were checked against the TopDown Engine 5.1 scripts, which is not the same as running the steps.
+
+## Quick start
+
+You need Node.js 22.23.4 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the address printed in the terminal.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the local development server |
+| `npm run build` | Builds the static site into `dist/` |
+| `npm run preview` | Serves the built site |
+| `npm test` | Checks the quiz rules, the firing-range timing model, and the wording |
+
+The output in `dist/` is a static site that needs no backend. Set `site` in `astro.config.mjs` before deploying if you want a sitemap.
+
+## What the guide covers
+
+| Group | Modules |
+| --- | --- |
+| 0 · Start here | Test scene, project versions and layers |
+| 1 · Character | Logic root and Model, spawning, abilities, target dummy |
+| 2 · Weapons | Weapon anatomy, melee weapon, projectile weapons |
+| 3 · Animation | Animator parameters, attack timing |
+| 4 · Equip and grip | Hand socket, weapon switching |
+| 5 · Damage | Damage and layers, health reactions, first hit check |
+| 6 · Inventory | Inventory setup, item pickers |
+| Reference | Glossary, printable values sheet |
+
+The shortest path to a first melee hit is `0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3`.
+
+Version 1 is 3D only. 2D, enemy AI, multiplayer, accounts, comments, a CMS and translations are out of scope.
+
+## Project layout
+
+```
+astro.config.mjs           Site title, sidebar, fonts
+src/
+  content/docs/            One .mdx file per module, grouped by category
+    reference/             Glossary and values sheet
+  components/              Module header, checkpoint, quiz, prediction, calculators
+    diagrams/              Diagrams used inside modules
+  data/recall.ts           Recall questions
+  lib/                     Firing-range timing model, isometric drawing helpers
+  styles/custom.css        Theme, layout and print styles
+  assets/                  Screenshots and clips, grouped by module id
+tests/                     Run with npm test
+```
+
+## Writing a module
+
+Each page follows the same order: `ModuleHeader`, recall questions (where used), diagram, **The idea**, steps, verification check, common failures, official source, next module. Copy an existing page such as `src/content/docs/weapons/melee-weapon.mdx`.
+
+When you add or renumber a module, update the places that list modules:
+
+- the sidebar in `astro.config.mjs`
+- the `modules` list in `src/components/ProgressTracker.astro`
+- the nodes in `src/components/diagrams/LearningPathDiagram.astro`
+- the source list in `src/components/Sources.astro` (the build fails for an unknown id)
+- the `NextModule` cards on neighbouring pages
+- `src/components/ShortestPath.astro` and `shortestIds` in the learning map, if it is on the first-hit path
+
+If you change a value readers type into Unity, also update `src/content/docs/reference/values.mdx` and any quiz question or prediction that mentions it.
+
+### Wording
+
+Use the words in the [glossary](src/content/docs/reference/glossary.mdx). `npm test` fails if a page uses a word the glossary lists under "Not:".
+
+### Recall questions and predictions
+
+Recall questions live in `src/data/recall.ts` and test an earlier module. `npm test` enforces these rules:
+
+- three options with the same number of words and similar lengths
+- the position of the right answer varies, and it is rarely the longest option
+- every option explains why it is right or wrong
+- the tested module has a link in `moduleLinks`
+
+Only ask about, or predict, behaviour you have checked in the engine scripts or in Unity.
+
+### Progress saved in the browser
+
+Verification check boxes are stored in `localStorage` as `tde-guide-v1:<module id>`, by position. Adding, removing or reordering checks changes what a returning reader sees as ticked.
+
+## Marking a module as verified
+
+1. Run every step of the module in a clean Unity project.
+2. Fix any step that did not match.
+3. Save a screenshot or clip in `src/assets/<module id>/` and replace the page's `Capture Slot` box with it.
+4. On the page's `ModuleHeader`, set `verifiedDate` to the date and `engineVersion` to the Unity and TopDown Engine versions you used.
+5. Update the "not yet run in Unity" notes on the home page, the values sheet and, for 2.3, the module itself.
+
+## Content rules
+
+- Do not mark a module as verified until it has been run in Unity.
+- Write original text and make original images. Do not copy the official documentation; link to it.
+- Do not publish engine source code or paid asset files.
+- Check asset licences before showing assets in screenshots. Unity primitives are the safe choice.
+- Keep the site labelled as unofficial.

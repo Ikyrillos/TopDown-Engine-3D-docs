@@ -1,0 +1,45 @@
+---
+// "Say what you expect, then check." The default slot holds the answer.
+interface Props {
+  ask: string;
+}
+
+const { ask } = Astro.props;
+---
+
+<div class="tde-predict not-content">
+  <p><strong>Predict first:</strong> {ask}</p>
+  <details>
+    <summary>Check your prediction</summary>
+    <div><slot /></div>
+  </details>
+</div>
+
+<style>
+  .tde-predict {
+    margin: 0.75rem 0;
+    padding: 0.75rem 1rem;
+    background: var(--tde-blue-bg);
+    border: 1px solid var(--tde-blue-border);
+    border-radius: 0.5rem;
+    line-height: 1.55;
+  }
+  p {
+    margin: 0;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tde-blue-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

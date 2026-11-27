@@ -1,0 +1,322 @@
+---
+// Fig 03 · Weapon Anatomy: Pivot (0,0,0), Offset WeaponModel, Forward MeleeDamageArea
+// Built with the Anatomy isometric engine + interactive Swing activation window.
+import * as k from '../../lib/iso-kit';
+
+const W = 680;
+const H = 350;
+const BASE: k.Plan = { x: -145, y: -74, w: 290, d: 148, r: 8 };
+const P = k.fitProjection(
+  [...k.boxCorners(BASE, -18, 86), [145, 74, 86]],
+  W,
+  H,
+  { pad: 24, azimuth: 50, elevation: 30 }
+);
+
+const byDepth = (pts: k.Flat[]) =>
+  [...pts].sort((a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P));
+
+const halo = `<path class="iso-halo" d="${k.haloOf(BASE, -17, 12, P)}"/>`;
+const feet = byDepth(k.corners(BASE, 20))
+  .map(
+    ([x, y]) =>
+      k.solidSvg(k.cylinder(x, y, 7, -17, 1.6, P, 24), { tone: 'lo', crease: 'none' }) +
+      k.solidSvg(k.cylinder(x, y, 5.2, -15.4, 3.4, P, 24), { tone: 'mid', crease: 'none' })
+  )
+  .join('');
+
+const bedplate = k.solidSvg(k.slabOf(BASE, -12, 12, P, 8, 1.6), {
+  tone: 'mid',
+  crease: 'faint',
+  inner: k.lineSvg(k.sideSeam(BASE, -6, P, 8), { tone: 'faint' }),
+});
+const groove = k.lineSvg(k.planOutline(k.insetPlan(BASE, 5), 0, P, 8), { tone: 'faint' });
+const screws = k.corners(BASE, 11)
+  .map(
+    ([x, y]) =>
+      k.lineSvg(k.ring(x, y, 2.2, 0, P, 16), { tone: 'lo' }) +
+      k.dotsSvg([k.iso([x, y, 0], P)], { size: 0.7, tone: 'mid' })
+  )
+  .join('');
+
+// Measurement ruler along +Z (x axis in bench coordinates)
+const strip: k.Plan = { x: -95, y: 52, w: 220, d: 7, r: 1.5 };
+const ticks = k.topTicks(strip.x + 6, strip.x + strip.w - 6, 6, 5, strip.y + 0.7, 0.7, [2, 3.6], P);
+const ruler =
+  k.solidSvg(k.slabOf(strip, 0, 0.7, P, 3), { tone: 'lo', crease: 'none' }) +
+  k.lineSvg(ticks.minor, { tone: 'lo' }) +
+  k.lineSvg(ticks.major, { tone: 'mid' });
+
+// Pivot pedestal at (-75, 0) representing Weapon Root Pivot (0,0,0)
+const pivotPost =
+  k.solidSvg(k.cylinder(-75, 0, 14, 0, 4, P, 32), { tone: 'mid', crease: 'lo' }) +
+  k.solidSvg(k.cylinder(-75, 0, 6.5, 4, 32, P, 28), { tone: 'purple', lit: true, crease: 'lo' }) +
+  k.lineSvg(k.sideArc(-75, 0, 6.5, 20, P, 16), { tone: 'faint' });
+
+// Forward +Z rail connecting pivot to DamageArea test zone
+const forwardRail = k.lineSvg(k.lineOnTop([-75, 0], [122, 0], 0.3, P), { tone: 'blue', dashed: true });
+const forwardEnd = k.dotsSvg([k.iso([122, 0, 0.3], P)], { size: 1.8, tone: 'hi' });
+
+// Engraved label on plate
+const lblPlan: k.Plan = { x: -130, y: 38, w: 46, d: 20, r: 2 };
+const label =
+  k.solidSvg(k.slabOf(lblPlan, 0, 0.8, P, 4), { tone: 'mid', crease: 'faint' }) +
+  k.faceTextSvg(k.topMatrix([-125, 49], 0.9, P), 'PIVOT 0', { size: 4.8, tone: 'hi' });
+
+// Helper to draw weapon assembly + DamageArea at a swing angle (deg around Z from -75, 0)
+function buildWeaponPose(angleDeg: number, areaActive: boolean) {
+  const rad = (angleDeg * Math.PI) / 180;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  const atPivot = (dx: number, dy: number): k.Flat => [-75 + dx * c - dy * s, dx * s + dy * c];
+
+  // Handle sitting squarely over Pivot (0,0,0)
+  const gripRing: k.Flat[] = [atPivot(-8, -4.5), atPivot(18, -4.5), atPivot(18, 4.5), atPivot(-8, 4.5)];
+  const grip = k.solidSvg(k.extrude(gripRing, 34, 8, P, { convex: true, bevel: 0.4 }), {
+    tone: 'amber',
+    lit: true,
+    crease: 'lo',
+  });
+
+  // Crossguard
+  const guardRing: k.Flat[] = [atPivot(18, -13), atPivot(24, -13), atPivot(24, 13), atPivot(18, 13)];
+  const guard = k.solidSvg(k.extrude(guardRing, 32, 12, P, { convex: true, bevel: 0.4 }), {
+    tone: 'mid',
+    crease: 'lo',
+  });
+
+  // Blade extending along +Z (visual WeaponModel, NO collider)
+  const bladeRing: k.Flat[] = [
+    atPivot(24, -4),
+    atPivot(86, -2.5),
+    atPivot(98, 0),
+    atPivot(86, 2.5),
+    atPivot(24, 4),
+  ];
+  const blade = k.solidSvg(k.extrude(bladeRing, 35.5, 5, P, { convex: true, bevel: 0.3 }), {
+    tone: 'hi',
+    lit: true,
+    crease: 'faint',
+  });
+
+  // Forward MeleeDamageArea Box at AreaOffset +Z (stays in weapon +Z zone, lights up during ActiveDuration)
+  const boxPlan: k.Plan = { x: 24, y: -38, w: 86, d: 76, r: 4 };
+  const areaSlab = k.slabOf(boxPlan, 6, 56, P, 4, 0.5);
+  const areaLines =
+    k.lineSvg(areaSlab.outline, { tone: areaActive ? 'red' : 'lo', dashed: !areaActive }) +
+    k.lineSvg(areaSlab.crease, { tone: areaActive ? 'red' : 'faint', dashed: !areaActive });
+
+  const gridPts = areaActive ? k.dotGrid(32, -30, 6, 5, 13, 34, P) : [];
+  const activeGrid = areaActive ? k.dotsSvg(gridPts, { size: 1.5, tone: 'red', pulse: true }) : '';
+  const areaBaseGlow = areaActive
+    ? `<path d="${areaSlab.top}" fill="var(--tde-red-bg)" stroke="none"/>`
+    : `<path d="${areaSlab.top}" fill="var(--tde-red-bg)" opacity="0.25" stroke="none"/>`;
+
+  return [grip, guard, blade, areaBaseGlow, areaLines, activeGrid].join('');
+}
+
+const staticSvg = [halo, feet, bedplate, groove, screws, label, ruler, forwardRail, forwardEnd, pivotPost].join('');
+const initialWeaponSvg = buildWeaponPose(0, false);
+---
+
+<figure class="iso iso-figure not-content" data-tde-weapon-rig aria-label="Isometric melee weapon anatomy figure">
+  <div class="iso-plate" data-weapon-plate>
+    <div class="iso-plate-corners" aria-hidden="true">
+      <span class="iso-plate-corner" data-corner="fig">FIG 03</span>
+      <span class="iso-plate-corner" data-corner="title">MELEE WEAPON ANATOMY</span>
+      <span class="iso-plate-corner" data-corner="hint">TRIGGER SWING TO TEST DAMAGE AREA</span>
+      <span class="iso-plate-corner" data-corner="readout" data-weapon-readout>IDLE · DAMAGE AREA OFF</span>
+    </div>
+
+    <svg
+      class="iso-svg"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Isometric melee weapon showing grip pivot at origin, crossguard and blade along +Z, and forward MeleeDamageArea damage area"
+    >
+      <g set:html={staticSvg} />
+      <g data-weapon-dynamic set:html={initialWeaponSvg} />
+    </svg>
+  </div>
+
+  <div class="tde-ctrl-bar">
+    <div class="tde-ctrl-group">
+      <button type="button" class="tde-ctrl-btn is-success" data-weapon-swing data-icon="play">
+        Trigger Swing (InitialDelay → ActiveDuration)
+      </button>
+      <button type="button" class="tde-ctrl-btn" aria-pressed="false" data-weapon-inspect-box>
+        Keep DamageArea Highlighted
+      </button>
+    </div>
+    <span class="tde-readout-pill" data-weapon-phase>Pivot (0,0,0) → AreaOffset +Z</span>
+  </div>
+
+  <figcaption class="iso-legend">
+    <span class="iso-keys">
+      <span class="iso-key">
+        <svg class="iso-swatch" data-mark="lit" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z" /></svg>
+        WeaponModel (Handle at Pivot, No Collider)
+      </span>
+      <span class="iso-key">
+        <svg class="iso-swatch" data-mark="red" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13" /></svg>
+        MeleeDamageArea (Active Only During Hit Window)
+      </span>
+    </span>
+    <span>
+      Offset the child <strong>WeaponModel</strong> so its grip sits squarely on the root <strong>Pivot (0,0,0)</strong> pedestal. <code>MeleeWeapon</code> spawns or enables the forward <strong>DamageArea</strong> box only between <code>InitialDelay</code> and <code>ActiveDuration</code>.
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  import * as k from '../../lib/iso-kit';
+
+  function initWeaponRigs() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const W = 680;
+    const H = 350;
+    const BASE: k.Plan = { x: -145, y: -74, w: 290, d: 148, r: 8 };
+    const P = k.fitProjection(
+      [...k.boxCorners(BASE, -18, 86), [145, 74, 86]],
+      W,
+      H,
+      { pad: 24, azimuth: 50, elevation: 30 }
+    );
+
+    function renderWeapon(angleDeg: number, areaActive: boolean) {
+      const rad = (angleDeg * Math.PI) / 180;
+      const c = Math.cos(rad);
+      const s = Math.sin(rad);
+      const atPivot = (dx: number, dy: number): k.Flat => [-75 + dx * c - dy * s, dx * s + dy * c];
+
+      const gripRing: k.Flat[] = [atPivot(-8, -4.5), atPivot(18, -4.5), atPivot(18, 4.5), atPivot(-8, 4.5)];
+      const grip = k.solidSvg(k.extrude(gripRing, 34, 8, P, { convex: true, bevel: 0.4 }), {
+        tone: 'amber',
+        lit: true,
+        crease: 'lo',
+      });
+
+      const guardRing: k.Flat[] = [atPivot(18, -13), atPivot(24, -13), atPivot(24, 13), atPivot(18, 13)];
+      const guard = k.solidSvg(k.extrude(guardRing, 32, 12, P, { convex: true, bevel: 0.4 }), {
+        tone: 'mid',
+        crease: 'lo',
+      });
+
+      const bladeRing: k.Flat[] = [
+        atPivot(24, -4),
+        atPivot(86, -2.5),
+        atPivot(98, 0),
+        atPivot(86, 2.5),
+        atPivot(24, 4),
+      ];
+      const blade = k.solidSvg(k.extrude(bladeRing, 35.5, 5, P, { convex: true, bevel: 0.3 }), {
+        tone: 'hi',
+        lit: true,
+        crease: 'faint',
+      });
+
+      const boxPlan: k.Plan = { x: 24, y: -38, w: 86, d: 76, r: 4 };
+      const areaSlab = k.slabOf(boxPlan, 6, 56, P, 4, 0.5);
+      const areaLines =
+        k.lineSvg(areaSlab.outline, { tone: areaActive ? 'red' : 'lo', dashed: !areaActive }) +
+        k.lineSvg(areaSlab.crease, { tone: areaActive ? 'red' : 'faint', dashed: !areaActive });
+
+      const gridPts = areaActive ? k.dotGrid(32, -30, 6, 5, 13, 34, P) : [];
+      const activeGrid = areaActive ? k.dotsSvg(gridPts, { size: 1.5, tone: 'red', pulse: true }) : '';
+      const areaBaseGlow = areaActive
+        ? `<path d="${areaSlab.top}" fill="var(--tde-red-bg)" stroke="none"/>`
+        : `<path d="${areaSlab.top}" fill="var(--tde-red-bg)" opacity="0.25" stroke="none"/>`;
+
+      return [grip, guard, blade, areaBaseGlow, areaLines, activeGrid].join('');
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-tde-weapon-rig]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const dyn = root.querySelector<SVGGElement>('[data-weapon-dynamic]')!;
+      const readout = root.querySelector<HTMLElement>('[data-weapon-readout]')!;
+      const phasePill = root.querySelector<HTMLElement>('[data-weapon-phase]')!;
+      const swingBtn = root.querySelector<HTMLButtonElement>('[data-weapon-swing]')!;
+      const holdBtn = root.querySelector<HTMLButtonElement>('[data-weapon-inspect-box]')!;
+
+      let holdActive = false;
+      let swinging = false;
+      let elapsed = 0;
+      let last = 0;
+      let raf = 0;
+
+      function updateStatic(active: boolean) {
+        dyn.innerHTML = renderWeapon(0, active);
+        readout.textContent = active ? 'ACTIVE · DAMAGE AREA ON' : 'IDLE · DAMAGE AREA OFF';
+        phasePill.textContent = active ? 'DamageArea Collider: ENABLED' : 'Pivot (0,0,0) → AreaOffset +Z';
+      }
+
+      function tick(now: number) {
+        if (!swinging) return;
+        const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+        last = now;
+        elapsed += dt;
+
+        // 0.00 - 0.27s: Wind-up (0 -> -34°), DamageArea OFF
+        // 0.27 - 0.50s: Active Slash (-34° -> +36°), DamageArea ON
+        // 0.50 - 0.90s: Recovery (+36° -> 0°), DamageArea OFF
+        let angle = 0;
+        let areaOn = holdActive;
+
+        if (elapsed < 0.27) {
+          const t = elapsed / 0.27;
+          const ease = 1 - Math.pow(1 - t, 3);
+          angle = -34 * ease;
+          readout.textContent = `WIND-UP ${elapsed.toFixed(2)}s · AREA OFF`;
+          phasePill.textContent = 'InitialDelay running (no hit yet)';
+        } else if (elapsed < 0.50) {
+          const t = (elapsed - 0.27) / 0.23;
+          const ease = 1 - Math.pow(1 - t, 2);
+          angle = -34 + 70 * ease;
+          areaOn = true;
+          readout.textContent = `ACTIVE ${elapsed.toFixed(2)}s · DAMAGE ON`;
+          phasePill.textContent = 'ActiveDuration: Damage area is on';
+        } else if (elapsed < 0.90) {
+          const t = (elapsed - 0.50) / 0.40;
+          const ease = 1 - Math.pow(1 - t, 3);
+          angle = 36 * (1 - ease);
+          readout.textContent = `RECOVERY ${elapsed.toFixed(2)}s · AREA OFF`;
+          phasePill.textContent = 'Follow-through (safe window)';
+        } else {
+          swinging = false;
+          raf = 0;
+          last = 0;
+          updateStatic(holdActive);
+          return;
+        }
+
+        dyn.innerHTML = renderWeapon(angle, areaOn);
+        raf = requestAnimationFrame(tick);
+      }
+
+      swingBtn.addEventListener('click', () => {
+        if (reduceMotion.matches) {
+          holdActive = !holdActive;
+          holdBtn.setAttribute('aria-pressed', String(holdActive));
+          updateStatic(holdActive);
+          return;
+        }
+        if (raf) cancelAnimationFrame(raf);
+        swinging = true;
+        elapsed = 0;
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      });
+
+      holdBtn.addEventListener('click', () => {
+        holdActive = !holdActive;
+        holdBtn.setAttribute('aria-pressed', String(holdActive));
+        if (!swinging) updateStatic(holdActive);
+      });
+    });
+  }
+
+  initWeaponRigs();
+  document.addEventListener('astro:page-load', initWeaponRigs);
+</script>

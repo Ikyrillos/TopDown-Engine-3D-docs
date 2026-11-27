@@ -1,0 +1,303 @@
+---
+export interface Props {
+  moduleId: string;
+  title?: string;
+  checks: string[];
+}
+
+const {
+  moduleId,
+  title = 'Tick each item as you confirm it',
+  checks,
+} = Astro.props;
+---
+
+<section
+  class="tde-checkpoint not-content"
+  data-tde-checkpoint
+  data-module-id={moduleId}
+  aria-label={`Checkpoint for module ${moduleId}`}
+>
+  <div class="tde-cp-header">
+    <div class="tde-cp-title-wrap">
+      <span class="tde-cp-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+          <path
+            class="tde-cp-check-path"
+            d="M3.2 8.4L6.4 11.4L12.8 4.8"
+            pathLength="1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <h3 class="tde-cp-title">{title}</h3>
+    </div>
+    <div class="tde-cp-actions">
+      <span class="tde-cp-count" data-cp-count>0 / {checks.length}</span>
+      <button type="button" class="tde-cp-reset" data-cp-reset title="Clear saved checkboxes for this module">
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <ul class="tde-cp-list">
+    {checks.map((item, idx) => (
+      <li class="tde-cp-item">
+        <label class="tde-cp-label">
+          <input
+            type="checkbox"
+            class="tde-cp-box"
+            data-cp-index={idx}
+          />
+          <span class="tde-cp-text">{item}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  function initCheckpoints() {
+    const containers = document.querySelectorAll<HTMLElement>('[data-tde-checkpoint]');
+    containers.forEach((container) => {
+      if (container.dataset.initialized === 'true') return;
+      container.dataset.initialized = 'true';
+
+      const moduleId = container.dataset.moduleId || 'unknown';
+      const storageKey = `tde-guide-v1:${moduleId}`;
+      const boxes = Array.from(container.querySelectorAll<HTMLInputElement>('.tde-cp-box'));
+      const countEl = container.querySelector<HTMLElement>('[data-cp-count]');
+      const resetBtn = container.querySelector<HTMLButtonElement>('[data-cp-reset]');
+
+      function loadState(): boolean[] {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return boxes.map(() => false);
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return boxes.map((_, i) => Boolean(parsed[i]));
+          }
+        } catch {
+          // ignore storage failures
+        }
+        return boxes.map(() => false);
+      }
+
+      function saveState(state: boolean[]) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+          window.dispatchEvent(new CustomEvent('tde-progress-updated', { detail: { moduleId, state } }));
+        } catch {
+          // ignore storage failures
+        }
+      }
+
+      function render() {
+        const checkedCount = boxes.filter((b) => b.checked).length;
+        if (countEl) {
+          countEl.textContent = `${checkedCount} / ${boxes.length}`;
+        }
+        container.classList.toggle('is-complete', checkedCount === boxes.length && boxes.length > 0);
+      }
+
+      const initial = loadState();
+      boxes.forEach((box, idx) => {
+        box.checked = Boolean(initial[idx]);
+        box.addEventListener('change', () => {
+          const next = boxes.map((b) => b.checked);
+          saveState(next);
+          render();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          boxes.forEach((b) => {
+            b.checked = false;
+          });
+          saveState(boxes.map(() => false));
+          render();
+        });
+      }
+
+      render();
+    });
+  }
+
+  initCheckpoints();
+  document.addEventListener('astro:page-load', initCheckpoints);
+</script>
+
+<style>
+  .tde-checkpoint {
+    margin: 1.5rem 0;
+    padding: 1rem 1.15rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-left: 4px solid var(--sl-color-accent);
+    border-radius: 0.65rem;
+    transition:
+      border-color 200ms var(--tde-ease-out),
+      background-color 200ms var(--tde-ease-out);
+  }
+
+  .tde-checkpoint.is-complete {
+    border-left-color: var(--tde-green-border);
+    background: var(--tde-green-bg);
+  }
+
+  .tde-cp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tde-cp-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .tde-cp-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 999px;
+    background: var(--tde-blue-bg);
+    border: 1px solid var(--tde-blue-border);
+    color: var(--tde-blue-text);
+    transition:
+      background-color 200ms var(--tde-ease-out),
+      border-color 200ms var(--tde-ease-out),
+      color 200ms var(--tde-ease-out);
+  }
+
+  .tde-cp-check-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0.35;
+    opacity: 0.55;
+    transition:
+      stroke-dashoffset 280ms var(--tde-ease-out),
+      opacity 200ms var(--tde-ease-out);
+  }
+
+  .tde-checkpoint.is-complete .tde-cp-icon {
+    background: var(--tde-green-bg);
+    border-color: var(--tde-green-border);
+    color: var(--tde-green-text);
+  }
+
+  .tde-checkpoint.is-complete .tde-cp-check-path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .tde-cp-title {
+    margin: 0 !important;
+    font-size: 1rem !important;
+    color: var(--tde-text);
+  }
+
+  .tde-cp-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tde-cp-count {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--tde-card-bg-alt);
+    border: 1px solid var(--tde-border);
+    color: var(--tde-text);
+  }
+
+  .tde-cp-reset {
+    cursor: pointer;
+    font-size: 0.76rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--tde-border);
+    background: transparent;
+    color: var(--tde-text-muted);
+    transition:
+      color 150ms var(--tde-ease-out),
+      border-color 150ms var(--tde-ease-out),
+      transform 120ms var(--tde-ease-out);
+  }
+
+  .tde-cp-reset:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tde-cp-reset:hover {
+      color: var(--tde-text);
+      border-color: var(--tde-border-strong);
+    }
+  }
+
+  .tde-cp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tde-cp-item {
+    margin: 0;
+  }
+
+  .tde-cp-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--tde-text);
+  }
+
+  .tde-cp-box {
+    margin-top: 0.25rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--sl-color-accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .tde-cp-text {
+    transition: color 160ms var(--tde-ease-out), opacity 160ms var(--tde-ease-out);
+  }
+
+  .tde-cp-box:checked + .tde-cp-text {
+    text-decoration: line-through;
+    color: var(--tde-text-muted);
+    opacity: 0.82;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tde-cp-check-path {
+      stroke-dashoffset: 0;
+      transition: opacity 150ms ease;
+    }
+    .tde-cp-reset:active {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,291 @@
+---
+title: 2.3 Projectile Weapons
+description: Build a pooled 3D projectile and a ProjectileWeapon in TopDown Engine, kill the target dummy in three shots, then add mouse aim, spread, and reloading.
+---
+
+import Predict from '../../../components/Predict.astro';
+import Sources from '../../../components/Sources.astro';
+import Recall from '../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import ProjectileFlowDiagram from '../../../components/diagrams/ProjectileFlowDiagram.astro';
+import FiringRange from '../../../components/FiringRange.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="2.3"
+  goal="Build a blaster that fires pooled bullets and kills the 30 HP target dummy in three shots."
+  needs={[
+    { id: '1.4', label: 'Target Dummy with Health', href: '/character/dummy/' },
+    { id: '2.1', label: 'Weapon Anatomy', href: '/weapons/weapon-anatomy/' },
+    { id: '4.1', label: 'Hand Socket & Grip Offset', href: '/equip/hand-socket/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+<Recall id="2.3" />
+
+Field names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+## The idea
+
+A melee weapon switches a damage area on and off. A projectile weapon sends out separate objects that carry their own damage. It reuses them from a **pool**, so each bullet has to return to the pool when it is done.
+
+<ProjectileFlowDiagram />
+
+You build two prefabs: `BasicBullet`, which moves and does damage, and `BasicBlasterWeapon`, which decides when and where to fire.
+
+## Part 1: Build the bullet
+
+<Steps>
+
+1. Create an empty GameObject named `BasicBullet` at `(0, 0, 0)`. Set its **Layer** to `Projectile` (create it if your project does not have it).
+
+2. Add a child **Sphere** named `BulletModel`, set its scale to `(0.25, 0.25, 0.25)`, and **remove its collider**.
+
+3. On the `BasicBullet` root, add:
+   - **Sphere Collider**: **Is Trigger** on, **Radius** `0.125`.
+   - **Rigidbody**: **Use Gravity** off, **Is Kinematic** on. The bullet will not move without a Rigidbody.
+
+4. Add the **Projectile** component:
+   - **Speed**: `300`. The engine moves the bullet at `Speed ÷ 10`, so this is 30 units per second.
+   - **Life Time**: `2`. The default `0` means a missed bullet never returns to the pool.
+   - Leave **Direction Can Be Changed By Spawner** on. The weapon overwrites **Direction** on every shot.
+
+5. Add the **Health** component so the bullet can remove itself:
+   - **Initial Health** and **Maximum Health**: `1`.
+   - **Destroy On Death**: on, **Delay Before Destruction**: `0`. For a pooled object this switches it off instead of deleting it.
+   - Leave **Reset Health On Enable** on, so the next shot starts with full health.
+
+6. Add the **Damage On Touch** component:
+   - **Target Layer Mask**: `Enemies` and `Obstacles`.
+   - **Min / Max Damage Caused**: `10` / `10`.
+   - **Invincibility Duration**: `0.1`. This is how long the **target** ignores further hits, so keep it below the weapon's Time Between Uses.
+   - **Damage Taken Every Time**: `1`. The bullet damages itself on every hit, including walls.
+
+7. Save it as `Assets/_Guide/Prefabs/BasicBullet.prefab` and delete the copy in the scene.
+
+</Steps>
+
+<UnityInspector
+  objectName="BasicBullet"
+  layer="Projectile"
+  caption="The bullet root. All five components sit on the same GameObject."
+  components={[
+    {
+      name: 'Projectile',
+      fields: [
+        { name: 'Speed', value: '300', tone: 'lit', note: '30 units per second' },
+        { name: 'Life Time', value: '2', tone: 'amber', note: 'Default is 0' },
+      ],
+    },
+    {
+      name: 'Health',
+      fields: [
+        { name: 'Initial / Maximum Health', value: '1 / 1' },
+        { name: 'Destroy On Death', value: 'true' },
+      ],
+    },
+    {
+      name: 'Damage On Touch',
+      fields: [
+        { name: 'Target Layer Mask', value: 'Enemies, Obstacles', tone: 'green' },
+        { name: 'Min / Max Damage Caused', value: '10 / 10' },
+        { name: 'Invincibility Duration', value: '0.1', tone: 'amber', note: 'Default is 0.5' },
+        { name: 'Damage Taken Every Time', value: '1', tone: 'amber', note: 'Returns on hit' },
+      ],
+    },
+  ]}
+/>
+
+## Part 2: Build the weapon
+
+<Steps>
+
+1. Create an empty GameObject named `BasicBlasterWeapon` at `(0, 0, 0)`. Its origin is the grip, and `+Z` is forward, as in [2.1 Weapon Anatomy](/weapons/weapon-anatomy/).
+
+2. Add a child **Cube** named `WeaponModel`, **remove its collider**, set its scale to `(0.15, 0.15, 0.6)`, and move it to `(0, 0, 0.3)`.
+
+3. On the root, add **Projectile Weapon**:
+   - **Trigger Mode**: `Auto` (keeps firing while you hold the button).
+   - **Delay Before Use**: `0`.
+   - **Time Between Uses**: `0.25`.
+   - **Projectile Spawn Offset**: `(0, 0, 0.7)`, just past the end of the barrel.
+   - **Projectiles Per Shot**: `1`.
+
+4. On the same root, add **MM Simple Object Pooler**:
+   - **Game Object To Pool**: `BasicBullet.prefab`.
+   - **Pool Size**: `20`.
+   - **Pool Can Expand**: on.
+
+5. Select the weapon and check that a small white wire sphere appears just in front of the barrel. That is where bullets spawn.
+
+6. Save it as `Assets/_Guide/Prefabs/BasicBlasterWeapon.prefab` and delete the copy in the scene.
+
+</Steps>
+
+<UnityInspector
+  objectName="BasicBlasterWeapon"
+  caption="The weapon finds the pooler on its own GameObject when Object Pooler is left empty."
+  components={[
+    {
+      name: 'Projectile Weapon',
+      fields: [
+        { name: 'Trigger Mode', value: 'Auto' },
+        { name: 'Time Between Uses', value: '0.25', tone: 'lit' },
+        { name: 'Projectile Spawn Offset', value: '(0, 0, 0.7)', tone: 'lit' },
+        { name: 'Object Pooler', value: 'None (found automatically)' },
+      ],
+    },
+    {
+      name: 'MM Simple Object Pooler',
+      fields: [
+        { name: 'Game Object To Pool', value: 'BasicBullet', tone: 'green' },
+        { name: 'Pool Size', value: '20' },
+        { name: 'Pool Can Expand', value: 'true' },
+      ],
+    },
+  ]}
+/>
+
+## Part 3: Equip it and fire
+
+<Steps>
+
+1. On `PlayerCharacter` → **Character Handle Weapon**, set **Initial Weapon** to `BasicBlasterWeapon` for this test. Keep the same **Weapon Attachment** as in module 4.1.
+
+2. Open **Edit → Project Settings → Physics** and confirm that `Projectile` collides with `Enemies` and `Obstacles` in the **Layer Collision Matrix**.
+
+3. Press **Play**. In the Hierarchy, find the object named `[SimpleObjectPooler] BasicBullet`.
+
+   <Predict ask="how many bullets does it hold before you fire, and are they active?">
+   Twenty, all inactive. That is the Pool Size.
+   </Predict>
+
+4. Stand so that the **barrel**, not the middle of your character, points at `TargetDummy`. The socket sits to the character's right, so a centred stance only grazes the dummy.
+
+5. Hold the attack button. Health should drop `30 → 20 → 10 → 0`, and each bullet should return to the pool where it hits.
+
+6. Fire into empty space. After 2 seconds the bullets should become inactive again, and the pool should still hold 20.
+
+7. Stop Play mode and set **Initial Weapon** back to `BasicSwordWeapon`, because the melee modules expect the sword. To carry both weapons, continue to [4.2 Runtime Equip & Switching](/equip/switching/).
+
+</Steps>
+
+## Check your values
+
+<FiringRange />
+
+The range is a timing model, so use it to catch mistakes, not to predict exact frames.
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/2.3/</code>):</strong> Add a short clip of three shots killing the dummy, with the pool expanded in the Hierarchy.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="2.3"
+  checks={[
+    "BasicBullet has a trigger Sphere Collider, kinematic Rigidbody, Projectile, Health, and Damage On Touch.",
+    "BasicBlasterWeapon has Projectile Weapon and MM Simple Object Pooler, with BasicBullet assigned.",
+    "Three shots take TargetDummy from 30 HP to 0.",
+    "Bullets return to the pool when they hit the dummy or a wall.",
+    "Missed bullets return to the pool after 2 seconds and the pool does not keep growing."
+  ]}
+/>
+
+## Optional extras
+
+Get the three-shot test passing first. Then add these one at a time.
+
+### Aim with the mouse
+
+Without an aim component, bullets leave along the weapon's own forward direction, which follows your character's model.
+
+<Steps>
+
+1. Add **Weapon Aim 3D** to `BasicBlasterWeapon`.
+
+2. Set **Aim Control** to `Mouse`. The default, `SecondaryMovement`, reads a second stick, so it does nothing with only a mouse and keyboard.
+
+3. On `PlayerCharacter` → **Character Orientation 3D**, set **Rotation Mode** to `WeaponDirection` or `Both` and keep **Should Rotate To Face Weapon Direction** on, so the model turns with the aim.
+
+</Steps>
+
+### Fire a spread
+
+Set **Projectiles Per Shot** to `5`, **Spread** to `(0, 15, 0)`, and turn **Random Spread** off. The five bullets fan out evenly from −15° to +15°. Spread uses the **Y** value for a top-down fan.
+
+Pellets from one shot arrive together. With any Invincibility Duration above `0`, only the first one damages the target. Set it to `0` on the pellet if every hit should count.
+
+### Add a magazine and reload
+
+On **Projectile Weapon**, turn **Magazine Based** on, then set **Magazine Size** `12`, **Reload Time** `1.5`, and **Auto Reload** on. You can also reload early with your **Reload** input binding.
+
+On its own this gives unlimited reserve ammo. Limited ammo taken from an inventory needs a **Weapon Ammo** component and an ammo item, which this guide does not cover yet.
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Nothing comes out when you fire.",
+      cause: "There is no pooler on the weapon (the Console warns about this), or Game Object To Pool is empty.",
+      fix: "Put MM Simple Object Pooler on the same GameObject as Projectile Weapon and assign BasicBullet."
+    },
+    {
+      symptom: "Bullets appear but crawl, or die just short of the dummy.",
+      cause: "Speed is divided by 10 before it is applied. A value of 20 means 2 units per second.",
+      fix: "Use a Speed of about 300 and a Life Time of 2."
+    },
+    {
+      symptom: "Bullets hang in the air at the spawn point.",
+      cause: "The bullet root has no Rigidbody, or Speed is 0.",
+      fix: "Add a kinematic Rigidbody to the bullet root and set Speed."
+    },
+    {
+      symptom: "Only every other shot does damage.",
+      cause: "The bullet's Invincibility Duration is longer than Time Between Uses. The default is 0.5 seconds.",
+      fix: "Set Damage On Touch, Invincibility Duration to 0.1 on the bullet prefab."
+    },
+    {
+      symptom: "Bullets pass through the dummy.",
+      cause: "The dummy's layer is missing from Target Layer Mask, or the collision matrix has Projectile and Enemies unticked.",
+      fix: "Check the dummy is on Enemies, the mask includes it, and the matrix box is ticked."
+    },
+    {
+      symptom: "Bullets damage the dummy but keep flying.",
+      cause: "The bullet has no Health component, or Damage Taken Every Time is 0.",
+      fix: "Add Health with 1 hit point and set Damage Taken Every Time to 1."
+    },
+    {
+      symptom: "Bullets vanish the moment they leave the barrel.",
+      cause: "The mask includes a layer that sits at the muzzle, such as Ground or Default, or a collider is still on WeaponModel. The shooter itself is already ignored.",
+      fix: "Keep the mask to Enemies and Obstacles, remove the barrel collider, and check the spawn point is above the floor."
+    },
+    {
+      symptom: "Bullets spawn somewhere other than Projectile Spawn Offset.",
+      cause: "Projectile Spawn on Character Handle Weapon, Weapon Use Transform, or Spawn Transforms is set. Each one overrides the offset.",
+      fix: "Leave those empty while following this module."
+    },
+    {
+      symptom: "Your character disappears when a bullet hits something.",
+      cause: "Nest Under This is on in the pooler, so bullets are children of the player. A dying bullet's Health then disables the parent Character.",
+      fix: "Leave Nest Under This off on MM Simple Object Pooler."
+    }
+  ]}
+/>
+
+<Sources id="2.3" />
+
+<NextModule
+  id="4.2"
+  title="Runtime Equip & Weapon Switching"
+  href="/equip/switching/"
+  summary="Swap between the sword and the blaster while the game runs."
+/>

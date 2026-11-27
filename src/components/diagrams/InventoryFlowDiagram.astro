@@ -1,0 +1,165 @@
+---
+// Diagram 7: Interactive Inventory flow: item asset, picker, inventory, equip + string match check
+---
+
+<figure class="tde-diagram not-content" data-tde-inv-flow aria-label="Interactive inventory flow diagram">
+  <div class="tde-diagram-header">
+    <span class="tde-diagram-title">7 · Inventory Flow: Item Asset → Picker → Inventory → Equip</span>
+    <span class="tde-diagram-tag" data-inv-status>Inventory Name: "WeaponInventory" (Matched)</span>
+  </div>
+
+  <svg viewBox="0 0 860 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive inventory data flow from InventoryWeapon asset and ItemPicker into CharacterInventory and CharacterHandleWeapon">
+    <defs>
+      <marker id="inv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tde-blue-text)" />
+      </marker>
+    </defs>
+
+    <!-- 1. Item Asset -->
+    <rect x="18" y="42" width="180" height="128" rx="8" fill="var(--tde-purple-bg)" stroke="var(--tde-purple-border)" stroke-width="1.5" />
+    <text x="108" y="66" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-purple-text)" font-family="var(--sl-font-mono)">1. ITEM ASSET</text>
+    <text x="108" y="88" font-size="12" font-weight="600" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">InventoryWeapon</text>
+    <text x="108" y="106" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">(ScriptableObject)</text>
+    <text x="108" y="128" font-size="10.5" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">TargetInventoryName:</text>
+    <text x="108" y="145" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--tde-purple-text)" font-family="var(--sl-font-mono)">"WeaponInventory"</text>
+    <text x="108" y="161" font-size="10.5" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">EquippableWeapon → Prefab</text>
+
+    <line x1="198" y1="106" x2="228" y2="106" stroke="var(--tde-blue-text)" stroke-width="1.75" marker-end="url(#inv-arrow)" />
+
+    <!-- 2. Item Picker -->
+    <rect x="232" y="42" width="176" height="128" rx="8" fill="var(--tde-amber-bg)" stroke="var(--tde-amber-border)" stroke-width="1.5" />
+    <text x="320" y="66" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-amber-text)" font-family="var(--sl-font-mono)">2. SCENE PICKER</text>
+    <text x="320" y="88" font-size="12" font-weight="600" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">ItemPicker</text>
+    <text x="320" y="108" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Trigger Collider in level</text>
+    <text x="320" y="128" font-size="10.5" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">Item = SwordItem</text>
+    <text x="320" y="146" font-size="10.5" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">Quantity = 1</text>
+
+    <line x1="408" y1="106" x2="438" y2="106" stroke="var(--tde-blue-text)" stroke-width="1.75" marker-end="url(#inv-arrow)" />
+
+    <!-- 3. CharacterInventory -->
+    <rect data-inv-box3 x="442" y="42" width="192" height="128" rx="8" fill="var(--tde-blue-bg)" stroke="var(--tde-blue-border)" stroke-width="1.5" />
+    <text x="538" y="66" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-blue-text)" font-family="var(--sl-font-mono)">3. INVENTORY</text>
+    <text x="538" y="88" font-size="12" font-weight="600" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">CharacterInventory</text>
+    <text x="538" y="110" font-size="10.5" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">WeaponInventoryName:</text>
+    <text data-inv-name x="538" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="var(--tde-green-text)" font-family="var(--sl-font-mono)">"WeaponInventory" ✓</text>
+    <text x="538" y="148" font-size="10.5" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Matches scene Inventory</text>
+
+    <line x1="634" y1="106" x2="664" y2="106" stroke="var(--tde-blue-text)" stroke-width="1.75" marker-end="url(#inv-arrow)" />
+
+    <!-- 4. Equip to CharacterHandleWeapon -->
+    <rect data-inv-box4 x="668" y="42" width="174" height="128" rx="8" fill="var(--tde-green-bg)" stroke="var(--tde-green-border)" stroke-width="1.5" />
+    <text data-inv-step4-title x="755" y="66" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-green-text)" font-family="var(--sl-font-mono)">4. EQUIPPED</text>
+    <text x="755" y="88" font-size="12" font-weight="600" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">CharacterHandleWeapon</text>
+    <text data-inv-step4-line1 x="755" y="110" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Instantiates prefab into</text>
+    <text data-inv-step4-line2 x="755" y="128" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">WeaponAttachment</text>
+    <text data-inv-step4-cmd x="755" y="148" font-size="10.5" text-anchor="middle" fill="var(--tde-green-text)" font-family="var(--sl-font-mono)">ChangeWeapon()</text>
+
+    <!-- Bottom bar -->
+    <rect x="18" y="192" width="824" height="44" rx="6" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border)" />
+    <text x="430" y="218" font-size="11.5" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">
+      Exact string match required across <tspan fill="var(--tde-text)" font-family="var(--sl-font-mono)">InventoryWeapon.TargetInventoryName</tspan>, <tspan fill="var(--tde-text)" font-family="var(--sl-font-mono)">CharacterInventory</tspan>, and the UI <tspan fill="var(--tde-text)" font-family="var(--sl-font-mono)">Inventory</tspan>.
+    </text>
+
+    <!-- Signal dot -->
+    <circle data-inv-pulse cx="108" cy="106" r="6" fill="var(--tde-green-text)" opacity="0" />
+  </svg>
+
+  <div class="tde-ctrl-bar">
+    <div class="tde-ctrl-group">
+      <button type="button" class="tde-ctrl-btn is-success" data-inv-sim data-icon="play">
+        Simulate Pickup &amp; Equip
+      </button>
+    </div>
+    <div class="tde-ctrl-group" role="group" aria-label="Inventory name string test">
+      <button type="button" class="tde-ctrl-btn is-success" aria-pressed="true" data-inv-match="match" data-icon="check">
+        Name = "WeaponInventory"
+      </button>
+      <button type="button" class="tde-ctrl-btn is-danger" aria-pressed="false" data-inv-match="typo" data-icon="cross">
+        Typo = "Weapons"
+      </button>
+    </div>
+  </div>
+
+  <figcaption class="tde-diagram-caption">
+    Weapons equipped through Inventory Engine need an <code>InventoryWeapon</code> asset pointing to your weapon prefab, an exact matching inventory name string, and a <code>CharacterInventory</code> ability alongside <code>CharacterHandleWeapon</code>.
+  </figcaption>
+</figure>
+
+<script>
+  function initInvFlows() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll<HTMLElement>('[data-tde-inv-flow]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const statusEl = root.querySelector<HTMLElement>('[data-inv-status]')!;
+      const nameTxt = root.querySelector<SVGTextElement>('[data-inv-name]')!;
+      const box3 = root.querySelector<SVGRectElement>('[data-inv-box3]')!;
+      const box4 = root.querySelector<SVGRectElement>('[data-inv-box4]')!;
+      const step4Title = root.querySelector<SVGTextElement>('[data-inv-step4-title]')!;
+      const step4L1 = root.querySelector<SVGTextElement>('[data-inv-step4-line1]')!;
+      const step4L2 = root.querySelector<SVGTextElement>('[data-inv-step4-line2]')!;
+      const step4Cmd = root.querySelector<SVGTextElement>('[data-inv-step4-cmd]')!;
+      const pulse = root.querySelector<SVGCircleElement>('[data-inv-pulse]')!;
+      const simBtn = root.querySelector<HTMLButtonElement>('[data-inv-sim]')!;
+      const matchBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-inv-match]'));
+
+      let matched = true;
+      let anim: Animation | null = null;
+
+      function render(note?: string) {
+        nameTxt.textContent = matched ? '"WeaponInventory" (match)' : '"Weapons" (mismatch)';
+        nameTxt.setAttribute('fill', matched ? 'var(--tde-green-text)' : 'var(--tde-red-text)');
+        box3.setAttribute('stroke', matched ? 'var(--tde-blue-border)' : 'var(--tde-red-border)');
+
+        box4.setAttribute('fill', matched ? 'var(--tde-green-bg)' : 'var(--tde-red-bg)');
+        box4.setAttribute('stroke', matched ? 'var(--tde-green-border)' : 'var(--tde-red-border)');
+        step4Title.textContent = matched ? '4. EQUIPPED' : '4. NOT EQUIPPED';
+        step4Title.setAttribute('fill', matched ? 'var(--tde-green-text)' : 'var(--tde-red-text)');
+        step4L1.textContent = matched ? 'Instantiates prefab into' : 'Auto-equip skipped or';
+        step4L2.textContent = matched ? 'WeaponAttachment' : 'item fails to register!';
+        step4Cmd.textContent = matched ? 'ChangeWeapon()' : '(Silent Failure)';
+        step4Cmd.setAttribute('fill', matched ? 'var(--tde-green-text)' : 'var(--tde-red-text)');
+
+        statusEl.textContent = note || (matched ? 'Inventory Name: "WeaponInventory" (Matched)' : 'Typo: "Weapons" ≠ "WeaponInventory"');
+      }
+
+      simBtn.addEventListener('click', () => {
+        if (anim) anim.cancel();
+        const pts: Array<[number, number]> = matched
+          ? [[108, 106], [320, 106], [538, 106], [755, 106]]
+          : [[108, 106], [320, 106], [538, 106]];
+
+        if (reduceMotion.matches) {
+          render(matched ? 'EQUIPPED · ChangeWeapon() spawned sword in WeaponAttachment' : 'DROPPED AT STEP 3 · Inventory name mismatch prevented equip');
+          return;
+        }
+
+        pulse.setAttribute('fill', matched ? 'var(--tde-green-text)' : 'var(--tde-red-text)');
+        pulse.setAttribute('opacity', '1');
+        anim = pulse.animate(
+          pts.map(([x, y]) => ({ transform: `translate(${x - 108}px, ${y - 106}px)` })),
+          { duration: 480, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        );
+        anim.onfinish = () => {
+          pulse.setAttribute('opacity', '0');
+          render(matched ? 'EQUIPPED · ChangeWeapon() spawned sword in WeaponAttachment' : 'FAILED AT STEP 3 · Inventory name mismatch prevented equip');
+        };
+      });
+
+      matchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          matched = btn.dataset.invMatch === 'match';
+          matchBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          render();
+        });
+      });
+
+      render();
+    });
+  }
+
+  initInvFlows();
+  document.addEventListener('astro:page-load', initInvFlows);
+</script>

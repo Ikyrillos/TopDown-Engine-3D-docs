@@ -1,0 +1,97 @@
+---
+title: 0.1 Minimal 3D Test Scene
+description: Assemble the minimum Unity 3D scene objects and TopDown Engine managers required to spawn a character and read input.
+---
+
+import Predict from '../../../components/Predict.astro';
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="0.1"
+  goal="Create a clean 3D sandbox scene containing the required TopDown Engine managers, a ground collider, and a spawn point with zero console errors on Play."
+  needs={[]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+  shortestPath={true}
+/>
+
+## The idea
+
+A TopDown Engine scene needs a few **managers**: invisible objects that run the game for you. One creates the player, one reads your controls, one handles pausing. Build the smallest scene that has them, and you will know what each is for when something breaks.
+
+## Steps
+
+<Steps>
+
+1. Create a new empty scene (for example, `Assets/_Guide/Scenes/Sandbox3D.unity`) and save it.
+2. Add a **Ground** surface: create a 3D `Plane` or `Cube` at `(0, 0, 0)`, scale it to `(20, 1, 20)` if using a Cube, and verify it has a `Collider` on the `Ground` (or `Default`/`Platforms`) layer.
+3. Add a **Main Camera** angled downward from roughly `(0, 14, -10)` with rotation `(55, 0, 0)` so you can clearly see the arena without Cinemachine yet.
+4. Create an empty GameObject named `Managers` and add (or place as children from the TopDown Engine prefabs):
+   - `GameManager` — controls pause state and game loop life cycle.
+   - `InputManager` — reads keyboard/mouse/gamepad axes and weapon actions.
+   - `LevelManager` — spawns the player character at runtime and tracks checkpoints.
+   - `MM Time Manager` — handles freeze frames and time scale changes.
+5. Create an empty GameObject named `InitialSpawnPoint` at `(0, 1, 0)` (raised above the floor so the character does not spawn inside the ground), and **add the `CheckPoint` component** to it.
+6. Select `LevelManager` and assign `InitialSpawnPoint` to its **Initial Spawn Point** field. Leave **Player Prefabs** empty for now until Module `1.2`.
+
+   <Predict ask="when you press Play now, will a character appear?">
+   No. **Player Prefabs** is still empty, so the Level Manager has nothing to create. The Console should show no red errors.
+   </Predict>
+
+7. Press **Play** in Unity and inspect the Console window.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/0.1/</code>):</strong> Add a clean screenshot of the <code>Sandbox3D</code> Hierarchy showing the 4 managers, <code>InitialSpawnPoint</code>, and <code>Ground</code> once verified in Unity.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="0.1"
+  checks={[
+    "Sandbox3D scene has a ground object with an enabled Collider.",
+    "GameManager, InputManager, LevelManager, and MM Time Manager exist in the scene.",
+    "InitialSpawnPoint has a CheckPoint component, sits above the floor (Y ≈ 1.0), and is assigned on LevelManager.",
+    "Pressing Play produces zero NullReferenceException errors in the Console."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "NullReferenceException mentioning GameManager.Instance or InputManager.Instance on Play.",
+      cause: "One of the core singleton managers is missing from the scene or disabled on start.",
+      fix: "Confirm GameManager, InputManager, and MM Time Manager are active root GameObjects in Sandbox3D (do not nest them under a disabled parent)."
+    },
+    {
+      symptom: "Character later spawns at (0, 0, 0) and falls through the floor.",
+      cause: "InitialSpawnPoint has no CheckPoint component or was left unassigned on LevelManager, or Y=0 put the character inside the floor.",
+      fix: "Drag InitialSpawnPoint into LevelManager → Initial Spawn Point and raise its Y position to at least 0.5–1.0."
+    },
+    {
+      symptom: "Input does not respond even when a character is present.",
+      cause: "InputManager is missing, or its PlayerID string does not match the Character's PlayerID.",
+      fix: "Keep PlayerID as Player1 on both InputManager and the Character component until you intentionally add multiple players."
+    }
+  ]}
+/>
+
+The official page describes the spawn point simply as a transform. In the 5.1 scripts the Level Manager field is typed `CheckPoint`, which is why step 5 adds that component.
+
+<Sources id="0.1" />
+
+<NextModule
+  id="1.1"
+  title="Logic Root & Model Child"
+  href="/character/root-and-model/"
+  summary="Build a 3D player prefab with the scripts on the logic root and the visuals on a Model child."
+/>

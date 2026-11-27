@@ -1,0 +1,46 @@
+---
+title: TopDown Engine 3D build guide
+description: Unofficial modular guide for TopDown Engine 3D. Build from an empty Unity scene to melee and projectile weapons that deal damage.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import ShortestPath from '../../components/ShortestPath.astro';
+import LearningPathDiagram from '../../components/diagrams/LearningPathDiagram.astro';
+import ProgressTracker from '../../components/ProgressTracker.astro';
+
+Go from an empty Unity scene to a character that equips a weapon and does damage, one small module at a time.
+
+:::caution[Unofficial guide, not yet run in Unity]
+This is an independent resource for **TopDown Engine 3D**, not affiliated with More Mountains. A module is marked **Verified** only after its steps have been run in a clean Unity project. None has been yet.
+:::
+
+## Shortest path to your first hit
+
+Follow these eight modules in order. Each one starts with a short recall of the last, asks you to predict what Unity will do, and ends with a check. Keep the [glossary](/reference/glossary/) and [values sheet](/reference/values/) open.
+
+<ShortestPath />
+
+## Then add more
+
+<CardGrid>
+  <LinkCard title="2.3 Projectile Weapons" description="A pooled bullet and a blaster, with a firing range to test your values." href="/weapons/projectile-weapon/" />
+  <LinkCard title="3.2 Attack timing" description="Turn animation contact frames into weapon delay values." href="/animation/attack-timing/" />
+  <LinkCard title="4.2 Weapon switching" description="Swap between weapons while the game runs." href="/equip/switching/" />
+  <LinkCard title="6.1 Inventory" description="Hold weapons as items and pick them up in the world." href="/inventory/inventory-setup/" />
+</CardGrid>
+
+## How the modules connect
+
+<LearningPathDiagram />
+
+## Your progress
+
+<ProgressTracker />
+
+## What version 1 covers
+
+| Included | Not covered |
+| --- | --- |
+| 3D scenes, characters, melee and projectile weapons, equip, damage | 2D workflows |
+| Animator parameters and an attack timing calculator | Enemy AI and patrols |
+| Inventory Engine basics and item pickers | Multiplayer, save and load, translations |

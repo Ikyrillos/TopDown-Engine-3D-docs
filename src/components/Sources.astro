@@ -1,0 +1,53 @@
+---
+// One primary source per module, plus where to ask. Every URL here was loaded on 2026-11-27.
+interface Props {
+  id: string;
+}
+
+const docs = 'https://topdown-engine-docs.moremountains.com/';
+const sources: Record<string, [page: string, title: string]> = {
+  '0.1': ['minimal-scene-requirements.html', 'Minimal Scene Requirements'],
+  '0.2': ['', 'TopDown Engine documentation home'],
+  '1.1': ['how-to-create-character.html', 'How to create your own character?'],
+  '1.2': ['adding-character-level.html', 'Adding your character to your scene'],
+  '1.3': ['character-abilities.html', 'Character Abilities'],
+  '1.4': ['health-damage.html', 'Health & Damage'],
+  '2.1': ['weapons.html', 'Weapons'],
+  '2.2': ['weapons.html', 'Weapons'],
+  '2.3': ['weapons.html', 'Weapons'],
+  '3.1': ['animations.html', 'Animations'],
+  '3.2': ['animations.html', 'Animations'],
+  '4.1': ['weapons.html', 'Weapons'],
+  '4.2': ['weapons.html', 'Weapons'],
+  '5.1': ['health-damage.html', 'Health & Damage'],
+  '5.2': ['health-damage.html', 'Health & Damage'],
+  '5.3': ['health-damage.html', 'Health & Damage'],
+  '6.1': ['inventory.html', 'Inventory'],
+  '6.2': ['inventory.html', 'Inventory'],
+};
+
+const entry = sources[Astro.props.id];
+if (!entry) throw new Error(`No source listed for module ${Astro.props.id}`);
+const [page, title] = entry;
+---
+
+<aside class="tde-sources" aria-label="Sources and help">
+  <p>
+    Read the official source: <a href={docs + page}>{title}</a> (More Mountains).
+  </p>
+  <p>
+    Stuck? Check the words in the <a href="/reference/glossary/">glossary</a>, or ask through the
+    <a href="https://topdown-engine.moremountains.com/topdown-engine-contact">TopDown Engine contact and FAQ page</a>.
+    Include your Unity and engine versions.
+  </p>
+</aside>
+
+<style>
+  .tde-sources {
+    margin: 1.5rem 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--tde-border);
+    font-size: 0.9rem;
+    color: var(--tde-text-muted);
+  }
+</style>

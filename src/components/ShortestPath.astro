@@ -1,0 +1,155 @@
+---
+// Home page opener: the eight modules to a first hit, in order, with saved progress.
+const route = [
+  { id: '0.1', title: 'Minimal test scene', gets: 'A scene that runs with the managers in place', href: '/start/test-scene/' },
+  { id: '1.1', title: 'Logic root and model', gets: 'A character prefab that turns correctly', href: '/character/root-and-model/' },
+  { id: '1.2', title: 'Spawn the player', gets: 'Your character appears when you press Play', href: '/character/spawn/' },
+  { id: '1.4', title: 'Target dummy', gets: 'Something with 30 HP to hit', href: '/character/dummy/' },
+  { id: '2.2', title: 'Melee weapon', gets: 'A sword with a damage area', href: '/weapons/melee-weapon/' },
+  { id: '4.1', title: 'Hand socket', gets: 'The sword in the character’s hand', href: '/equip/hand-socket/' },
+  { id: '5.1', title: 'Damage and layers', gets: 'Hits that reach the dummy', href: '/damage/damage-on-touch/' },
+  { id: '5.3', title: 'First hit check', gets: 'The dummy dies in three swings', href: '/damage/first-hit-check/' },
+];
+---
+
+<nav class="tde-route not-content" data-tde-route aria-label="Shortest path to your first hit">
+  <ol>
+    {route.map((step) => (
+      <li>
+        <a href={step.href} data-route-id={step.id}>
+          <span class="tde-route-id">{step.id}</span>
+          <span class="tde-route-title">{step.title}</span>
+          <span class="tde-route-gets">{step.gets}</span>
+          <span class="tde-route-done" data-route-done hidden>Done</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  function markRoute() {
+    document.querySelectorAll<HTMLElement>('[data-route-id]').forEach((link) => {
+      let done = false;
+      try {
+        const saved = JSON.parse(localStorage.getItem(`tde-guide-v1:${link.dataset.routeId}`) || '[]');
+        done = Array.isArray(saved) && saved.length > 0 && saved.every(Boolean);
+      } catch {
+        // storage unavailable: show every module as open
+      }
+      link.classList.toggle('is-done', done);
+      link.querySelector<HTMLElement>('[data-route-done]')!.hidden = !done;
+    });
+  }
+
+  markRoute();
+  window.addEventListener('tde-progress-updated', markRoute);
+  window.addEventListener('pageshow', markRoute);
+  document.addEventListener('astro:page-load', markRoute);
+</script>
+
+<style>
+  .tde-route {
+    margin: 1.5rem 0;
+  }
+
+  .tde-route ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tde-route li {
+    position: relative;
+  }
+
+  /* the rail that joins the eight stops, drawn behind the id pills */
+  .tde-route li::before {
+    content: '';
+    position: absolute;
+    left: calc(1.5rem - 1px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--tde-purple-border);
+  }
+  .tde-route li:first-child::before {
+    top: 50%;
+  }
+  .tde-route li:last-child::before {
+    bottom: 50%;
+  }
+
+  .tde-route a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 12rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.25rem;
+    padding: 0.4rem 0.6rem 0.4rem 0;
+    border-radius: 0.5rem;
+    color: var(--tde-text);
+    text-decoration: none;
+  }
+
+  .tde-route-id {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 2.1rem;
+    border-radius: 999px;
+    border: 2px solid var(--tde-purple-border);
+    /* tint over the page colour so the rail does not show through */
+    background: linear-gradient(var(--tde-purple-bg), var(--tde-purple-bg)), var(--sl-color-bg);
+    font-family: var(--sl-font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .tde-route a.is-done .tde-route-id {
+    border-color: var(--tde-green-border);
+    background: linear-gradient(var(--tde-green-bg), var(--tde-green-bg)), var(--sl-color-bg);
+  }
+
+  .tde-route-title {
+    font-weight: 600;
+  }
+
+  .tde-route-gets {
+    font-size: 0.9rem;
+    color: var(--tde-text-muted);
+    line-height: 1.4;
+  }
+
+  .tde-route-done {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--tde-green-text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tde-route a:hover .tde-route-title {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .tde-route a {
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      row-gap: 0.1rem;
+    }
+    .tde-route-id {
+      grid-row: 1 / span 2;
+    }
+    .tde-route-gets {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .tde-route-done {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>

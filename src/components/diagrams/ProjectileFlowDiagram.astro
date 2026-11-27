@@ -1,0 +1,97 @@
+---
+// 2.3: the life of one shot. A real sequence, so it is an ordered list that stacks on small screens.
+const stages = [
+  { part: 'ProjectileWeapon', does: 'On input, picks the spawn point and the forward direction.' },
+  { part: 'MMSimpleObjectPooler', does: 'Hands over one inactive bullet from its pool.' },
+  { part: 'Projectile', does: 'Moves the bullet at Speed ÷ 10 units per second.' },
+  { part: 'DamageOnTouch', does: 'On a layer in its mask, damages the target and the bullet itself.' },
+  { part: 'Health on the bullet', does: 'Reaches 0, and the bullet returns to the pool.' },
+];
+---
+
+<figure class="tde-flow not-content" aria-label="How one shot travels">
+  <ol>
+    {stages.map((stage) => (
+      <li>
+        <code>{stage.part}</code>
+        <span>{stage.does}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption>A bullet that misses skips the last two stages and returns to the pool when its Life Time ends.</figcaption>
+</figure>
+
+<style>
+  .tde-flow {
+    margin: 1.5rem 0;
+  }
+
+  .tde-flow ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: stage;
+  }
+
+  .tde-flow li {
+    counter-increment: stage;
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 13rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    padding-bottom: 1rem;
+  }
+
+  .tde-flow li::before {
+    content: counter(stage);
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1px solid var(--tde-blue-border);
+    background: var(--tde-blue-bg);
+    color: var(--tde-blue-text);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .tde-flow li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 2rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--tde-border-strong);
+  }
+
+  .tde-flow code {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--tde-text);
+    overflow-wrap: anywhere;
+  }
+
+  .tde-flow span {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-flow figcaption {
+    font-size: 0.85rem;
+    color: var(--tde-text-muted);
+  }
+
+  @media (max-width: 40rem) {
+    .tde-flow li {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+    .tde-flow span {
+      grid-column: 2;
+    }
+  }
+</style>

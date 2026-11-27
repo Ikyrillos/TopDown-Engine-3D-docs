@@ -1,0 +1,29 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default {...Astro.props} />
+
+<div class="tde-unofficial-footer">
+  <p>
+    <strong>Unofficial Build Guide:</strong> Independent community documentation for
+    <strong>TopDown Engine 3D</strong>. Not affiliated with, endorsed by, or maintained by
+    More Mountains. No engine source code or paid asset files are included.
+  </p>
+</div>
+
+<style>
+  .tde-unofficial-footer {
+    margin-top: 2rem;
+    padding: 0.9rem 1.1rem;
+    border-top: 1px solid var(--tde-border);
+    background: var(--tde-card-bg);
+    border-radius: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--tde-text-muted);
+    line-height: 1.5;
+  }
+  .tde-unofficial-footer strong {
+    color: var(--tde-text);
+  }
+</style>

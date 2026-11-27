@@ -1,0 +1,436 @@
+---
+// Fig 02 · Character Hierarchy: Stationary Logic Root vs. Rotating Model & WeaponAttachment
+// Built with the Anatomy isometric engine (true 4-tone solids + live interactive yaw rig).
+import * as k from '../../lib/iso-kit';
+
+const W = 680;
+const H = 370;
+
+const BASE: k.Plan = { x: -136, y: -76, w: 272, d: 152, r: 8 };
+const P = k.fitProjection(
+  [
+    ...k.boxCorners(BASE, -18, 92),
+    [-136, -76, 98],
+    [136, 76, 98],
+  ],
+  W,
+  H,
+  { pad: 24, azimuth: 52, elevation: 30 }
+);
+
+const byDepth = (pts: k.Flat[]) =>
+  [...pts].sort((a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P));
+
+// Static base plate & feet
+const halo = `<path class="iso-halo" d="${k.haloOf(BASE, -17, 12, P)}"/>`;
+const feet = byDepth(k.corners(BASE, 20))
+  .map(
+    ([x, y]) =>
+      k.solidSvg(k.cylinder(x, y, 7, -17, 1.6, P, 24), { tone: 'lo', crease: 'none' }) +
+      k.solidSvg(k.cylinder(x, y, 5.2, -15.4, 3.4, P, 24), { tone: 'mid', crease: 'none' })
+  )
+  .join('');
+
+const baseSlab = k.solidSvg(k.slabOf(BASE, -12, 12, P, 8, 1.6), {
+  tone: 'mid',
+  crease: 'faint',
+  inner: k.lineSvg(k.sideSeam(BASE, -6, P, 8), { tone: 'faint' }),
+});
+
+const baseGroove = k.lineSvg(k.planOutline(k.insetPlan(BASE, 5), 0, P, 8), { tone: 'faint' });
+const cornerScrews = k.corners(BASE, 11)
+  .map(
+    ([x, y]) =>
+      k.lineSvg(k.ring(x, y, 2.2, 0, P, 16), { tone: 'lo' }) +
+      k.dotsSvg([k.iso([x, y, 0], P)], { size: 0.7, tone: 'mid' })
+  )
+  .join('');
+
+// Label plate (bottom-right on bedplate)
+const labelPlan: k.Plan = { x: 64, y: 40, w: 56, d: 22, r: 2.5 };
+const labelPlate =
+  k.solidSvg(k.slabOf(labelPlan, 0, 1, P, 4), { tone: 'mid', crease: 'faint' }) +
+  k.lineSvg(k.planOutline(k.insetPlan(labelPlan, 2), 1, P, 4), { tone: 'faint' }) +
+  k.faceTextSvg(k.topMatrix([70, 50], 1.1, P), 'CHAR-RIG', { size: 5.2, tone: 'hi' }) +
+  k.lineSvg(k.lineOnTop([70, 56], [104, 56], 1.1, P), { tone: 'lo', free: true }) +
+  k.dotsSvg([k.iso([67.5, 44, 1.1], P), k.iso([116.5, 44, 1.1], P)], { size: 0.55, tone: 'mid' });
+
+// World axis reference strip (+Z world fixed)
+const worldStrip: k.Plan = { x: -116, y: 54, w: 162, d: 8, r: 1.5 };
+const worldTicks = k.topTicks(worldStrip.x + 6, worldStrip.x + worldStrip.w - 6, 5, 5, worldStrip.y + 0.8, 0.8, [2, 3.8], P);
+const ruler =
+  k.solidSvg(k.slabOf(worldStrip, 0, 0.8, P, 3), { tone: 'lo', crease: 'none' }) +
+  k.lineSvg(worldTicks.minor, { tone: 'lo' }) +
+  k.lineSvg(worldTicks.major, { tone: 'mid' });
+
+// Stationary Logic Root Pedestal (CharacterController capsule mount — locked at 0°)
+const rootPad = k.solidSvg(k.cylinder(0, 0, 44, 0, 4, P, 48, 0.8), { tone: 'mid', crease: 'lo' });
+const rootRingTicks = k.radialTicks(0, 0, 42.5, 36, 3, 4, [1.4, 2.8], P);
+const rootCapsuleBase = k.solidSvg(k.cylinder(0, 0, 26, 4, 26, P, 40, 0.9), {
+  tone: 'blue',
+  crease: 'lo',
+  inner: k.lineSvg(k.sideArc(0, 0, 26, 17, P, 24), { tone: 'faint' }),
+});
+const rootWire = k.wireSvg(k.iso([-44, 0, 2], P), k.iso([-108, -42, 0], P), {
+  via: [k.iso([-84, 0, 1], P)],
+  tone: 'blue',
+  ends: 'both',
+  size: 1.5,
+});
+
+// Root terminal block on left side of plate
+const rootBoxPlan: k.Plan = { x: -120, y: -56, w: 34, d: 28, r: 3 };
+const rootBox =
+  k.solidSvg(k.slabOf(rootBoxPlan, 0, 8, P, 4, 0.8), { tone: 'mid', crease: 'lo' }) +
+  k.faceTextSvg(k.topMatrix([-115, -39], 8.1, P), 'ROOT', { size: 5.5, tone: 'hi' });
+
+const staticBackSvg = [halo, feet, baseSlab, baseGroove, cornerScrews, labelPlate, ruler, rootBox, rootWire, rootPad,
+  k.lineSvg(rootRingTicks.minor, { tone: 'lo' }),
+  k.lineSvg(rootRingTicks.major, { tone: 'mid' }),
+  rootCapsuleBase,
+].join('');
+
+// Build initial pose (45°) for instant SSR first paint
+function buildModelAtYaw(yawDeg: number, brokenCollider: boolean) {
+  const rad = (yawDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const rot = (x: number, y: number): k.Flat => [x * cos - y * sin, x * sin + y * cos];
+
+  // Rotating turntable disc (Model root)
+  const turntable = k.solidSvg(k.cylinder(0, 0, 31, 30, 5, P, 40, 0.6), { tone: 'hi', lit: true, crease: 'lo' });
+
+  // Model torso prism rotated by yawDeg
+  const torsoPts: k.Flat[] = [
+    rot(-12, -14),
+    rot(12, -14),
+    rot(12, 14),
+    rot(-12, 14),
+  ];
+  const torso = k.solidSvg(k.extrude(torsoPts, 35, 34, P, { convex: true, bevel: 0.7 }), {
+    tone: 'hi',
+    lit: true,
+    crease: 'lo',
+  });
+
+  // Model head / visor indicating +Z facing
+  const headPts: k.Flat[] = [
+    rot(-7, -8),
+    rot(10, -8),
+    rot(10, 8),
+    rot(-7, 8),
+  ];
+  const head = k.solidSvg(k.extrude(headPts, 69, 13, P, { convex: true, bevel: 0.5 }), {
+    tone: 'hi',
+    crease: 'lo',
+  });
+
+  // Hand arm + WeaponAttachment socket pointing +X local (+Z in character forward)
+  const armPts: k.Flat[] = [
+    rot(6, 13),
+    rot(26, 13),
+    rot(26, 20),
+    rot(6, 20),
+  ];
+  const arm = k.solidSvg(k.extrude(armPts, 50, 7, P, { convex: true, bevel: 0.3 }), {
+    tone: 'mid',
+    crease: 'faint',
+  });
+
+  const socketPos = rot(25, 16.5);
+  const socketCollar = k.solidSvg(k.cylinder(socketPos[0], socketPos[1], 4.5, 57, 4, P, 20), {
+    tone: 'purple',
+    lit: true,
+    crease: 'lo',
+  });
+
+  // Forward pointer (+Z vector of Model)
+  const aimEnd = rot(68, 0);
+  const aimLine = k.wireSvg(k.iso([0, 0, 35.4], P), k.iso([aimEnd[0], aimEnd[1], 35.4], P), {
+    tone: 'green',
+    ends: 'to',
+    size: 1.8,
+  });
+
+  // Blade extending from WeaponAttachment socket
+  const bladeStart = rot(25, 16.5);
+  const bladeEnd = rot(66, 16.5);
+  const bladeWire = k.lineSvg(k.lineOnTop(bladeStart, bladeEnd, 59, P), { tone: 'lit' });
+
+  // Broken rule conflict ring if user enables "Collider on Model"
+  const conflictRing = brokenCollider
+    ? k.lineSvg(k.ring(0, 0, 36, 30.5, P, 40), { tone: 'red', dashed: true }) +
+      k.lineSvg(k.ring(0, 0, 30, 18, P, 40), { tone: 'red', dashed: true })
+    : '';
+
+  return [turntable, aimLine, torso, head, arm, socketCollar, bladeWire, conflictRing].join('');
+}
+
+const initialDynamicSvg = buildModelAtYaw(35, false);
+---
+
+<figure class="iso iso-figure not-content" data-tde-char-rig aria-label="Interactive isometric character hierarchy rig">
+  <div
+    class="iso-plate"
+    tabindex="0"
+    role="slider"
+    aria-label="Rotate character model yaw relative to stationary logic root"
+    aria-valuemin="-180"
+    aria-valuemax="180"
+    aria-valuenow="35"
+    aria-valuetext="Model yaw +35 degrees; Logic Root stationary at 0 degrees"
+    data-rig-stage
+  >
+    <div class="iso-plate-corners" aria-hidden="true">
+      <span class="iso-plate-corner" data-corner="fig">FIG 02</span>
+      <span class="iso-plate-corner" data-corner="title">CHARACTER HIERARCHY</span>
+      <span class="iso-plate-corner" data-corner="hint">DRAG OR SCRUB · ARROWS TO ROTATE</span>
+      <span class="iso-plate-corner" data-corner="readout" data-rig-readout>ROOT 000° · MODEL +035° · OK</span>
+    </div>
+
+    <svg
+      class="iso-svg"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Isometric test rig showing stationary PlayerCharacter logic root capsule and rotating child Model with WeaponAttachment"
+      data-rig-svg
+    >
+      <g set:html={staticBackSvg} />
+      <g data-rig-dynamic set:html={initialDynamicSvg} />
+    </svg>
+  </div>
+
+  <div class="tde-ctrl-bar">
+    <div class="tde-ctrl-group">
+      <label class="tde-ctrl-slider-wrap">
+        <span>Model Yaw</span>
+        <input type="range" min="-180" max="180" value="35" step="1" class="tde-ctrl-slider" data-rig-slider />
+      </label>
+      <button type="button" class="tde-ctrl-btn" data-rig-snap="0">0°</button>
+      <button type="button" class="tde-ctrl-btn is-active" data-rig-snap="35">35°</button>
+      <button type="button" class="tde-ctrl-btn" data-rig-snap="115">115°</button>
+      <button type="button" class="tde-ctrl-btn" data-rig-snap="-90">−90°</button>
+    </div>
+    <div class="tde-ctrl-group">
+      <button type="button" class="tde-ctrl-btn is-danger" aria-pressed="false" data-rig-break>
+        Test Trap: Collider on Model
+      </button>
+    </div>
+  </div>
+
+  <figcaption class="iso-legend">
+    <span class="iso-keys">
+      <span class="iso-key">
+        <svg class="iso-swatch" data-mark="blue" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13" /></svg>
+        Logic Root + CharacterController (Locked 0°)
+      </span>
+      <span class="iso-key">
+        <svg class="iso-swatch" data-mark="lit" viewBox="0 0 16 10" aria-hidden="true"><path d="M2 4.5 8 1.5 14 4.5 14 6 8 9 2 6Z" /></svg>
+        Model Child + WeaponAttachment (Rotates)
+      </span>
+      <span class="iso-key">
+        <svg class="iso-swatch" data-mark="green" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13" /></svg>
+        Orientation3D Forward (+Z)
+      </span>
+    </span>
+    <span>
+      <code>CharacterOrientation3D</code> rotates the child <strong>Model</strong> turntable (lit top), leaving the <strong>Logic Root</strong> <code>CharacterController</code> capsule axis-aligned. Enable <em>Test Trap</em> to see why an extra collider on the Model fights the root controller when turning.
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  import * as k from '../../lib/iso-kit';
+
+  function initCharRigs() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const W = 680;
+    const H = 370;
+    const BASE: k.Plan = { x: -136, y: -76, w: 272, d: 152, r: 8 };
+    const P = k.fitProjection(
+      [...k.boxCorners(BASE, -18, 92), [-136, -76, 98], [136, 76, 98]],
+      W,
+      H,
+      { pad: 24, azimuth: 52, elevation: 30 }
+    );
+
+    function renderDynamic(yawDeg: number, broken: boolean) {
+      const rad = (yawDeg * Math.PI) / 180;
+      const cos = Math.cos(rad);
+      const sin = Math.sin(rad);
+      const rot = (x: number, y: number): k.Flat => [x * cos - y * sin, x * sin + y * cos];
+
+      const turntable = k.solidSvg(k.cylinder(0, 0, 31, 30, 5, P, 40, 0.6), { tone: 'hi', lit: true, crease: 'lo' });
+      const torsoPts: k.Flat[] = [rot(-12, -14), rot(12, -14), rot(12, 14), rot(-12, 14)];
+      const torso = k.solidSvg(k.extrude(torsoPts, 35, 34, P, { convex: true, bevel: 0.7 }), {
+        tone: 'hi',
+        lit: true,
+        crease: 'lo',
+      });
+      const headPts: k.Flat[] = [rot(-7, -8), rot(10, -8), rot(10, 8), rot(-7, 8)];
+      const head = k.solidSvg(k.extrude(headPts, 69, 13, P, { convex: true, bevel: 0.5 }), {
+        tone: 'hi',
+        crease: 'lo',
+      });
+      const armPts: k.Flat[] = [rot(6, 13), rot(26, 13), rot(26, 20), rot(6, 20)];
+      const arm = k.solidSvg(k.extrude(armPts, 50, 7, P, { convex: true, bevel: 0.3 }), {
+        tone: 'mid',
+        crease: 'faint',
+      });
+      const socketPos = rot(25, 16.5);
+      const socketCollar = k.solidSvg(k.cylinder(socketPos[0], socketPos[1], 4.5, 57, 4, P, 20), {
+        tone: 'purple',
+        lit: true,
+        crease: 'lo',
+      });
+      const aimEnd = rot(68, 0);
+      const aimLine = k.wireSvg(k.iso([0, 0, 35.4], P), k.iso([aimEnd[0], aimEnd[1], 35.4], P), {
+        tone: 'green',
+        ends: 'to',
+        size: 1.8,
+      });
+      const bladeStart = rot(25, 16.5);
+      const bladeEnd = rot(66, 16.5);
+      const bladeWire = k.lineSvg(k.lineOnTop(bladeStart, bladeEnd, 59, P), { tone: 'lit' });
+      const conflictRing = broken
+        ? k.lineSvg(k.ring(0, 0, 36, 30.5, P, 40), { tone: 'red', dashed: true }) +
+          k.lineSvg(k.ring(0, 0, 30, 18, P, 40), { tone: 'red', dashed: true })
+        : '';
+
+      return [turntable, aimLine, torso, head, arm, socketCollar, bladeWire, conflictRing].join('');
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-tde-char-rig]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const stage = root.querySelector<HTMLElement>('[data-rig-stage]')!;
+      const dynLayer = root.querySelector<SVGGElement>('[data-rig-dynamic]')!;
+      const readout = root.querySelector<HTMLElement>('[data-rig-readout]')!;
+      const slider = root.querySelector<HTMLInputElement>('[data-rig-slider]')!;
+      const breakBtn = root.querySelector<HTMLButtonElement>('[data-rig-break]')!;
+      const snapBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rig-snap]'));
+
+      let currentYaw = 35;
+      let targetYaw = 35;
+      let broken = false;
+      let frame = 0;
+      let last = 0;
+      let dragging = false;
+      let dragStartX = 0;
+      let dragStartYaw = 35;
+
+      function formatSigned(deg: number) {
+        const r = Math.round(deg);
+        const pad = String(Math.abs(r)).padStart(3, '0');
+        return `${r < 0 ? '-' : '+'}${pad}°`;
+      }
+
+      function paint() {
+        dynLayer.innerHTML = renderDynamic(currentYaw, broken);
+        const status = broken ? 'COLLIDER CONFLICT!' : 'OK';
+        readout.textContent = `ROOT 000° · MODEL ${formatSigned(currentYaw)} · ${status}`;
+      }
+
+      function syncUi() {
+        const rounded = Math.round(targetYaw);
+        slider.value = String(rounded);
+        stage.setAttribute('aria-valuenow', String(rounded));
+        snapBtns.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.rigSnap) === rounded));
+      }
+
+      function tick(now: number) {
+        const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+        last = now;
+
+        if (reduceMotion.matches) {
+          currentYaw = targetYaw;
+        } else {
+          currentYaw += (targetYaw - currentYaw) * (1 - Math.exp(-dt / 0.14));
+        }
+
+        if (Math.abs(targetYaw - currentYaw) < 0.15) {
+          currentYaw = targetYaw;
+          paint();
+          frame = 0;
+          last = 0;
+          return;
+        }
+
+        paint();
+        frame = requestAnimationFrame(tick);
+      }
+
+      function kick() {
+        syncUi();
+        if (reduceMotion.matches) {
+          currentYaw = targetYaw;
+          paint();
+          return;
+        }
+        if (!frame) {
+          last = 0;
+          frame = requestAnimationFrame(tick);
+        }
+      }
+
+      slider.addEventListener('input', () => {
+        targetYaw = Number(slider.value);
+        kick();
+      });
+
+      snapBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          targetYaw = Number(btn.dataset.rigSnap);
+          kick();
+        });
+      });
+
+      breakBtn.addEventListener('click', () => {
+        broken = !broken;
+        breakBtn.setAttribute('aria-pressed', String(broken));
+        paint();
+      });
+
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        dragStartX = e.clientX;
+        dragStartYaw = targetYaw;
+        stage.setPointerCapture(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const delta = (e.clientX - dragStartX) * 0.75;
+        targetYaw = Math.max(-180, Math.min(180, Math.round(dragStartYaw + delta)));
+        kick();
+      });
+
+      const endDrag = () => {
+        dragging = false;
+      };
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      stage.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 30 : 10;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          targetYaw = Math.min(180, targetYaw + step);
+          kick();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          targetYaw = Math.max(-180, targetYaw - step);
+          kick();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          targetYaw = 0;
+          kick();
+        }
+      });
+    });
+  }
+
+  initCharRigs();
+  document.addEventListener('astro:page-load', initCharRigs);
+</script>

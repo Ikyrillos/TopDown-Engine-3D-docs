@@ -1,0 +1,127 @@
+---
+title: 2.2 MeleeWeapon Setup
+description: Build a 3D MeleeWeapon prefab with a forward Box DamageArea configured to deal 10 damage to the Enemies layer.
+---
+
+import Predict from '../../../components/Predict.astro';
+import Sources from '../../../components/Sources.astro';
+import Recall from '../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import WeaponAnatomyDiagram from '../../../components/diagrams/WeaponAnatomyDiagram.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="2.2"
+  goal="Build a 3D MeleeWeapon prefab whose DamageArea activates cleanly in front of the player and targets the Enemies layer for 10 damage."
+  needs={[
+    { id: '1.4', label: 'Target Dummy with Health', href: '/character/dummy/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+  shortestPath={true}
+/>
+
+<Recall id="2.2" />
+
+<WeaponAnatomyDiagram />
+
+## The idea
+
+A melee weapon does not hurt things by touching them with its blade. When you swing, it switches on an invisible **damage area** for a moment, then switches it off. You choose where that area is and how long it lasts. The blade you see is decoration.
+
+## Steps
+
+<Steps>
+
+1. Create an empty GameObject at `(0, 0, 0)` named `BasicSwordWeapon`.
+2. Add a child 3D `Cube` named `WeaponModel`, **remove its `BoxCollider`**, scale it to `(0.12, 0.12, 1.1)`, and move its local position to `(0, 0, 0.55)` so the grip end sits at `(0, 0, 0)` and the blade extends along `+Z`.
+3. Select `BasicSwordWeapon` (root) and add the `MeleeWeapon` component.
+4. In the `MeleeWeapon` Inspector, configure the core fields:
+   - **Trigger Mode**: `SemiAuto` (one swing per button press).
+   - **Delay Before Use**: `0` (instant start while testing without wind-up animation).
+   - **Time Between Uses**: `0.4` (the wait between swings).
+5. Scroll to the **Melee Damage Area** foldout on `MeleeWeapon`:
+   - **Damage Area Shape**: `Box` (3D).
+   - **Area Offset**: `(0, 0, 1.0)` — centers the damage area 1 unit ahead of the weapon pivot along `+Z`.
+   - **Area Size**: `(1.2, 1.2, 1.4)` — wide enough to catch the dummy reliably.
+   - **Initial Delay**: `0` (or match wind-up frames later in Module `3.2`).
+   - **Active Duration**: `0.2` — how long the damage area stays on per swing.
+
+   <Predict ask="if you typed Area Offset as (1, 0, 0) by mistake, where would the damage area be?">
+   Beside the weapon, one unit along `+X`, instead of in front of it.
+   </Predict>
+
+6. Configure the **Damage Caused** settings inside `MeleeWeapon`:
+   - **Target Layer Mask**: `Enemies` (check only `Enemies` for now).
+   - **Damage Caused** (`MinDamageCaused` / `MaxDamageCaused`): `10`.
+   - **Invincibility Duration**: `0.3`. This is how long the target ignores further hits. Keep it longer than **Active Duration** and shorter than **Time Between Uses**; the default `0.5` swallows a quick second swing.
+7. Save `BasicSwordWeapon` as a prefab at `Assets/_Guide/Prefabs/BasicSwordWeapon.prefab` and delete the scene instance.
+
+</Steps>
+
+<UnityInspector
+  objectName="BasicSwordWeapon"
+  caption="Key MeleeWeapon Inspector settings: Box (3D) shape, +Z AreaOffset, and Enemies Target Layer Mask."
+  components={[
+    {
+      name: 'MeleeWeapon',
+      fields: [
+        { name: 'Trigger Mode', value: 'SemiAuto' },
+        { name: 'Damage Area Shape', value: 'Box', tone: 'lit', note: '3D volume, not Rectangle' },
+        { name: 'Area Offset', value: '(0, 0, 1.0)', tone: 'lit', note: '+Z forward from pivot' },
+        { name: 'Area Size', value: '(1.2, 1.2, 1.4)' },
+        { name: 'Active Duration', value: '0.2' },
+        { name: 'Target Layer Mask', value: 'Enemies', tone: 'green' },
+        { name: 'Min / Max Damage Caused', value: '10 / 10' },
+        { name: 'Invincibility Duration', value: '0.3', tone: 'amber', note: 'Default is 0.5' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/2.2/</code>):</strong> Add a Scene-view screenshot showing the <code>MeleeWeapon</code> red DamageArea gizmo box in front of the blade, plus its Inspector settings.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="2.2"
+  checks={[
+    "BasicSwordWeapon root has MeleeWeapon and WeaponModel has no Collider.",
+    "Damage Area Shape is Box (3D) with Area Offset forward along +Z.",
+    "Target Layer Mask includes Enemies and Damage Caused is set to 10.",
+    "Invincibility Duration is 0.3.",
+    "BasicSwordWeapon is saved as a prefab."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "No DamageArea gizmo appears in front of the weapon in Scene view.",
+      cause: "Damage Area Shape is still set to 2D (Rectangle/Circle) instead of 3D (Box/Sphere), or Area Size is (0,0,0).",
+      fix: "Set Damage Area Shape to Box and give Area Size positive values on all three axes (e.g. 1.2, 1.2, 1.4)."
+    },
+    {
+      symptom: "Weapon swings hit only behind or inside the player.",
+      cause: "Area Offset was entered on X instead of Z (a 2D habit) or WeaponModel faces the wrong axis.",
+      fix: "In 3D top-down, forward is +Z. Use Area Offset (0, 0, 1.0) rather than (1, 0, 0)."
+    }
+  ]}
+/>
+
+<Sources id="2.2" />
+
+<NextModule
+  id="4.1"
+  title="Hand Socket & Grip Offset"
+  href="/equip/hand-socket/"
+  summary="Add a WeaponAttachment transform to your PlayerCharacter and assign BasicSwordWeapon as Initial Weapon."
+/>

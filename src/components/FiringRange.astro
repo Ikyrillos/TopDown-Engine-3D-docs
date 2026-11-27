@@ -1,0 +1,416 @@
+---
+// 2.3: interactive firing range. Top-down view of muzzle → dummy, driven by lib/ballistics.
+const fields = [
+  { key: 'speed', label: 'Projectile Speed', value: 300, min: 10, max: 1000, step: 10, hint: 'Moves Speed ÷ 10 units per second' },
+  { key: 'lifeTime', label: 'Life Time (s)', value: 2, min: 0, max: 10, step: 0.1, hint: '0 means it never expires' },
+  { key: 'interval', label: 'Time Between Uses (s)', value: 0.25, min: 0.05, max: 2, step: 0.05, hint: 'On ProjectileWeapon' },
+  { key: 'invincibility', label: 'Invincibility Duration (s)', value: 0.1, min: 0, max: 2, step: 0.05, hint: 'On the bullet’s DamageOnTouch' },
+  { key: 'distance', label: 'Dummy distance (units)', value: 8, min: 1, max: 12, step: 1, hint: 'From muzzle to dummy' },
+];
+
+const presets = [
+  { label: 'Guide settings', values: '300,2,0.25,0.1,1' },
+  { label: 'Invincibility left at 0.5', values: '300,2,0.25,0.5,1' },
+  { label: 'Speed typed as 20', values: '20,2,0.25,0.1,1' },
+  { label: 'No Life Time, no return', values: '300,0,0.25,0.1,0' },
+];
+---
+
+<section class="tde-range not-content" data-tde-range aria-label="Projectile firing range">
+  <div class="tde-range-head">
+    <h3 class="tde-range-title">Firing range</h3>
+    <p>Try your values before typing them into Unity. The presets show the usual mistakes.</p>
+  </div>
+
+  <div class="tde-range-presets" role="group" aria-label="Presets">
+    {presets.map((p, i) => (
+      <button type="button" class="tde-ctrl-btn" aria-pressed={i === 0 ? 'true' : 'false'} data-preset={p.values}>
+        {p.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="tde-range-stage">
+    <svg viewBox="0 0 640 120" role="img" aria-label="Top-down view of the weapon firing toward the dummy">
+      <line x1="60" y1="60" x2="610" y2="60" class="rg-lane" />
+      <rect data-reach x="60" y="54" width="0" height="12" rx="6" class="rg-reach" />
+      <rect x="18" y="50" width="42" height="20" rx="4" class="rg-gun" />
+      <circle cx="60" cy="60" r="4" class="rg-muzzle" />
+      <text x="18" y="96" class="rg-label">Muzzle</text>
+      <g data-dummy>
+        <circle cx="0" cy="60" r="17" class="rg-dummy" />
+        <text x="0" y="96" text-anchor="middle" class="rg-label" data-hp>30 HP</text>
+      </g>
+      <g data-bullets></g>
+    </svg>
+  </div>
+
+  <div class="tde-range-actions">
+    <button type="button" class="tde-ctrl-btn is-primary" data-fire data-icon="play">Fire volley</button>
+    <label class="tde-range-check">
+      <input type="checkbox" data-despawn checked />
+      Bullet returns to pool on hit
+    </label>
+  </div>
+
+  <p class="tde-range-verdict" data-verdict role="status"></p>
+
+  <dl class="tde-range-stats">
+    <div><dt>Real speed</dt><dd data-out="speed"></dd></div>
+    <div><dt>Range</dt><dd data-out="range"></dd></div>
+    <div><dt>Moved per physics step</dt><dd data-out="step"></dd></div>
+    <div><dt>Pool slots needed if you miss</dt><dd data-out="pool"></dd></div>
+  </dl>
+
+  <div class="tde-range-fields">
+    {fields.map((f) => (
+      <label class="tde-range-field">
+        <span>{f.label}</span>
+        <input type="number" inputmode="decimal" data-input={f.key} value={f.value} min={f.min} max={f.max} step={f.step} />
+        <small>{f.hint}</small>
+      </label>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { simulateVolley, poolNeeded, DUMMY_HEALTH, DAMAGE_PER_HIT, type ShotSettings, type Volley } from '../lib/ballistics';
+
+  const KEYS = ['speed', 'lifeTime', 'interval', 'invincibility', 'distance'] as const;
+  const LANE_START = 60;
+  const LANE_UNIT = 44; // px per Unity unit; 12 units fill the lane
+  const LANE_END = 610;
+
+  const x = (units: number) => LANE_START + units * LANE_UNIT;
+
+  function verdictFor(s: ShotSettings, v: Volley): { tone: 'good' | 'bad' | 'warn'; text: string } {
+    if (v.range < s.distance) {
+      return { tone: 'bad', text: `Shots expire ${(s.distance - v.range).toFixed(1)} units short of the dummy. Raise Speed or Life Time.` };
+    }
+    if (v.shotsToKill === null) {
+      return { tone: 'bad', text: `The dummy survives ${v.shots.length} shots: ${v.wasted} hit while it was still invincible. Set Invincibility Duration below Time Between Uses.` };
+    }
+    if (v.wasted > 0) {
+      return { tone: 'bad', text: `Kill takes ${v.shotsToKill} shots instead of 3: ${v.wasted} hit during invincibility. Set Invincibility Duration below Time Between Uses.` };
+    }
+    if (s.lifeTime <= 0) {
+      return { tone: 'warn', text: 'The dummy dies, but missed bullets never return to the pool, so it keeps growing. Set Life Time.' };
+    }
+    if (!s.despawnOnHit) {
+      return { tone: 'warn', text: 'The dummy dies, but bullets fly on through it. Give the bullet Health and Damage Taken Every Time.' };
+    }
+    if (v.perStep > 1) {
+      return { tone: 'warn', text: `Each physics step moves ${v.perStep.toFixed(2)} units, so thin targets can be skipped. Lower Speed.` };
+    }
+    return { tone: 'good', text: `Dummy dies in ${v.shotsToKill} shots, and every bullet returns to the pool.` };
+  }
+
+  function initRanges() {
+    document.querySelectorAll<HTMLElement>('[data-tde-range]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const q = <T extends Element>(selector: string) => root.querySelector<T>(selector)!;
+      const inputs = Object.fromEntries(
+        KEYS.map((k) => [k, q<HTMLInputElement>(`[data-input="${k}"]`)])
+      ) as Record<(typeof KEYS)[number], HTMLInputElement>;
+      const despawn = q<HTMLInputElement>('[data-despawn]');
+      const presetButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-preset]'));
+      const bullets = q<SVGGElement>('[data-bullets]');
+      const dummy = q<SVGGElement>('[data-dummy]');
+      const hp = q<SVGTextElement>('[data-hp]');
+      const verdict = q<HTMLElement>('[data-verdict]');
+      let frame = 0;
+
+      function read(): ShotSettings {
+        const num = (k: (typeof KEYS)[number]) => {
+          const input = inputs[k];
+          const value = Number(input.value);
+          const fallback = Number(input.defaultValue);
+          const safe = input.value.trim() === '' || !Number.isFinite(value) ? fallback : value;
+          return Math.min(Number(input.max), Math.max(Number(input.min), safe));
+        };
+        return {
+          speed: num('speed'),
+          lifeTime: num('lifeTime'),
+          interval: num('interval'),
+          invincibility: num('invincibility'),
+          distance: num('distance'),
+          despawnOnHit: despawn.checked,
+        };
+      }
+
+      function setHealth(value: number) {
+        hp.textContent = value > 0 ? `${value} HP` : 'Dead';
+        dummy.classList.toggle('is-dead', value <= 0);
+      }
+
+      /** Redraw the idle state and numbers for the current inputs. */
+      function update() {
+        cancelAnimationFrame(frame);
+        const s = read();
+        const v = simulateVolley(s);
+        const reach = Math.min(v.range, (LANE_END - LANE_START) / LANE_UNIT);
+        q<SVGRectElement>('[data-reach]').setAttribute('width', String(reach * LANE_UNIT));
+        dummy.setAttribute('transform', `translate(${x(s.distance)} 0)`);
+        bullets.innerHTML = '';
+        setHealth(DUMMY_HEALTH);
+
+        const pool = poolNeeded(s.lifeTime, s.interval);
+        q('[data-out="speed"]').textContent = `${v.unitsPerSecond.toFixed(1)} units/s`;
+        q('[data-out="range"]').textContent = Number.isFinite(v.range) ? `${v.range.toFixed(1)} units` : 'Unlimited';
+        q('[data-out="step"]').textContent = `${v.perStep.toFixed(2)} units`;
+        q('[data-out="pool"]').textContent = Number.isFinite(pool) ? String(pool) : 'Unlimited';
+
+        const { tone, text } = verdictFor(s, v);
+        verdict.dataset.tone = tone;
+        verdict.textContent = text;
+      }
+
+      /** Play the volley back, slowed down so fast bullets stay visible. */
+      function fire() {
+        update();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const v = simulateVolley(read());
+          setHealth(DUMMY_HEALTH - v.shots.filter((shot) => shot.damaged).length * DAMAGE_PER_HIT);
+          return;
+        }
+        const s = read();
+        const v = simulateVolley(s);
+        const slow = 3;
+        const lastEvent = Math.max(...v.shots.map((shot) => shot.arrivesAt ?? Math.min(shot.freedAt, shot.firedAt + 3)));
+        const end = Math.min(lastEvent + 0.4, 6);
+        const start = performance.now();
+
+        const step = (now: number) => {
+          const t = (now - start) / 1000 / slow;
+          let dots = '';
+          let health = DUMMY_HEALTH;
+          for (const shot of v.shots) {
+            if (shot.damaged && shot.arrivesAt! <= t) health -= DAMAGE_PER_HIT;
+            if (t < shot.firedAt || t >= shot.freedAt) continue;
+            const px = x((t - shot.firedAt) * v.unitsPerSecond);
+            if (px <= LANE_END) dots += `<circle class="rg-bullet" cx="${px.toFixed(1)}" cy="60" r="5"/>`;
+          }
+          bullets.innerHTML = dots;
+          setHealth(health);
+          if (t < end) frame = requestAnimationFrame(step);
+          else bullets.innerHTML = '';
+        };
+        frame = requestAnimationFrame(step);
+      }
+
+      function markPreset(active: HTMLButtonElement | null) {
+        presetButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
+      }
+
+      presetButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const [speed, lifeTime, interval, invincibility, hasDespawn] = button.dataset.preset!.split(',');
+          inputs.speed.value = speed;
+          inputs.lifeTime.value = lifeTime;
+          inputs.interval.value = interval;
+          inputs.invincibility.value = invincibility;
+          inputs.distance.value = inputs.distance.defaultValue;
+          despawn.checked = hasDespawn === '1';
+          markPreset(button);
+          update();
+        });
+      });
+
+      [...Object.values(inputs), despawn].forEach((input) => {
+        input.addEventListener('input', () => {
+          markPreset(null);
+          update();
+        });
+      });
+
+      q<HTMLButtonElement>('[data-fire]').addEventListener('click', fire);
+      update();
+    });
+  }
+
+  initRanges();
+  document.addEventListener('astro:page-load', initRanges);
+</script>
+
+<style>
+  .tde-range {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .tde-range-title {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--tde-text);
+  }
+
+  .tde-range-head p {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-range-presets,
+  .tde-range-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tde-range-actions {
+    justify-content: space-between;
+  }
+
+  .tde-range-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .tde-range-check input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--sl-color-accent);
+  }
+
+  .tde-range-stage {
+    background: var(--tde-card-bg-alt);
+    border: 1px solid var(--tde-border);
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+  }
+
+  .tde-range-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .rg-lane {
+    stroke: var(--tde-border-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+  .rg-reach {
+    fill: var(--tde-blue-bg);
+    stroke: var(--tde-blue-border);
+  }
+  .rg-gun {
+    fill: var(--tde-card-bg);
+    stroke: var(--tde-text-muted);
+    stroke-width: 1.5;
+  }
+  .rg-muzzle {
+    fill: var(--tde-text);
+  }
+  .rg-dummy {
+    fill: var(--tde-red-bg);
+    stroke: var(--tde-red-text);
+    stroke-width: 2;
+  }
+  :global(.is-dead) .rg-dummy {
+    fill: none;
+    stroke-dasharray: 4 4;
+    opacity: 0.6;
+  }
+  .rg-label {
+    fill: var(--tde-text);
+    font-size: 15px;
+    font-family: var(--sl-font);
+  }
+  .tde-range-stage :global(.rg-bullet) {
+    fill: var(--tde-amber-text);
+  }
+
+  .tde-range-verdict {
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--tde-border);
+    border-radius: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--tde-text);
+    min-height: 3.5em;
+  }
+  .tde-range-verdict[data-tone='good'] {
+    background: var(--tde-green-bg);
+    border-color: var(--tde-green-border);
+  }
+  .tde-range-verdict[data-tone='warn'] {
+    background: var(--tde-amber-bg);
+    border-color: var(--tde-amber-border);
+  }
+  .tde-range-verdict[data-tone='bad'] {
+    background: var(--tde-red-bg);
+    border-color: var(--tde-red-border);
+  }
+
+  .tde-range-stats,
+  .tde-range-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .tde-range-stats dt {
+    font-size: 0.8rem;
+    color: var(--tde-text-muted);
+    line-height: 1.35;
+  }
+  .tde-range-stats dd {
+    margin: 0.15rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--tde-text);
+  }
+
+  .tde-range-fields {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--tde-border);
+  }
+
+  .tde-range-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--tde-text);
+  }
+  .tde-range-field input {
+    min-height: 2.5rem;
+    padding: 0.35rem 0.6rem;
+    font: inherit;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    background: var(--tde-card-bg-alt);
+    color: var(--tde-text);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.4rem;
+  }
+  .tde-range-field small {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--tde-text-muted);
+  }
+
+  /* The drawing scales down on phones, so draw its labels larger there */
+  @media (max-width: 40rem) {
+    .rg-label {
+      font-size: 27px;
+    }
+  }
+</style>

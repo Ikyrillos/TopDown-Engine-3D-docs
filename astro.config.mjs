@@ -1,0 +1,98 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+// Marks the eight modules on the shortest path to a first hit (dot styled in custom.css).
+const firstHit = { class: 'tde-first-hit', title: 'On the shortest path to a first hit' };
+
+export default defineConfig({
+  integrations: [
+    starlight({
+      title: 'TDE 3D Unofficial Guide',
+      description:
+        'Unofficial modular build guide for TopDown Engine 3D — go from an empty Unity scene to equipping weapons and dealing damage.',
+      customCss: [
+        '@fontsource/ibm-plex-sans/400.css',
+        '@fontsource/ibm-plex-sans/600.css',
+        '@fontsource/ibm-plex-sans/700.css',
+        '@fontsource/jetbrains-mono/400.css',
+        '@fontsource/jetbrains-mono/700.css',
+        './src/styles/custom.css',
+      ],
+      // Each page ends with its own "next module" card, so the built-in pager would compete with it.
+      pagination: false,
+      components: {
+        Footer: './src/components/SiteFooter.astro',
+      },
+      sidebar: [
+        {
+          label: 'Overview',
+          items: [
+            { label: 'Overview and learning map', slug: 'index' },
+          ],
+        },
+        {
+          label: '0 · Start Here',
+          items: [
+            { label: '0.1 Minimal 3D Test Scene', slug: 'start/test-scene', attrs: firstHit },
+            { label: '0.2 Project Versions & Layers', slug: 'start/project-setup' },
+          ],
+        },
+        {
+          label: '1 · Character',
+          items: [
+            { label: '1.1 Logic Root & Model Child', slug: 'character/root-and-model', attrs: firstHit },
+            { label: '1.2 Spawning via LevelManager', slug: 'character/spawn', attrs: firstHit },
+            { label: '1.3 Movement & Abilities', slug: 'character/abilities' },
+            { label: '1.4 Target Dummy with Health', slug: 'character/dummy', attrs: firstHit },
+          ],
+        },
+        {
+          label: '2 · Weapons',
+          items: [
+            { label: '2.1 Weapon Anatomy', slug: 'weapons/weapon-anatomy' },
+            { label: '2.2 MeleeWeapon Setup', slug: 'weapons/melee-weapon', attrs: firstHit },
+            { label: '2.3 Projectile Weapons', slug: 'weapons/projectile-weapon' },
+          ],
+        },
+        {
+          label: '3 · Animation',
+          items: [
+            { label: '3.1 Animator Parameters & Overrides', slug: 'animation/animator-params' },
+            { label: '3.2 Attack Timing & Calculator', slug: 'animation/attack-timing' },
+          ],
+        },
+        {
+          label: '4 · Equip & Grip',
+          items: [
+            { label: '4.1 Hand Socket & Grip Offset', slug: 'equip/hand-socket', attrs: firstHit },
+            { label: '4.2 Runtime Equip & Switching', slug: 'equip/switching' },
+          ],
+        },
+        {
+          label: '5 · Damage',
+          items: [
+            { label: '5.1 DamageOnTouch & Layer Masks', slug: 'damage/damage-on-touch', attrs: firstHit },
+            { label: '5.2 Health Reactions & Death', slug: 'damage/health-reactions' },
+            { label: '5.3 First Hit Integration Check', slug: 'damage/first-hit-check', attrs: firstHit },
+          ],
+        },
+        {
+          label: '6 · Inventory',
+          items: [
+            { label: '6.1 Inventory Engine & Item Assets', slug: 'inventory/inventory-setup' },
+            { label: '6.2 Item Pickers & Auto-Equip', slug: 'inventory/pickers-and-equip' },
+          ],
+        },
+        {
+          label: 'Reference',
+          items: [
+            { label: 'Glossary', slug: 'reference/glossary' },
+            { label: 'Values sheet', slug: 'reference/values' },
+          ],
+        },
+      ],
+      tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
+    }),
+  ],
+});

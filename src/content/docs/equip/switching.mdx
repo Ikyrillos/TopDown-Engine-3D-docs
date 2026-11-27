@@ -1,0 +1,80 @@
+---
+title: 4.2 Runtime Equip & Weapon Switching
+description: Switch between weapons at runtime via CharacterHandleWeapon.ChangeWeapon, weapon attachments, and input bindings.
+---
+
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="4.2"
+  goal="Swap cleanly between two weapon prefabs at runtime without leaving orphaned weapon instances or broken Animator states."
+  needs={[
+    { id: '4.1', label: 'Hand Socket & Grip Offset', href: '/equip/hand-socket/' },
+    { id: '2.3', label: 'Projectile Weapons', href: '/weapons/projectile-weapon/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+## The idea
+
+Your character holds one weapon per handling ability. Changing weapons removes the current one and creates the new one in the same hand socket. That only works neatly if both weapons are built with the same grip rules.
+
+## How Weapon Swapping Works
+
+`CharacterHandleWeapon` exposes `ChangeWeapon(Weapon newWeapon, string weaponID, bool combo = false)` for runtime swaps. When Inventory Engine is connected (Modules `6.1`–`6.2`), `CharacterInventory` calls `ChangeWeapon` automatically when you equip or cycle items.
+
+## Steps
+
+<Steps>
+
+1. Make sure both weapon prefabs (`BasicSwordWeapon` and `BasicBlasterWeapon`) follow Module `2.1` pivot rules so they snap neatly into the exact same `WeaponAttachment`.
+2. On `PlayerCharacter` → `CharacterHandleWeapon`, check:
+   - **Weapon Attachment** is assigned.
+   - **Initial Weapon** is set if you want a default starter weapon.
+   - **Automatically Bind Animator** is enabled if your weapons drive Animator parameters.
+3. If you want dual-wielding or an off-hand shield later, add a `CharacterHandleSecondaryWeapon` component to `PlayerCharacter`, give it its own `LeftHandAttachment`, and use the `SecondaryShoot` input.
+4. For testing swaps before adding Inventory Engine, verify you can trigger `ChangeWeapon` via an `ItemPicker` / `WeaponAutoEquip` or a tiny test harness script that swaps between two `Weapon` prefab references.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/4.2/</code>):</strong> Add a short clip showing <code>PlayerCharacter</code> swapping from <code>BasicSwordWeapon</code> to <code>BasicBlasterWeapon</code> inside <code>WeaponAttachment</code>.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="4.2"
+  checks={[
+    "Both weapon prefabs share consistent +Z forward orientation and grip origin.",
+    "Swapping weapons destroys/clears the previous weapon instance cleanly under WeaponAttachment.",
+    "New weapon responds to Shoot input immediately after switching."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Both weapons overlap in the hand after switching.",
+      cause: "You instantiated a weapon prefab manually under WeaponAttachment instead of calling CharacterHandleWeapon.ChangeWeapon().",
+      fix: "Always equip weapons through CharacterHandleWeapon.ChangeWeapon() or CharacterInventory so the previous weapon is properly unequipped."
+    }
+  ]}
+/>
+
+<Sources id="4.2" />
+
+<NextModule
+  id="6.1"
+  title="Inventory Engine Setup & Item Assets"
+  href="/inventory/inventory-setup/"
+  summary="Connect Inventory Engine so players can hold and cycle multiple weapons in an inventory."
+/>

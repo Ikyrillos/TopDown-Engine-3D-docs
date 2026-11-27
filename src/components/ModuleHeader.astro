@@ -1,0 +1,202 @@
+---
+export interface PrerequisiteLink {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface Props {
+  id: string;
+  goal: string;
+  needs?: PrerequisiteLink[];
+  engineVersion?: string;
+  verifiedDate?: string | null;
+  shortestPath?: boolean;
+}
+
+const {
+  id,
+  goal,
+  needs = [],
+  engineVersion = 'Unverified (target: TDE 5.1 / Unity 6)',
+  verifiedDate = null,
+  shortestPath = false,
+} = Astro.props;
+
+const isVerified = Boolean(verifiedDate && verifiedDate.trim().length > 0);
+---
+
+<section class="tde-module-header not-content" aria-label={`Module ${id} metadata`}>
+  <p class="tde-mh-goal">{goal}</p>
+
+  <div class="tde-mh-top">
+    <div class="tde-mh-badges">
+      {shortestPath && (
+        <span class="tde-badge tde-badge-path" title="Part of the shortest path to a first melee hit">
+          On the first-hit path
+        </span>
+      )}
+      {isVerified ? (
+        <span class="tde-badge tde-badge-verified">
+          Verified · {verifiedDate}
+        </span>
+      ) : (
+        <span class="tde-badge tde-badge-unverified" title="Has not yet been run end-to-end in a clean Unity project">
+          Draft · Unverified in Unity
+        </span>
+      )}
+    </div>
+    <span class="tde-mh-version">
+      <strong>Engine:</strong> {engineVersion}
+    </span>
+  </div>
+
+  <div class="tde-mh-needs">
+    <span class="tde-mh-needs-label">Needs:</span>
+    {needs.length > 0 ? (
+      <ul class="tde-mh-needs-list">
+        {needs.map((dep) => (
+          <li>
+            <a href={dep.href}>
+              <span class="tde-dep-id">{dep.id}</span> {dep.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <span class="tde-mh-none">None — starting module</span>
+    )}
+  </div>
+</section>
+
+<style>
+  .tde-module-header {
+    margin: 0 0 1.5rem 0;
+    padding: 1rem 1.15rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border);
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .tde-mh-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tde-mh-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .tde-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+  }
+
+  .tde-badge-path {
+    background: var(--tde-purple-bg);
+    border-color: var(--tde-purple-border);
+    color: var(--tde-purple-text);
+  }
+
+  .tde-badge-verified {
+    background: var(--tde-green-bg);
+    border-color: var(--tde-green-border);
+    color: var(--tde-green-text);
+  }
+
+  .tde-badge-unverified {
+    background: var(--tde-amber-bg);
+    border-color: var(--tde-amber-border);
+    color: var(--tde-amber-text);
+  }
+
+  .tde-mh-version {
+    font-size: 0.8rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-mh-version strong {
+    color: var(--tde-text);
+  }
+
+  .tde-mh-goal {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--tde-text);
+  }
+
+  .tde-mh-needs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--tde-border);
+    font-size: 0.85rem;
+  }
+
+  .tde-mh-needs-label {
+    font-weight: 700;
+    color: var(--tde-text);
+  }
+
+  .tde-mh-none {
+    color: var(--tde-text-muted);
+    font-style: italic;
+  }
+
+  .tde-mh-needs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tde-mh-needs-list li {
+    margin: 0;
+  }
+
+  .tde-mh-needs-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 0.4rem;
+    background: var(--tde-card-bg-alt);
+    border: 1px solid var(--tde-border-strong);
+    color: var(--tde-text);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: border-color 0.15s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tde-mh-needs-list a:hover {
+      border-color: var(--sl-color-accent);
+    }
+  }
+
+  .tde-dep-id {
+    font-family: var(--sl-font-mono);
+    font-weight: 700;
+    color: var(--tde-blue-text);
+  }
+</style>

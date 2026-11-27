@@ -1,0 +1,98 @@
+---
+title: 5.3 First Hit Integration Check
+description: Run the end-to-end shortest-path test in Sandbox3D and verify TargetDummy dies in exactly three melee swings.
+---
+
+import Predict from '../../../components/Predict.astro';
+import Sources from '../../../components/Sources.astro';
+import Recall from '../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="5.3"
+  goal="Confirm the complete shortest-path combat loop works end-to-end: spawn, move, equip BasicSwordWeapon, and kill TargetDummy in 3 hits."
+  needs={[
+    { id: '0.1', label: 'Minimal 3D Test Scene', href: '/start/test-scene/' },
+    { id: '1.2', label: 'Spawning via LevelManager', href: '/character/spawn/' },
+    { id: '1.4', label: 'Target Dummy with Health', href: '/character/dummy/' },
+    { id: '4.1', label: 'Hand Socket & Grip Offset', href: '/equip/hand-socket/' },
+    { id: '5.1', label: 'DamageOnTouch & Layer Masks', href: '/damage/damage-on-touch/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+  shortestPath={true}
+/>
+
+<Recall id="5.3" />
+
+## The idea
+
+This module adds nothing new. You run everything together and compare what happens with what you expect. If one step differs, you have found which earlier module to revisit.
+
+## Integration Run
+
+<Steps>
+
+1. Open `Sandbox3D` and confirm `TargetDummy` is placed in the arena with `Health` visible in the Inspector (`30 / 30`).
+2. Press **Play**.
+3. Verify `PlayerCharacter` spawns at `InitialSpawnPoint` holding `BasicSwordWeapon` inside `WeaponAttachment`.
+4. Walk up to `TargetDummy` so your `+Z` forward indicator faces the dummy.
+5. Note the dummy's **Current Health** before you swing.
+
+   <Predict ask="what will Current Health read after each of three swings?">
+   `20`, then `10`, then `0`, and the dummy is destroyed or disabled.
+   </Predict>
+
+6. Swing three times, waiting at least `0.4` seconds between swings, and check each reading against your prediction.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/5.3/</code>):</strong> Add a short 5–10 second gameplay clip showing the 3-hit kill on <code>TargetDummy</code> in <code>Sandbox3D</code>.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="5.3"
+  title="Milestone Gate: 3 Hits to Kill"
+  checks={[
+    "Player spawns cleanly with BasicSwordWeapon gripped in WeaponAttachment.",
+    "First swing reduces TargetDummy Health from 30 to 20.",
+    "Second swing reduces TargetDummy Health from 20 to 10.",
+    "Third swing kills TargetDummy (Health reaches 0 and object cleans up).",
+    "Zero Console errors occur during spawn, swinging, or dummy death."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Hit #1 deals 20 or 30 damage instead of 10.",
+      cause: "MeleeWeapon Invincibility Duration is shorter than Active Duration, so one swing damages the dummy more than once.",
+      fix: "Set MeleeWeapon → Invincibility Duration to 0.3 (see module 2.2)."
+    },
+    {
+      symptom: "Swings miss even right in front of the dummy.",
+      cause: "DamageArea AreaOffset is too far forward (overshooting at point-blank) or too small, or TargetDummy's collider is disabled.",
+      fix: "Toggle Scene view gizmos during Play mode to watch the DamageArea box appear and adjust AreaOffset / AreaSize so it overlaps the dummy cleanly."
+    }
+  ]}
+/>
+
+<Sources id="5.3" />
+
+<NextModule
+  id="6.1"
+  title="Inventory Engine Setup & Item Assets"
+  href="/inventory/inventory-setup/"
+  summary="Now that core combat works, wire up Inventory Engine so weapons can be picked up and equipped from items."
+  alsoHref="/weapons/projectile-weapon/"
+  alsoLabel="Want a ranged weapon first? Read 2.3 Projectile Weapons."
+/>

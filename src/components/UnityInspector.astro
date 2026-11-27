@@ -1,0 +1,281 @@
+---
+// Stageshow-inspired restrained Unity Inspector snapshot for TDE component reference
+export interface InspectorField {
+  name: string;
+  value: string;
+  tone?: 'default' | 'lit' | 'amber' | 'green' | 'red' | 'blue';
+  note?: string;
+}
+
+export interface InspectorComponent {
+  name: string;
+  fields: InspectorField[];
+}
+
+export interface Props {
+  objectName: string;
+  layer?: string;
+  tag?: string;
+  caption?: string;
+  components: InspectorComponent[];
+}
+
+const {
+  objectName,
+  layer = 'Default',
+  tag = 'Untagged',
+  caption,
+  components,
+} = Astro.props;
+---
+
+<figure class="tde-ui-stage not-content" aria-label={`Unity Inspector snapshot for ${objectName}`}>
+  <div class="tde-ui-window">
+    <div class="tde-ui-chrome">
+      <div class="tde-ui-tab">
+        <span class="tde-ui-cube" aria-hidden="true"></span>
+        <span>Inspector</span>
+      </div>
+      <div class="tde-ui-meta">
+        <span class="tde-ui-pill">Tag: <strong>{tag}</strong></span>
+        <span class="tde-ui-pill">Layer: <strong>{layer}</strong></span>
+      </div>
+    </div>
+
+    <div class="tde-ui-obj-row">
+      <span class="tde-ui-check" aria-hidden="true">
+        <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2l2.4 2.3 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+      </span>
+      <span class="tde-ui-obj-name">{objectName}</span>
+    </div>
+
+    <div class="tde-ui-comps">
+      {components.map((comp) => (
+        <div class="tde-ui-comp">
+          <div class="tde-ui-comp-head">
+            <svg class="tde-ui-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4l3.5 4 3.5-4z" fill="currentColor" /></svg>
+            <span class="tde-ui-comp-title">{comp.name}</span>
+          </div>
+          <div class="tde-ui-fields">
+            {comp.fields.map((field) => (
+              <div class:list={['tde-ui-field', field.tone && `tone-${field.tone}`]}>
+                <span class="tde-ui-fname">{field.name}</span>
+                <span class="tde-ui-fval">{field.value}</span>
+                {field.note && <span class="tde-ui-fnote">{field.note}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  {caption && <figcaption class="tde-ui-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .tde-ui-stage {
+    margin: 1.25rem 0 1.5rem 0;
+  }
+
+  .tde-ui-window {
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.65rem;
+    overflow: hidden;
+    font-size: 0.82rem;
+  }
+
+  .tde-ui-chrome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    background: var(--tde-card-bg-alt);
+    border-bottom: 1px solid var(--tde-border);
+  }
+
+  .tde-ui-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--tde-text);
+  }
+
+  .tde-ui-cube {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--tde-blue-bg);
+    border: 1.5px solid var(--tde-blue-border);
+  }
+
+  .tde-ui-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tde-ui-pill {
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.3rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border);
+    color: var(--tde-text-muted);
+  }
+
+  .tde-ui-pill strong {
+    color: var(--tde-text);
+  }
+
+  .tde-ui-obj-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--tde-border);
+    font-weight: 700;
+    color: var(--tde-text);
+  }
+
+  .tde-ui-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    background: var(--tde-blue-bg);
+    border: 1px solid var(--tde-blue-border);
+    color: var(--tde-blue-text);
+  }
+
+  .tde-ui-obj-name {
+    font-family: var(--sl-font-mono);
+    font-size: 0.84rem;
+  }
+
+  .tde-ui-comps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tde-ui-comp + .tde-ui-comp {
+    border-top: 1px solid var(--tde-border);
+  }
+
+  .tde-ui-comp-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.75rem;
+    background: var(--tde-card-bg-alt);
+    font-family: var(--sl-font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--tde-text);
+  }
+
+  .tde-ui-caret {
+    color: var(--tde-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .tde-ui-fields {
+    display: flex;
+    flex-direction: column;
+    padding: 0.3rem 0;
+  }
+
+  .tde-ui-field {
+    display: grid;
+    grid-template-columns: minmax(150px, 1.1fr) minmax(130px, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.28rem 0.75rem 0.28rem 1.35rem;
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 600px) {
+    .tde-ui-field {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+      padding: 0.35rem 0.75rem;
+    }
+  }
+
+  .tde-ui-fname {
+    color: var(--tde-text-muted);
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+  }
+
+  .tde-ui-fval {
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    padding: 0.14rem 0.45rem;
+    border-radius: 0.28rem;
+    background: var(--tde-card-bg-alt);
+    border: 1px solid var(--tde-border);
+    color: var(--tde-text);
+  }
+
+  .tde-ui-fnote {
+    font-size: 0.75rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-ui-field.tone-lit {
+    background: var(--tde-blue-bg);
+  }
+  .tde-ui-field.tone-lit .tde-ui-fname,
+  .tde-ui-field.tone-lit .tde-ui-fval {
+    color: var(--tde-blue-text);
+    border-color: var(--tde-blue-border);
+    font-weight: 700;
+  }
+
+  .tde-ui-field.tone-green {
+    background: var(--tde-green-bg);
+  }
+  .tde-ui-field.tone-green .tde-ui-fname,
+  .tde-ui-field.tone-green .tde-ui-fval {
+    color: var(--tde-green-text);
+    border-color: var(--tde-green-border);
+    font-weight: 700;
+  }
+
+  .tde-ui-field.tone-amber {
+    background: var(--tde-amber-bg);
+  }
+  .tde-ui-field.tone-amber .tde-ui-fname,
+  .tde-ui-field.tone-amber .tde-ui-fval {
+    color: var(--tde-amber-text);
+    border-color: var(--tde-amber-border);
+    font-weight: 700;
+  }
+
+  .tde-ui-field.tone-red {
+    background: var(--tde-red-bg);
+  }
+  .tde-ui-field.tone-red .tde-ui-fname,
+  .tde-ui-field.tone-red .tde-ui-fval {
+    color: var(--tde-red-text);
+    border-color: var(--tde-red-border);
+    font-weight: 700;
+  }
+
+  .tde-ui-caption {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--tde-text-muted);
+  }
+</style>

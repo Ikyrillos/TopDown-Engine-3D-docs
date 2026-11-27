@@ -1,0 +1,549 @@
+---
+export interface Props {
+  defaultFps?: number;
+  defaultTotalFrames?: number;
+  defaultContactStart?: number;
+  defaultContactEnd?: number;
+  defaultSpeed?: number;
+}
+
+const {
+  defaultFps = 30,
+  defaultTotalFrames = 30,
+  defaultContactStart = 8,
+  defaultContactEnd = 15,
+  defaultSpeed = 1,
+} = Astro.props;
+---
+
+<section class="tde-calc not-content" data-tde-timing-calc aria-label="Attack timing calculator">
+  <div class="tde-calc-header">
+    <div>
+      <h3 class="tde-calc-title">Attack Timing Calculator</h3>
+      <p class="tde-calc-sub">
+        Convert animation clip frame numbers into TopDown Engine <code>MeleeWeapon</code> seconds.
+      </p>
+    </div>
+    <div class="tde-calc-presets" role="group" aria-label="Timing presets">
+      <button type="button" class="tde-ctrl-btn" data-preset="24,6,11,30,1">Fast Jab (30fps)</button>
+      <button type="button" class="tde-ctrl-btn is-active" data-preset="30,8,15,30,1">Default Slash (30fps)</button>
+      <button type="button" class="tde-ctrl-btn" data-preset="36,12,20,60,1">Sword Slash (60fps)</button>
+      <button type="button" class="tde-ctrl-btn" data-preset="48,18,26,30,1">Heavy Cleave (30fps)</button>
+    </div>
+  </div>
+
+  <div class="tde-calc-grid">
+    <label class="tde-field">
+      <span>Contact Start Frame</span>
+      <input type="number" min="0" step="1" data-input="start" value={defaultContactStart} />
+      <small>First frame the damage area should hurt</small>
+    </label>
+
+    <label class="tde-field">
+      <span>Contact End Frame</span>
+      <input type="number" min="1" step="1" data-input="end" value={defaultContactEnd} />
+      <small>Frame the active swing finishes</small>
+    </label>
+
+    <label class="tde-field">
+      <span>Clip Total Frames</span>
+      <input type="number" min="1" step="1" data-input="total" value={defaultTotalFrames} />
+      <small>Full clip length in frames</small>
+    </label>
+
+    <label class="tde-field">
+      <span>Frame Rate (FPS)</span>
+      <input type="number" min="1" max="240" step="1" data-input="fps" value={defaultFps} />
+      <small>Usually 24, 30, or 60</small>
+    </label>
+
+    <label class="tde-field">
+      <span>Animator Speed</span>
+      <input type="number" min="0.1" max="5" step="0.05" data-input="speed" value={defaultSpeed} />
+      <small>State speed multiplier (1.0 = normal)</small>
+    </label>
+  </div>
+
+  <div class="tde-calc-timeline-wrap">
+    <div class="tde-calc-timeline-bar">
+      <button type="button" class="tde-ctrl-btn is-success" data-calc-play data-icon="play">
+        Preview Swing
+      </button>
+      <span class="tde-readout-pill" data-calc-phase>READY · t = 0.000s</span>
+    </div>
+
+    <div class="tde-calc-timeline" aria-hidden="true">
+      <svg viewBox="0 0 600 72" class="tde-calc-svg">
+        <rect x="0" y="18" width="600" height="24" rx="5" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border)" />
+        <rect data-bar="delay" x="0" y="18" width="160" height="24" rx="4" fill="var(--tde-amber-bg)" stroke="var(--tde-amber-border)" />
+        <rect data-bar="active" x="160" y="18" width="140" height="24" fill="var(--tde-green-bg)" stroke="var(--tde-green-border)" />
+        <rect data-bar="recovery" x="300" y="18" width="300" height="24" rx="4" fill="var(--tde-blue-bg)" stroke="var(--tde-blue-border)" />
+        <g data-playhead opacity="0">
+          <line x1="0" y1="12" x2="0" y2="48" stroke="var(--tde-text)" stroke-width="2" />
+          <circle cx="0" cy="12" r="3.5" fill="var(--tde-text)" />
+        </g>
+        <text x="4" y="12" font-size="11" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">0.000s (f0)</text>
+        <text data-label="start" x="160" y="60" font-size="11" text-anchor="middle" fill="var(--tde-amber-text)" font-family="var(--sl-font-mono)">Start</text>
+        <text data-label="end" x="300" y="60" font-size="11" text-anchor="middle" fill="var(--tde-green-text)" font-family="var(--sl-font-mono)">End</text>
+        <text data-label="total" x="596" y="12" font-size="11" text-anchor="end" fill="var(--tde-text-muted)" font-family="var(--sl-font-mono)">1.000s</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="tde-calc-results">
+    <div class="tde-res-card tde-res-amber" data-card="delay">
+      <span class="tde-res-label">Initial Delay (MeleeWeapon)</span>
+      <div class="tde-res-val-row">
+        <code class="tde-res-val" data-out="delay">0.267</code>
+        <span class="tde-res-unit">sec</span>
+        <button type="button" class="tde-copy-btn" data-copy="delay">Copy</button>
+      </div>
+      <span class="tde-res-hint">Wait before DamageArea enables</span>
+    </div>
+
+    <div class="tde-res-card tde-res-green" data-card="active">
+      <span class="tde-res-label">Active Duration (MeleeWeapon)</span>
+      <div class="tde-res-val-row">
+        <code class="tde-res-val" data-out="active">0.233</code>
+        <span class="tde-res-unit">sec</span>
+        <button type="button" class="tde-copy-btn" data-copy="active">Copy</button>
+      </div>
+      <span class="tde-res-hint">How long DamageArea stays active</span>
+    </div>
+
+    <div class="tde-res-card tde-res-blue" data-card="recovery">
+      <span class="tde-res-label">Time Between Uses (Weapon)</span>
+      <div class="tde-res-val-row">
+        <code class="tde-res-val" data-out="cooldown">1.000</code>
+        <span class="tde-res-unit">sec</span>
+        <button type="button" class="tde-copy-btn" data-copy="cooldown">Copy</button>
+      </div>
+      <span class="tde-res-hint" data-out="recovery-note">Recovery tail: 0.500s</span>
+    </div>
+  </div>
+
+  <p class="tde-calc-warn" data-warn hidden></p>
+</section>
+
+<script>
+  function initTimingCalcs() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll<HTMLElement>('[data-tde-timing-calc]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const inStart = root.querySelector<HTMLInputElement>('[data-input="start"]')!;
+      const inEnd = root.querySelector<HTMLInputElement>('[data-input="end"]')!;
+      const inTotal = root.querySelector<HTMLInputElement>('[data-input="total"]')!;
+      const inFps = root.querySelector<HTMLInputElement>('[data-input="fps"]')!;
+      const inSpeed = root.querySelector<HTMLInputElement>('[data-input="speed"]')!;
+
+      const outDelay = root.querySelector<HTMLElement>('[data-out="delay"]')!;
+      const outActive = root.querySelector<HTMLElement>('[data-out="active"]')!;
+      const outCooldown = root.querySelector<HTMLElement>('[data-out="cooldown"]')!;
+      const outRecovery = root.querySelector<HTMLElement>('[data-out="recovery-note"]')!;
+      const warnEl = root.querySelector<HTMLElement>('[data-warn]')!;
+      const phaseEl = root.querySelector<HTMLElement>('[data-calc-phase]')!;
+      const playBtn = root.querySelector<HTMLButtonElement>('[data-calc-play]')!;
+      const playhead = root.querySelector<SVGGElement>('[data-playhead]')!;
+
+      const cardDelay = root.querySelector<HTMLElement>('[data-card="delay"]')!;
+      const cardActive = root.querySelector<HTMLElement>('[data-card="active"]')!;
+      const cardRecovery = root.querySelector<HTMLElement>('[data-card="recovery"]')!;
+
+      const barDelay = root.querySelector<SVGRectElement>('[data-bar="delay"]')!;
+      const barActive = root.querySelector<SVGRectElement>('[data-bar="active"]')!;
+      const barRecovery = root.querySelector<SVGRectElement>('[data-bar="recovery"]')!;
+      const lblStart = root.querySelector<SVGTextElement>('[data-label="start"]')!;
+      const lblEnd = root.querySelector<SVGTextElement>('[data-label="end"]')!;
+      const lblTotal = root.querySelector<SVGTextElement>('[data-label="total"]')!;
+      const presetBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-preset]'));
+
+      let metrics = { delaySec: 0.267, activeSec: 0.233, totalSec: 1.0, scaleDenom: 30, start: 8, end: 15, total: 30 };
+      let rafId = 0;
+      let playing = false;
+      let elapsed = 0;
+      let lastTs = 0;
+
+      function setPhaseHighlight(phase: 'idle' | 'delay' | 'active' | 'recovery') {
+        cardDelay.classList.toggle('is-lit', phase === 'delay');
+        cardActive.classList.toggle('is-lit', phase === 'active');
+        cardRecovery.classList.toggle('is-lit', phase === 'recovery');
+      }
+
+      function stopPreview() {
+        playing = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+        lastTs = 0;
+        playBtn.textContent = 'Preview Swing';
+        playBtn.setAttribute('aria-pressed', 'false');
+        playhead.setAttribute('opacity', '0');
+        setPhaseHighlight('idle');
+        phaseEl.textContent = `READY · 0.000s / ${metrics.totalSec.toFixed(3)}s`;
+      }
+
+      function syncPresets() {
+        const cur = `${inTotal.value},${inStart.value},${inEnd.value},${inFps.value},${inSpeed.value}`;
+        presetBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.preset === cur));
+      }
+
+      function update() {
+        const fps = Math.max(1, Number(inFps.value) || 30);
+        const speed = Math.max(0.1, Number(inSpeed.value) || 1);
+        const total = Math.max(1, Number(inTotal.value) || 1);
+        let start = Math.max(0, Number(inStart.value) || 0);
+        let end = Math.max(0, Number(inEnd.value) || 0);
+
+        const warnings: string[] = [];
+        if (end < start) {
+          warnings.push('Contact End Frame is earlier than Contact Start Frame; clamping Active Duration to 0.');
+          end = start;
+        }
+        if (end > total) {
+          warnings.push('Contact End Frame exceeds Clip Total Frames; increase Total Frames or move End earlier.');
+        }
+
+        const effectiveFps = fps * speed;
+        const delaySec = start / effectiveFps;
+        const activeSec = Math.max(0, (end - start) / effectiveFps);
+        const totalSec = total / effectiveFps;
+        const recoverySec = Math.max(0, totalSec - delaySec - activeSec);
+        const scaleDenom = Math.max(total, end, 1);
+
+        metrics = { delaySec, activeSec, totalSec, scaleDenom, start, end, total };
+
+        outDelay.textContent = delaySec.toFixed(3);
+        outActive.textContent = activeSec.toFixed(3);
+        outCooldown.textContent = totalSec.toFixed(3);
+        outRecovery.textContent = `Recovery tail: ${recoverySec.toFixed(3)}s`;
+
+        if (warnings.length > 0) {
+          warnEl.textContent = warnings.join(' ');
+          warnEl.hidden = false;
+        } else {
+          warnEl.hidden = true;
+        }
+
+        const W = 600;
+        const x1 = Math.min(W, Math.max(0, (start / scaleDenom) * W));
+        const x2 = Math.min(W, Math.max(x1, (end / scaleDenom) * W));
+
+        barDelay.setAttribute('x', '0');
+        barDelay.setAttribute('width', x1.toFixed(1));
+        barActive.setAttribute('x', x1.toFixed(1));
+        barActive.setAttribute('width', Math.max(2, x2 - x1).toFixed(1));
+        barRecovery.setAttribute('x', x2.toFixed(1));
+        barRecovery.setAttribute('width', Math.max(0, W - x2).toFixed(1));
+
+        const clampedStartLbl = Math.min(545, Math.max(42, x1));
+        const clampedEndLbl = Math.min(558, Math.max(clampedStartLbl + 64, x2));
+        lblStart.setAttribute('x', clampedStartLbl.toFixed(1));
+        lblStart.textContent = `${delaySec.toFixed(2)}s (f${start})`;
+        lblEnd.setAttribute('x', clampedEndLbl.toFixed(1));
+        lblEnd.textContent = `${(delaySec + activeSec).toFixed(2)}s (f${end})`;
+        lblTotal.textContent = `${totalSec.toFixed(3)}s (f${total})`;
+
+        if (!playing) {
+          phaseEl.textContent = `READY · 0.000s / ${totalSec.toFixed(3)}s`;
+        }
+        syncPresets();
+      }
+
+      function tick(now: number) {
+        if (!playing) return;
+        const dt = lastTs ? Math.min((now - lastTs) / 1000, 1 / 30) : 1 / 60;
+        lastTs = now;
+        elapsed += dt;
+
+        const dur = Math.max(metrics.totalSec, 0.2);
+        if (elapsed >= dur) {
+          stopPreview();
+          return;
+        }
+
+        const frac = elapsed / dur;
+        const px = Math.min(600, Math.max(0, frac * (metrics.total / metrics.scaleDenom) * 600));
+        playhead.setAttribute('transform', `translate(${px.toFixed(1)} 0)`);
+        playhead.setAttribute('opacity', '1');
+
+        const activeEnd = metrics.delaySec + metrics.activeSec;
+        if (elapsed < metrics.delaySec) {
+          setPhaseHighlight('delay');
+          phaseEl.textContent = `WIND-UP · t = ${elapsed.toFixed(3)}s (Area OFF)`;
+        } else if (elapsed <= activeEnd) {
+          setPhaseHighlight('active');
+          phaseEl.textContent = `DAMAGE AREA ON · t = ${elapsed.toFixed(3)}s (DamageArea ON)`;
+        } else {
+          setPhaseHighlight('recovery');
+          phaseEl.textContent = `RECOVERY · t = ${elapsed.toFixed(3)}s (Area OFF)`;
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (playing) {
+          stopPreview();
+          return;
+        }
+        if (reduceMotion.matches) {
+          setPhaseHighlight('active');
+          phaseEl.textContent = `ACTIVE WINDOW · ${metrics.delaySec.toFixed(3)}s → ${(metrics.delaySec + metrics.activeSec).toFixed(3)}s`;
+          return;
+        }
+        playing = true;
+        elapsed = 0;
+        lastTs = 0;
+        playBtn.textContent = '■ Stop Preview';
+        playBtn.setAttribute('aria-pressed', 'true');
+        rafId = requestAnimationFrame(tick);
+      });
+
+      [inStart, inEnd, inTotal, inFps, inSpeed].forEach((input) => {
+        input.addEventListener('input', () => {
+          stopPreview();
+          update();
+        });
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopPreview();
+          const [total, start, end, fps, speed] = (btn.dataset.preset || '').split(',').map(Number);
+          inTotal.value = String(total);
+          inStart.value = String(start);
+          inEnd.value = String(end);
+          inFps.value = String(fps);
+          inSpeed.value = String(speed);
+          update();
+        });
+      });
+
+      root.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const target = btn.dataset.copy;
+          const valEl = root.querySelector<HTMLElement>(`[data-out="${target}"]`);
+          if (!valEl) return;
+          try {
+            await navigator.clipboard.writeText(valEl.textContent || '');
+            const prev = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => {
+              btn.textContent = prev;
+            }, 1200);
+          } catch {
+            // clipboard unavailable
+          }
+        });
+      });
+
+      update();
+    });
+  }
+
+  initTimingCalcs();
+  document.addEventListener('astro:page-load', initTimingCalcs);
+</script>
+
+<style>
+  .tde-calc {
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.2rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tde-calc-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .tde-calc-title {
+    margin: 0 !important;
+    font-size: 1.05rem !important;
+    color: var(--tde-text);
+  }
+
+  .tde-calc-sub {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-calc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tde-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tde-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  .tde-field span {
+    font-weight: 600;
+    color: var(--tde-text);
+  }
+
+  .tde-field input {
+    padding: 0.4rem 0.55rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--tde-border-strong);
+    background: var(--tde-card-bg-alt);
+    color: var(--tde-text);
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    transition: border-color 150ms var(--tde-ease-out);
+  }
+
+  .tde-field small {
+    font-size: 0.75rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-calc-timeline-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tde-calc-timeline-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tde-calc-timeline {
+    width: 100%;
+  }
+
+  .tde-calc-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .tde-calc-svg rect[data-bar] {
+    transition:
+      x 180ms var(--tde-ease-out),
+      width 180ms var(--tde-ease-out);
+  }
+
+  .tde-calc-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tde-res-card {
+    padding: 0.75rem 0.85rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--tde-border);
+    background: var(--tde-card-bg-alt);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition:
+      border-color 150ms var(--tde-ease-out),
+      background-color 150ms var(--tde-ease-out);
+  }
+
+  .tde-res-amber { border-top: 3px solid var(--tde-amber-border); }
+  .tde-res-green { border-top: 3px solid var(--tde-green-border); }
+  .tde-res-blue { border-top: 3px solid var(--tde-blue-border); }
+
+  .tde-res-amber.is-lit { background: var(--tde-amber-bg); border-color: var(--tde-amber-border); }
+  .tde-res-green.is-lit { background: var(--tde-green-bg); border-color: var(--tde-green-border); }
+  .tde-res-blue.is-lit { background: var(--tde-blue-bg); border-color: var(--tde-blue-border); }
+
+  .tde-res-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--tde-text);
+  }
+
+  .tde-res-val-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .tde-res-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    background: transparent !important;
+    padding: 0 !important;
+    color: var(--tde-text);
+  }
+
+  .tde-res-unit {
+    font-size: 0.8rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-copy-btn {
+    margin-left: auto;
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--tde-border-strong);
+    background: var(--tde-card-bg);
+    color: var(--tde-text);
+    transition:
+      border-color 140ms var(--tde-ease-out),
+      transform 120ms var(--tde-ease-out);
+  }
+
+  .tde-copy-btn:active {
+    transform: scale(0.95);
+  }
+
+  .tde-res-hint {
+    font-size: 0.75rem;
+    color: var(--tde-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tde-calc-warn {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.45rem;
+    background: var(--tde-red-bg);
+    border: 1px solid var(--tde-red-border);
+    color: var(--tde-red-text);
+    font-size: 0.82rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tde-calc-svg rect[data-bar] {
+      transition: none;
+    }
+    .tde-copy-btn:active {
+      transform: none;
+    }
+  }
+</style>

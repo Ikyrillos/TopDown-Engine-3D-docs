@@ -1,0 +1,156 @@
+---
+// Retrieval practice at the top of a module. Answers are deliberately not saved:
+// the point is to recall afresh each visit.
+import { recall, moduleLinks } from '../data/recall';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const questions = recall[id];
+if (!questions) throw new Error(`No recall questions for module ${id}`);
+---
+
+<details class="tde-recall not-content" data-tde-recall open>
+  <summary>
+    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2.500L8 6L4 9.500" fill="none" stroke="currentColor" stroke-width="1.600" /></svg>
+    Before you start: {questions.length} questions from memory
+  </summary>
+  <p class="tde-recall-hint">Answer without looking back. Getting one wrong first is part of how it sticks.</p>
+  {questions.map((q) => (
+    <fieldset data-answer={q.answer}>
+      <legend>
+        {q.prompt} <span>(<a href={moduleLinks[q.from]}>module {q.from}</a>)</span>
+      </legend>
+      <div class="tde-recall-options">
+        {q.options.map((o) => (
+          <button type="button" aria-pressed="false" data-why={o.why}>{o.text}</button>
+        ))}
+      </div>
+      <p class="tde-recall-result" role="status"></p>
+    </fieldset>
+  ))}
+</details>
+
+<script>
+  function initRecall() {
+    document.querySelectorAll<HTMLElement>('[data-tde-recall] fieldset').forEach((field) => {
+      if (field.dataset.initialized === 'true') return;
+      field.dataset.initialized = 'true';
+
+      const buttons = Array.from(field.querySelectorAll<HTMLButtonElement>('button'));
+      const result = field.querySelector<HTMLElement>('.tde-recall-result')!;
+      const answer = Number(field.dataset.answer);
+
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          const right = index === answer;
+          buttons.forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === button));
+            delete b.dataset.mark;
+          });
+          button.dataset.mark = right ? 'right' : 'wrong';
+          result.dataset.tone = right ? 'right' : 'wrong';
+          result.textContent = `${right ? 'Right.' : 'Not that one, try again.'} ${button.dataset.why}`;
+        });
+      });
+    });
+  }
+
+  initRecall();
+  document.addEventListener('astro:page-load', initRecall);
+</script>
+
+<style>
+  .tde-recall {
+    margin: 1.5rem 0;
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.65rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary svg {
+    flex: none;
+  }
+  .tde-recall[open] summary svg {
+    transform: rotate(90deg);
+  }
+
+  .tde-recall-hint {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--tde-text-muted);
+  }
+
+  fieldset {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+  }
+  legend span {
+    font-size: 0.8rem;
+    color: var(--tde-text-muted);
+  }
+  legend a {
+    color: var(--sl-color-text-accent);
+  }
+
+  .tde-recall-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: start;
+    cursor: pointer;
+    color: var(--tde-text);
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.4rem;
+  }
+  button[data-mark='right'] {
+    background: var(--tde-green-bg);
+    border-color: var(--tde-green-text);
+  }
+  button[data-mark='wrong'] {
+    background: var(--tde-red-bg);
+    border-color: var(--tde-red-text);
+  }
+
+  .tde-recall-result {
+    margin: 0.5rem 0 0;
+    min-height: 1.5em;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .tde-recall-result[data-tone='right'] {
+    color: var(--tde-green-text);
+  }
+  .tde-recall-result[data-tone='wrong'] {
+    color: var(--tde-red-text);
+  }
+</style>

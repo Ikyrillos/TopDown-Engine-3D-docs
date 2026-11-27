@@ -1,0 +1,84 @@
+---
+title: 1.3 Movement & Abilities
+description: Tune CharacterMovement, CharacterOrientation3D, and optional abilities like Run or Dash without breaking movement states.
+---
+
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="1.3"
+  goal="Tune walking acceleration, aim-vs-movement orientation modes, and add a clean CharacterDash3D ability."
+  needs={[
+    { id: '1.2', label: 'Spawning via LevelManager', href: '/character/spawn/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+## The idea
+
+Each thing your character can do is a separate **ability** component on the logic root: walking, turning, dashing. You change behaviour by tuning or adding abilities, not by writing one large script.
+
+## Steps
+
+<Steps>
+
+1. Open `PlayerCharacter.prefab` in Prefab Mode.
+2. Select `CharacterMovement` and tune:
+   - **Walk Speed**: `6` (good starting pace for top-down 3D)
+   - **Acceleration** / **Deceleration**: `10`–`15` for crisp starts and stops (set higher for snappy arcade feel).
+3. Inspect `CharacterOrientation3D`:
+   - **Rotation Mode**: choose `MovementDirection` for twin-stickless melee games, or `WeaponDirection` / `Both` when aiming with the mouse or right stick.
+   - **Movement Rotation Speed**: `Smooth`, then **Rotate To Face Movement Direction Speed** `10`–`15`. `Instant` snaps with no easing.
+4. (Optional) AutoBuild already added `Character Dash 3D`, so you can test a second ability:
+   - Set **Dash Distance** to `4` and **Dash Duration** to `0.2`. The wait between dashes is set in its **Cooldown** section.
+   - The Dash button is `F` in the engine's own input settings. Check yours under **Project Settings → Input Manager** (`Player1_Dash`).
+5. Save the prefab and press **Play** in `Sandbox3D` to feel the tuned movement and dash.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/1.3/</code>):</strong> Add an Inspector capture of <code>CharacterMovement</code> and <code>CharacterOrientation3D</code> settings.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="1.3"
+  checks={[
+    "Walk Speed and Acceleration feel responsive in Sandbox3D.",
+    "CharacterOrientation3D rotation mode matches your intended control scheme.",
+    "Optional CharacterDash3D triggers cleanly without getting stuck inside walls."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "CharacterOrientation3D ignores mouse aim when Rotation Mode is set to WeaponDirection.",
+      cause: "No weapon is equipped yet, or CharacterHandleWeapon has not received aim input.",
+      fix: "Use MovementDirection until you attach a weapon with aim configured, or configure WeaponAim3D on the weapon prefab."
+    },
+    {
+      symptom: "Added ability never fires even though InputManager is present.",
+      cause: "Ability is blocked by Blocking Movement States or Blocking Condition States in its Inspector.",
+      fix: "Check the ability's Ability Permitted checkbox and inspect its Blocking States foldout."
+    }
+  ]}
+/>
+
+<Sources id="1.3" />
+
+<NextModule
+  id="3.1"
+  title="Animator Parameters & Override Controllers"
+  href="/animation/animator-params/"
+  summary="Hook your character's Animator up to TopDown Engine's built-in movement and action parameters."
+/>

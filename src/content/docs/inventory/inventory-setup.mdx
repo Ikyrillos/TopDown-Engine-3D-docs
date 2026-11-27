@@ -1,0 +1,94 @@
+---
+title: 6.1 Inventory Engine & Item Assets
+description: Create InventoryWeapon ScriptableObject assets and bind CharacterInventory on your player prefab.
+---
+
+import Sources from '../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import InventoryFlowDiagram from '../../../components/diagrams/InventoryFlowDiagram.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="6.1"
+  goal="Create an InventoryWeapon ScriptableObject for BasicSwordWeapon and wire CharacterInventory on PlayerCharacter."
+  needs={[
+    { id: '4.2', label: 'Runtime Equip & Weapon Switching', href: '/equip/switching/' },
+    { id: '5.3', label: 'First Hit Integration Check', href: '/damage/first-hit-check/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+<InventoryFlowDiagram />
+
+## The idea
+
+An **item** is an asset that describes a weapon; the prefab is the weapon itself. An **inventory** stores items, and `CharacterInventory` turns an equipped item into a weapon in the hand socket. They find each other by name.
+
+## Connecting Inventory Engine to TopDown Engine
+
+TopDown Engine ships with More Mountains' **Inventory Engine**. The bridge between the two systems is the `CharacterInventory` ability on your player root, which links named inventories (`MainInventory`, `WeaponInventory`, `HotbarInventory`) to `CharacterHandleWeapon`.
+
+## Steps
+
+<Steps>
+
+1. In your Project panel (`Assets/_Guide/Items/`), right-click → **Create → MoreMountains → TopDownEngine → InventoryWeapon** and name it `SwordItem`.
+2. In the `SwordItem` Inspector:
+   - **Item ID**: `GuideSword` (unique string ID).
+   - **Item Name**: `Basic Sword`.
+   - **Target Inventory Name**: `WeaponInventory` (or `MainInventory` depending on your UI).
+   - **Equippable Weapon**: drag `BasicSwordWeapon.prefab` into this field.
+   - **Equippable**: checked.
+3. Add an **Inventory** scene setup (e.g. a `MainInventory` and `WeaponInventory` object or Inventory Canvas prefab from the Inventory Engine demos) where each GameObject that carries an `Inventory` component is **named** exactly `WeaponInventory` or `MainInventory`.
+4. Open `PlayerCharacter.prefab`, add the `CharacterInventory` ability, and set:
+   - **Main Inventory Name**: `MainInventory`
+   - **Weapon Inventory Name**: `WeaponInventory`
+   - **Player ID**: `Player1`
+5. Clear `CharacterHandleWeapon → Initial Weapon` if you want the player to start empty-handed or populate via `CharacterInventory → Auto Pick Items` / `Auto Equip Weapon On Start`.
+
+</Steps>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/6.1/</code>):</strong> Add a screenshot of the <code>SwordItem</code> asset Inspector and <code>CharacterInventory</code> name bindings.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="6.1"
+  checks={[
+    "InventoryWeapon asset SwordItem points to BasicSwordWeapon.prefab.",
+    "CharacterInventory is attached to PlayerCharacter with matching inventory name strings.",
+    "Inventory components in the scene match MainInventory / WeaponInventory names and PlayerID = Player1."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Picking up or equipping an item does nothing and logs 'Inventory not found'.",
+      cause: "The string in CharacterInventory (e.g. WeaponInventory) does not match the name of the GameObject that carries the Inventory component, or the Player IDs differ.",
+      fix: "Copy-paste the exact inventory name across the inventory GameObject's name, Item asset TargetInventoryName, and CharacterInventory."
+    },
+    {
+      symptom: "Item enters the inventory slot, but clicking Equip never spawns the weapon in hand.",
+      cause: "SwordItem is a base InventoryItem instead of InventoryWeapon, or Equippable Weapon is None.",
+      fix: "Use an InventoryWeapon asset and assign BasicSwordWeapon.prefab to Equippable Weapon."
+    }
+  ]}
+/>
+
+<Sources id="6.1" />
+
+<NextModule
+  id="6.2"
+  title="Item Pickers & Auto-Equip"
+  href="/inventory/pickers-and-equip/"
+  summary="Place an ItemPicker in Sandbox3D to pick up weapons from the floor or pre-equip them on spawn."
+/>

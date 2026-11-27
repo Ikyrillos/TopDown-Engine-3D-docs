@@ -1,0 +1,146 @@
+---
+export interface FailureItem {
+  symptom: string;
+  cause: string;
+  fix: string;
+}
+
+export interface Props {
+  items: FailureItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="tde-troubleshoot not-content">
+  {items.map((item) => (
+    <details class="tde-ts-item">
+      <summary class="tde-ts-summary">
+        <svg class="tde-ts-chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+          <path d="M4 2.5L8 6L4 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="tde-ts-tag">Symptom</span>
+        <span class="tde-ts-symptom">{item.symptom}</span>
+      </summary>
+      <div class="tde-ts-body">
+        <p>
+          <strong>Likely cause:</strong> {item.cause}
+        </p>
+        <p>
+          <strong>Fix:</strong> {item.fix}
+        </p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .tde-troubleshoot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 1rem 0 1.5rem 0;
+  }
+
+  .tde-ts-item {
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border);
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.9rem;
+    transition: border-color 180ms var(--tde-ease-out);
+  }
+
+  .tde-ts-item[open] {
+    border-color: var(--tde-red-border);
+  }
+
+  .tde-ts-summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--tde-text);
+    list-style: none;
+  }
+
+  .tde-ts-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tde-ts-chevron {
+    flex-shrink: 0;
+    color: var(--tde-text-muted);
+    transition:
+      transform 180ms var(--tde-ease-out),
+      color 180ms var(--tde-ease-out);
+  }
+
+  .tde-ts-item[open] .tde-ts-chevron {
+    transform: rotate(90deg);
+    color: var(--tde-red-text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tde-ts-item:not([open]):hover {
+      border-color: var(--tde-border-strong);
+    }
+    .tde-ts-summary:hover .tde-ts-chevron {
+      color: var(--tde-text);
+    }
+  }
+
+  .tde-ts-tag {
+    flex-shrink: 0;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 0.12rem 0.4rem;
+    border-radius: 0.3rem;
+    background: var(--tde-red-bg);
+    border: 1px solid var(--tde-red-border);
+    color: var(--tde-red-text);
+  }
+
+  .tde-ts-body {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--tde-border);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-ts-item[open] .tde-ts-body {
+    animation: tde-ts-reveal 180ms var(--tde-ease-out);
+  }
+
+  @keyframes tde-ts-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .tde-ts-body p {
+    margin: 0.35rem 0;
+  }
+
+  .tde-ts-body strong {
+    color: var(--tde-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tde-ts-chevron {
+      transition: color 120ms ease;
+    }
+    .tde-ts-item[open] .tde-ts-body {
+      animation: none;
+    }
+  }
+</style>

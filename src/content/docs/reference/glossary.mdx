@@ -1,0 +1,52 @@
+---
+title: Glossary
+description: The words this guide uses for TopDown Engine 3D concepts, with one definition each.
+tableOfContents: true
+---
+
+Every module uses these words, and only these words, for these things. Names in `code` are what you see in Unity.
+
+## Character
+
+- **Logic root**: The top GameObject of the character prefab. It carries `Character`, the controller, and the abilities, and it does not rotate. *Not: parent capsule, brain.*
+- **Model**: The child of the logic root that holds the visuals. It is what rotates. *Not: visual mesh, skin.*
+- **Ability**: A component on the logic root that adds one behaviour, such as walking or handling a weapon.
+- **Spawn point**: The object where the player appears. It carries a `CheckPoint` component and is assigned to the Level Manager.
+- **Verification check**: The list of boxes at the end of a module. It has nothing to do with the `CheckPoint` component.
+
+## Weapons
+
+- **Weapon root**: The top GameObject of a weapon prefab. Its origin is the grip, and its `+Z` axis points forward.
+- **Hand socket**: The empty child of the Model, named `WeaponAttachment`, that you assign to **Weapon Attachment**. The weapon root is placed there. *Not: attachment point, grip socket.*
+- **Damage area**: The invisible box or sphere that hurts things while a melee swing is active. *Not: hitbox, damage box.*
+- **Delay Before Use**: Seconds between your input and the weapon being used at all.
+- **Initial Delay**: Seconds between a melee weapon being used and its damage area switching on.
+- **Active Duration**: Seconds the damage area stays on.
+- **Time Between Uses**: Seconds the weapon waits after one use before the next. The Dash ability has its own Inspector section called **Cooldown**, and that name is used only for it. *Not: cooldown.*
+
+## Damage
+
+- **Health**: The component that stores hit points and decides what happens at zero.
+- **Layer**: Unity's per-object category, used to decide what can touch what.
+- **Target Layer Mask**: The layers a damage source is allowed to hurt. Anything else is ignored.
+- **Invincibility Duration**: How long a target ignores further hits after this source hits it. It is set on the damage source, not on `Health`.
+
+## Projectiles
+
+- **Projectile**: A separate object that flies and carries its own damage. This guide's projectile is `BasicBullet`.
+- **Pool**: A set of inactive bullets made in advance and reused.
+- **Return to the pool**: A bullet switching itself off so it can be fired again. Nothing is destroyed. *Not: despawn.*
+- **Life Time**: Seconds a projectile lasts before it returns to the pool by itself. `0` means never.
+
+## Inventory
+
+- **Item**: An asset describing something you can hold. A weapon item is an `InventoryWeapon`.
+- **Item picker**: A trigger in the world that gives its item to the player who walks into it.
+- **Inventory name**: The name of the GameObject that carries an `Inventory` component. Items and `CharacterInventory` must spell it the same way.
+
+## Unity
+
+- **GameObject**: One object in the Hierarchy. Components give it behaviour.
+- **Component**: A part attached to a GameObject, shown as a section in the Inspector.
+- **Prefab**: A saved GameObject that you can place or spawn many times.
+- **Inspector**: The panel that shows the selected object's components and values.

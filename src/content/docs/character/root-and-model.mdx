@@ -1,0 +1,128 @@
+---
+title: 1.1 Logic Root & Model Child
+description: Keep TopDown Engine 3D components on the logic root, separate from the Model child that rotates.
+---
+
+import Predict from '../../../components/Predict.astro';
+import Sources from '../../../components/Sources.astro';
+import Recall from '../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import CharacterHierarchyDiagram from '../../../components/diagrams/CharacterHierarchyDiagram.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="1.1"
+  goal="Assemble a reusable 3D PlayerCharacter prefab where TopDownController3D and Character sit on the root and the visuals sit on a child Model object."
+  needs={[
+    { id: '0.1', label: 'Minimal 3D Test Scene', href: '/start/test-scene/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+  shortestPath={true}
+/>
+
+<Recall id="1.1" />
+
+<CharacterHierarchyDiagram />
+
+## The idea
+
+Think of the character as a trolley with a mannequin on it. The trolley (the **logic root**) collides with walls and moves. The mannequin (the **Model**) is what turns to face where you are going. Keep them apart, and turning never disturbs movement.
+
+## Steps
+
+<Steps>
+
+1. Create an empty GameObject at `(0, 0, 0)` and name it `PlayerCharacter`. Set its **Layer** to `Player`.
+2. Right-click `PlayerCharacter` → **3D Object → Capsule** (or Cube), rename the child to `Model`, and reset its local position to `(0, 0, 0)`.
+3. **Remove the Collider** from `Model` (`CapsuleCollider` or `BoxCollider`). The root `CharacterController` will handle solid character collision.
+   - Add a tiny nose/visor cube on the `+Z` face of `Model` so you can immediately tell which way the character is facing.
+4. Select `PlayerCharacter` (the root) and add the `Character` component.
+5. In the `Character` Inspector:
+   - Click **AutoBuild Player Character 3D** at the bottom of the Inspector. This adds `CharacterController`, `TopDownController3D`, `CharacterMovement`, `CharacterOrientation3D` and other abilities, and sets the layer and tag to `Player`.
+   - Check **Character Type** is `Player` and **Player ID** is `Player1`.
+   - Drag `Model` into **Character Model**.
+   - Then use **Add Component** to add `Character Handle Weapon`. AutoBuild does **not** add it, and module 4.1 needs it.
+6. Configure the auto-added components on `PlayerCharacter`:
+   - `CharacterController`: adjust **Height** (e.g. `1.8` or `1.0` depending on your model scale) and **Center** so the green capsule matches your visual `Model` feet-to-head.
+   - `TopDownController3D`: set **Update Mode** to `Update` (or `FixedUpdate` consistently across your project) and verify **Obstacles Layer Mask** includes `Ground` / `Obstacles`.
+   - `CharacterOrientation3D`: assign `Model` to **Movement Rotating Model**, and set **Rotation Mode** to `MovementDirection` (or `WeaponDirection` later).
+
+   <Predict ask="if you later turn the character left, which object's rotation changes?">
+   Only the Model's. The logic root keeps its rotation.
+   </Predict>
+
+7. Drag `PlayerCharacter` from the Hierarchy into `Assets/_Guide/Prefabs/PlayerCharacter.prefab` to save it as a prefab, then delete the scene instance.
+
+</Steps>
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  layer="Player"
+  tag="Player"
+  caption="Target root Inspector state: CharacterOrientation3D rotates the child Model while CharacterController stays unrotated on the root."
+  components={[
+    {
+      name: 'Character',
+      fields: [
+        { name: 'Character Type', value: 'Player', tone: 'lit' },
+        { name: 'Player ID', value: 'Player1' },
+        { name: 'Character Model', value: 'Model (Transform)', tone: 'green', note: 'Child object, no Collider' },
+      ],
+    },
+    {
+      name: 'CharacterOrientation3D',
+      fields: [
+        { name: 'Rotation Mode', value: 'MovementDirection' },
+        { name: 'Movement Rotating Model', value: 'Model (Transform)', tone: 'green' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/1.1/</code>):</strong> Add a screenshot of the <code>PlayerCharacter</code> prefab Inspector showing <code>Character</code>, <code>TopDownController3D</code>, and <code>CharacterOrientation3D</code> with <code>Model</code> bound.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="1.1"
+  checks={[
+    "PlayerCharacter root is on Layer Player and has no MeshRenderer on the root.",
+    "Model child has no Collider component and has a clear +Z forward indicator.",
+    "AutoBuild Player Character 3D completed, and Model is set as Character Model and Movement Rotating Model.",
+    "Character Handle Weapon has been added by hand.",
+    "PlayerCharacter is saved as a prefab and removed from the scene hierarchy."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Character refuses to move or jitters violently on spawn.",
+      cause: "Model still has its default CapsuleCollider/BoxCollider overlapping the root CharacterController.",
+      fix: "Select Model and remove its Collider component completely."
+    },
+    {
+      symptom: "Character slides around without rotating to face its travel direction.",
+      cause: "CharacterOrientation3D → Movement Rotating Model and Character → Character Model are both None, or Rotation Mode is None.",
+      fix: "Drag the child Model GameObject into CharacterOrientation3D's rotating model slot."
+    }
+  ]}
+/>
+
+<Sources id="1.1" />
+
+<NextModule
+  id="1.2"
+  title="Spawning via LevelManager"
+  href="/character/spawn/"
+  summary="Bind your new PlayerCharacter prefab to LevelManager so it spawns automatically at InitialSpawnPoint on Play."
+/>

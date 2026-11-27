@@ -1,0 +1,289 @@
+---
+// Fig 04 · Hand Socket & Grip Offset: Interactive Right vs. Two Common Mistakes
+// Built with the Anatomy isometric engine.
+import * as k from '../../lib/iso-kit';
+
+const W = 680;
+const H = 350;
+const BASE: k.Plan = { x: -130, y: -74, w: 260, d: 148, r: 8 };
+const P = k.fitProjection(
+  [...k.boxCorners(BASE, -18, 92), [130, 74, 92]],
+  W,
+  H,
+  { pad: 24, azimuth: 52, elevation: 30 }
+);
+
+const byDepth = (pts: k.Flat[]) =>
+  [...pts].sort((a, b) => k.depthOf([a[0], a[1], 0], P) - k.depthOf([b[0], b[1], 0], P));
+
+const halo = `<path class="iso-halo" d="${k.haloOf(BASE, -17, 12, P)}"/>`;
+const feet = byDepth(k.corners(BASE, 20))
+  .map(
+    ([x, y]) =>
+      k.solidSvg(k.cylinder(x, y, 7, -17, 1.6, P, 24), { tone: 'lo', crease: 'none' }) +
+      k.solidSvg(k.cylinder(x, y, 5.2, -15.4, 3.4, P, 24), { tone: 'mid', crease: 'none' })
+  )
+  .join('');
+
+const bedplate = k.solidSvg(k.slabOf(BASE, -12, 12, P, 8, 1.6), {
+  tone: 'mid',
+  crease: 'faint',
+  inner: k.lineSvg(k.sideSeam(BASE, -6, P, 8), { tone: 'faint' }),
+});
+const groove = k.lineSvg(k.planOutline(k.insetPlan(BASE, 5), 0, P, 8), { tone: 'faint' });
+const screws = k.corners(BASE, 11)
+  .map(
+    ([x, y]) =>
+      k.lineSvg(k.ring(x, y, 2.2, 0, P, 16), { tone: 'lo' }) +
+      k.dotsSvg([k.iso([x, y, 0], P)], { size: 0.7, tone: 'mid' })
+  )
+  .join('');
+
+const standBase = k.solidSvg(k.cylinder(-20, 0, 34, 0, 4, P, 40, 0.7), { tone: 'mid', crease: 'lo' });
+
+function buildSocketScene(mode: 'right' | 'null-socket' | 'center-pivot', yawDeg: number) {
+  const rad = (yawDeg * Math.PI) / 180;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  const rot = (x: number, y: number): k.Flat => [-20 + x * c - y * s, x * s + y * c];
+
+  // Model body
+  const bodyRing: k.Flat[] = [rot(-12, -14), rot(12, -14), rot(12, 14), rot(-12, 14)];
+  const body = k.solidSvg(k.extrude(bodyRing, 4, 44, P, { convex: true, bevel: 0.7 }), {
+    tone: 'hi',
+    crease: 'lo',
+  });
+
+  // Model right arm reaching forward-right
+  const armRing: k.Flat[] = [rot(4, 14), rot(28, 14), rot(28, 22), rot(4, 22)];
+  const arm = k.solidSvg(k.extrude(armRing, 30, 8, P, { convex: true, bevel: 0.4 }), {
+    tone: 'mid',
+    crease: 'lo',
+  });
+
+  // Hand socket marker on Model arm
+  const hand = rot(27, 18);
+  const socketMarker = k.solidSvg(k.cylinder(hand[0], hand[1], 5, 38, 4, P, 20), {
+    tone: mode === 'null-socket' ? 'lo' : 'purple',
+    lit: mode !== 'null-socket',
+    crease: 'lo',
+  });
+
+  // Forward +Z guide line from hand
+  const zEnd = rot(92, 18);
+  const zGuide = k.lineSvg(k.lineOnTop(hand, zEnd, 42, P), { tone: 'blue', dashed: true });
+
+  let weaponSvg = '';
+  if (mode === 'right') {
+    // Handle at hand (27,18), blade extending cleanly +Z to 88
+    const handleRing: k.Flat[] = [rot(23, 14.5), rot(38, 14.5), rot(38, 21.5), rot(23, 21.5)];
+    const bladeRing: k.Flat[] = [rot(38, 15.5), rot(84, 16.5), rot(94, 18), rot(84, 19.5), rot(38, 20.5)];
+    weaponSvg =
+      k.solidSvg(k.extrude(handleRing, 42, 6, P, { convex: true, bevel: 0.3 }), { tone: 'amber', lit: true }) +
+      k.solidSvg(k.extrude(bladeRing, 42.5, 5, P, { convex: true, bevel: 0.2 }), { tone: 'green', lit: true });
+  } else if (mode === 'null-socket') {
+    // WeaponAttachment = None -> weapon spawns at stationary Root feet (-20, 0, z=4) and does NOT turn with hand!
+    const rootWeapon: k.Plan = { x: -24, y: -4, w: 68, d: 8, r: 2 };
+    weaponSvg =
+      k.solidSvg(k.slabOf(rootWeapon, 4.5, 5, P, 3, 0.3), { tone: 'red', lit: true }) +
+      k.lineSvg(k.ring(-20, 0, 18, 4.5, P, 28), { tone: 'red', dashed: true });
+  } else {
+    // Center pivot -> blade center sits on hand, piercing wrist backward!
+    const bladeRing: k.Flat[] = [rot(-6, 15.5), rot(54, 15.5), rot(64, 18), rot(54, 19.5), rot(-6, 20.5)];
+    weaponSvg =
+      k.solidSvg(k.extrude(bladeRing, 42, 6, P, { convex: true, bevel: 0.3 }), { tone: 'red', lit: true }) +
+      k.lineSvg(k.ring(hand[0], hand[1], 11, 42, P, 24), { tone: 'red', dashed: true });
+  }
+
+  return [zGuide, body, arm, socketMarker, weaponSvg].join('');
+}
+
+const staticSvg = [halo, feet, bedplate, groove, screws, standBase].join('');
+const initialDyn = buildSocketScene('right', 20);
+---
+
+<figure class="iso iso-figure not-content" data-tde-socket-rig aria-label="Hand socket and grip offset comparison figure">
+  <div class="iso-plate">
+    <div class="iso-plate-corners" aria-hidden="true">
+      <span class="iso-plate-corner" data-corner="fig">FIG 04</span>
+      <span class="iso-plate-corner" data-corner="title">HAND SOCKET &amp; GRIP OFFSET</span>
+      <span class="iso-plate-corner" data-corner="hint">SWITCH MODE &amp; ROTATE CHARACTER</span>
+      <span class="iso-plate-corner" data-corner="readout" data-socket-readout>GRIP AT (0,0,0) · +Z ALIGNED</span>
+    </div>
+
+    <svg
+      class="iso-svg"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Isometric comparison of correct WeaponAttachment grip alignment versus unaligned socket and centered pivot mistakes"
+    >
+      <g set:html={staticSvg} />
+      <g data-socket-dynamic set:html={initialDyn} />
+    </svg>
+  </div>
+
+  <div class="tde-ctrl-bar">
+    <div class="tde-ctrl-group" role="group" aria-label="Socket configuration mode">
+      <button type="button" class="tde-ctrl-btn is-success" aria-pressed="true" data-socket-mode="right" data-icon="check">
+        Right: Grip at (0,0,0)
+      </button>
+      <button type="button" class="tde-ctrl-btn is-danger" aria-pressed="false" data-socket-mode="null-socket" data-icon="cross">
+        Attachment = None (Feet)
+      </button>
+      <button type="button" class="tde-ctrl-btn is-danger" aria-pressed="false" data-socket-mode="center-pivot" data-icon="cross">
+        Center Pivot (Pierces Wrist)
+      </button>
+    </div>
+    <div class="tde-ctrl-group">
+      <button type="button" class="tde-ctrl-btn" data-socket-turn data-icon="rotate">
+        Rotate Aim (20° ↔ −55°)
+      </button>
+    </div>
+  </div>
+
+  <figcaption class="iso-legend">
+    <span class="iso-keys">
+      <span class="iso-key">
+        <svg class="iso-swatch" data-mark="green" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13" /></svg>
+        Correctly Mounted Blade (+Z)
+      </span>
+      <span class="iso-key">
+        <svg class="iso-swatch" data-mark="red" viewBox="0 0 16 10" aria-hidden="true"><path d="M1.5 5h13" /></svg>
+        Misaligned / Stranded Weapon
+      </span>
+    </span>
+    <span data-socket-note>
+      Keep the <code>Weapon</code> root at local <code>(0,0,0)</code> inside <code>Model/WeaponAttachment</code>, and offset only the child <code>WeaponModel</code> so the handle meets the hand socket cleanly.
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  import * as k from '../../lib/iso-kit';
+
+  function initSocketRigs() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const W = 680;
+    const H = 350;
+    const BASE: k.Plan = { x: -130, y: -74, w: 260, d: 148, r: 8 };
+    const P = k.fitProjection(
+      [...k.boxCorners(BASE, -18, 92), [130, 74, 92]],
+      W,
+      H,
+      { pad: 24, azimuth: 52, elevation: 30 }
+    );
+
+    function renderScene(mode: string, yawDeg: number) {
+      const rad = (yawDeg * Math.PI) / 180;
+      const c = Math.cos(rad);
+      const s = Math.sin(rad);
+      const rot = (x: number, y: number): k.Flat => [-20 + x * c - y * s, x * s + y * c];
+
+      const bodyRing: k.Flat[] = [rot(-12, -14), rot(12, -14), rot(12, 14), rot(-12, 14)];
+      const body = k.solidSvg(k.extrude(bodyRing, 4, 44, P, { convex: true, bevel: 0.7 }), {
+        tone: 'hi',
+        crease: 'lo',
+      });
+      const armRing: k.Flat[] = [rot(4, 14), rot(28, 14), rot(28, 22), rot(4, 22)];
+      const arm = k.solidSvg(k.extrude(armRing, 30, 8, P, { convex: true, bevel: 0.4 }), {
+        tone: 'mid',
+        crease: 'lo',
+      });
+      const hand = rot(27, 18);
+      const socketMarker = k.solidSvg(k.cylinder(hand[0], hand[1], 5, 38, 4, P, 20), {
+        tone: mode === 'null-socket' ? 'lo' : 'purple',
+        lit: mode !== 'null-socket',
+        crease: 'lo',
+      });
+      const zEnd = rot(92, 18);
+      const zGuide = k.lineSvg(k.lineOnTop(hand, zEnd, 42, P), { tone: 'blue', dashed: true });
+
+      let weaponSvg = '';
+      if (mode === 'right') {
+        const handleRing: k.Flat[] = [rot(23, 14.5), rot(38, 14.5), rot(38, 21.5), rot(23, 21.5)];
+        const bladeRing: k.Flat[] = [rot(38, 15.5), rot(84, 16.5), rot(94, 18), rot(84, 19.5), rot(38, 20.5)];
+        weaponSvg =
+          k.solidSvg(k.extrude(handleRing, 42, 6, P, { convex: true, bevel: 0.3 }), { tone: 'amber', lit: true }) +
+          k.solidSvg(k.extrude(bladeRing, 42.5, 5, P, { convex: true, bevel: 0.2 }), { tone: 'green', lit: true });
+      } else if (mode === 'null-socket') {
+        const rootWeapon: k.Plan = { x: -24, y: -4, w: 68, d: 8, r: 2 };
+        weaponSvg =
+          k.solidSvg(k.slabOf(rootWeapon, 4.5, 5, P, 3, 0.3), { tone: 'red', lit: true }) +
+          k.lineSvg(k.ring(-20, 0, 18, 4.5, P, 28), { tone: 'red', dashed: true });
+      } else {
+        const bladeRing: k.Flat[] = [rot(-6, 15.5), rot(54, 15.5), rot(64, 18), rot(54, 19.5), rot(-6, 20.5)];
+        weaponSvg =
+          k.solidSvg(k.extrude(bladeRing, 42, 6, P, { convex: true, bevel: 0.3 }), { tone: 'red', lit: true }) +
+          k.lineSvg(k.ring(hand[0], hand[1], 11, 42, P, 24), { tone: 'red', dashed: true });
+      }
+
+      return [zGuide, body, arm, socketMarker, weaponSvg].join('');
+    }
+
+    const READOUTS: Record<string, string> = {
+      right: 'GRIP AT (0,0,0) · FOLLOWS MODEL',
+      'null-socket': 'SOCKET = NONE · STUCK AT FEET (0,0,0)',
+      'center-pivot': 'CENTER PIVOT · BLADE PIERCES WRIST',
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-tde-socket-rig]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const dyn = root.querySelector<SVGGElement>('[data-socket-dynamic]')!;
+      const readout = root.querySelector<HTMLElement>('[data-socket-readout]')!;
+      const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-socket-mode]'));
+      const turnBtn = root.querySelector<HTMLButtonElement>('[data-socket-turn]')!;
+
+      let mode = 'right';
+      let yaw = 20;
+      let targetYaw = 20;
+      let raf = 0;
+      let last = 0;
+
+      function paint() {
+        dyn.innerHTML = renderScene(mode, yaw);
+        readout.textContent = READOUTS[mode] || '';
+      }
+
+      function tick(now: number) {
+        const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+        last = now;
+        yaw += (targetYaw - yaw) * (1 - Math.exp(-dt / 0.14));
+        if (Math.abs(targetYaw - yaw) < 0.2) {
+          yaw = targetYaw;
+          paint();
+          raf = 0;
+          last = 0;
+          return;
+        }
+        paint();
+        raf = requestAnimationFrame(tick);
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.socketMode || 'right';
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          paint();
+        });
+      });
+
+      turnBtn.addEventListener('click', () => {
+        targetYaw = targetYaw > 0 ? -55 : 20;
+        if (reduceMotion.matches) {
+          yaw = targetYaw;
+          paint();
+          return;
+        }
+        if (!raf) {
+          last = 0;
+          raf = requestAnimationFrame(tick);
+        }
+      });
+    });
+  }
+
+  initSocketRigs();
+  document.addEventListener('astro:page-load', initSocketRigs);
+</script>

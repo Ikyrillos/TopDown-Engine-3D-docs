@@ -1,0 +1,97 @@
+---
+export interface Props {
+  id: string;
+  title: string;
+  href: string;
+  summary: string;
+  alsoHref?: string;
+  alsoLabel?: string;
+}
+
+const { id, title, href, summary, alsoHref, alsoLabel } = Astro.props;
+---
+
+<a class="tde-next-module not-content" href={href}>
+  <div class="tde-nm-row">
+    <span class="tde-nm-title">Next: {id === 'Overview' ? title : `${id} ${title}`}</span>
+    <svg class="tde-nm-arrow" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <p class="tde-nm-summary">{summary}</p>
+</a>
+{alsoHref && alsoLabel && (
+  <p class="tde-nm-also"><a href={alsoHref}>{alsoLabel}</a></p>
+)}
+
+<style>
+  .tde-nm-also {
+    font-size: 0.9rem;
+  }
+
+  .tde-next-module {
+    display: block;
+    margin: 1.5rem 0 0.5rem 0;
+    padding: 1rem 1.15rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition:
+      border-color 160ms var(--tde-ease-out),
+      transform 160ms var(--tde-ease-out);
+  }
+
+  .tde-next-module:active {
+    transform: scale(0.992);
+  }
+
+  .tde-nm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .tde-nm-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tde-text);
+  }
+
+  .tde-nm-arrow {
+    font-size: 1.2rem;
+    color: var(--tde-blue-text);
+    font-weight: 700;
+    transition: transform 160ms var(--tde-ease-out);
+  }
+
+  .tde-nm-summary {
+    margin: 0.35rem 0 0 0;
+    font-size: 0.88rem;
+    color: var(--tde-text-muted);
+    line-height: 1.45;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tde-next-module:hover {
+      border-color: var(--sl-color-accent);
+      transform: translateY(-1px);
+    }
+    .tde-next-module:hover .tde-nm-arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tde-next-module,
+    .tde-nm-arrow {
+      transition: border-color 150ms ease;
+    }
+    .tde-next-module:active,
+    .tde-next-module:hover,
+    .tde-next-module:hover .tde-nm-arrow {
+      transform: none;
+    }
+  }
+</style>

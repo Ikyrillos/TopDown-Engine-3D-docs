@@ -1,0 +1,248 @@
+---
+const modules = [
+  { id: '0.1', label: '0.1 Minimal Test Scene', href: '/start/test-scene/', shortest: true },
+  { id: '0.2', label: '0.2 Versions & Layers', href: '/start/project-setup/', shortest: false },
+  { id: '1.1', label: '1.1 Root & Model', href: '/character/root-and-model/', shortest: true },
+  { id: '1.2', label: '1.2 Spawn via LevelManager', href: '/character/spawn/', shortest: true },
+  { id: '1.3', label: '1.3 Movement & Abilities', href: '/character/abilities/', shortest: false },
+  { id: '1.4', label: '1.4 Target Dummy', href: '/character/dummy/', shortest: true },
+  { id: '2.1', label: '2.1 Weapon Anatomy', href: '/weapons/weapon-anatomy/', shortest: false },
+  { id: '2.2', label: '2.2 MeleeWeapon Setup', href: '/weapons/melee-weapon/', shortest: true },
+  { id: '2.3', label: '2.3 ProjectileWeapon', href: '/weapons/projectile-weapon/', shortest: false },
+  { id: '3.1', label: '3.1 Animator Parameters', href: '/animation/animator-params/', shortest: false },
+  { id: '3.2', label: '3.2 Attack Timing', href: '/animation/attack-timing/', shortest: false },
+  { id: '4.1', label: '4.1 Hand Socket & Grip', href: '/equip/hand-socket/', shortest: true },
+  { id: '4.2', label: '4.2 Runtime Switching', href: '/equip/switching/', shortest: false },
+  { id: '5.1', label: '5.1 DamageOnTouch', href: '/damage/damage-on-touch/', shortest: true },
+  { id: '5.2', label: '5.2 Health Reactions', href: '/damage/health-reactions/', shortest: false },
+  { id: '5.3', label: '5.3 First Hit Check', href: '/damage/first-hit-check/', shortest: true },
+  { id: '6.1', label: '6.1 Inventory Setup', href: '/inventory/inventory-setup/', shortest: false },
+  { id: '6.2', label: '6.2 Pickers & Auto-Equip', href: '/inventory/pickers-and-equip/', shortest: false },
+];
+---
+
+<section class="tde-progress not-content" data-tde-progress aria-label="Your saved browser progress">
+  <div class="tde-prog-top">
+    <div>
+      <h3 class="tde-prog-title">Your Browser Progress</h3>
+      <p class="tde-prog-sub">
+        Saved locally via module checkpoints. Purple pills mark the 8-module <strong>Shortest Path to First Hit</strong>.
+      </p>
+    </div>
+    <span class="tde-prog-summary" data-prog-summary>0 / {modules.length} modules completed</span>
+  </div>
+
+  <div class="tde-prog-bar-wrap" aria-hidden="true">
+    <div class="tde-prog-bar" data-prog-bar style="transform: scaleX(0)"></div>
+  </div>
+
+  <div class="tde-prog-grid">
+    {modules.map((m) => (
+      <a
+        href={m.href}
+        class:list={['tde-prog-pill', { 'is-shortest': m.shortest }]}
+        data-prog-id={m.id}
+      >
+        <span class="tde-prog-dot" aria-hidden="true"></span>
+        <span class="tde-prog-name" title={m.label}>{m.label}</span>
+        <span class="tde-prog-state" data-prog-state>—</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<script>
+  function updateProgressTracker() {
+    document.querySelectorAll<HTMLElement>('[data-tde-progress]').forEach((root) => {
+      const pills = Array.from(root.querySelectorAll<HTMLElement>('[data-prog-id]'));
+      let completeCount = 0;
+
+      pills.forEach((pill) => {
+        const id = pill.dataset.progId || '';
+        const stateEl = pill.querySelector<HTMLElement>('[data-prog-state]');
+        let checks: boolean[] = [];
+        try {
+          const raw = localStorage.getItem(`tde-guide-v1:${id}`);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) checks = parsed.map(Boolean);
+          }
+        } catch {
+          // ignore
+        }
+
+        const done = checks.filter(Boolean).length;
+        const total = checks.length;
+        pill.classList.remove('is-done', 'is-partial');
+        if (total > 0 && done === total) {
+          pill.classList.add('is-done');
+          completeCount += 1;
+          if (stateEl) stateEl.textContent = `${done}/${total}`;
+        } else if (done > 0) {
+          pill.classList.add('is-partial');
+          if (stateEl) stateEl.textContent = `${done}/${total}`;
+        } else {
+          if (stateEl) stateEl.textContent = '—';
+        }
+      });
+
+      const summaryEl = root.querySelector<HTMLElement>('[data-prog-summary]');
+      const barEl = root.querySelector<HTMLElement>('[data-prog-bar]');
+      if (summaryEl) {
+        summaryEl.textContent = `${completeCount} / ${pills.length} modules completed`;
+      }
+      if (barEl && pills.length > 0) {
+        const ratio = Math.max(0, Math.min(1, completeCount / pills.length));
+        barEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+    });
+  }
+
+  updateProgressTracker();
+  window.addEventListener('tde-progress-updated', updateProgressTracker);
+  document.addEventListener('astro:page-load', updateProgressTracker);
+</script>
+
+<style>
+  .tde-progress {
+    margin: 1.5rem 0;
+    padding: 1rem 1.15rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border);
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .tde-prog-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tde-prog-title {
+    margin: 0 !important;
+    font-size: 1rem !important;
+    color: var(--tde-text);
+  }
+
+  .tde-prog-sub {
+    margin: 0.2rem 0 0 0;
+    font-size: 0.82rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-prog-summary {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--tde-card-bg-alt);
+    border: 1px solid var(--tde-border-strong);
+    color: var(--tde-text);
+  }
+
+  .tde-prog-bar-wrap {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--tde-card-bg-alt);
+    border: 1px solid var(--tde-border);
+    overflow: hidden;
+  }
+
+  .tde-prog-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--tde-green-border);
+    transform-origin: left center;
+    transition: transform 280ms var(--tde-ease-out);
+  }
+
+  .tde-prog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 0.45rem;
+  }
+
+  .tde-prog-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--tde-border);
+    background: var(--tde-card-bg-alt);
+    text-decoration: none;
+    font-size: 0.8rem;
+    color: var(--tde-text);
+    transition:
+      border-color 150ms var(--tde-ease-out),
+      background-color 150ms var(--tde-ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tde-prog-pill:hover {
+      border-color: var(--sl-color-accent);
+    }
+  }
+
+  .tde-prog-pill.is-shortest {
+    border-color: var(--tde-purple-border);
+  }
+
+  .tde-prog-pill.is-done {
+    background: var(--tde-green-bg);
+    border-color: var(--tde-green-border);
+  }
+
+  .tde-prog-pill.is-partial {
+    background: var(--tde-amber-bg);
+    border-color: var(--tde-amber-border);
+  }
+
+  .tde-prog-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--tde-border-strong);
+    flex-shrink: 0;
+  }
+
+  .tde-prog-pill.is-shortest .tde-prog-dot {
+    background: var(--tde-purple-text);
+  }
+
+  .tde-prog-pill.is-partial .tde-prog-dot {
+    background: var(--tde-amber-text);
+  }
+
+  .tde-prog-pill.is-done .tde-prog-dot {
+    background: var(--tde-green-text);
+  }
+
+  .tde-prog-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tde-prog-state {
+    margin-left: auto;
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: var(--tde-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tde-prog-bar {
+      transition: none;
+    }
+  }
+</style>

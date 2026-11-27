@@ -1,0 +1,230 @@
+---
+// Diagram 6: Interactive Damage Flow Simulator (Source → Layer Mask → Health → Hit/Death)
+---
+
+<figure class="tde-diagram not-content" data-tde-damage-flow aria-label="Interactive damage flow diagram">
+  <div class="tde-diagram-header">
+    <span class="tde-diagram-title">6 · Damage Flow: Source, Layer Mask, Health &amp; Reactions</span>
+    <span class="tde-diagram-tag" data-df-status>TargetDummy HP: 30 / 30 · Layer: Enemies</span>
+  </div>
+
+  <svg viewBox="0 0 860 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive damage pipeline from DamageOnTouch through TargetLayerMask filter to Health and Hit or Death reactions">
+    <defs>
+      <marker id="df-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tde-text-muted)" />
+      </marker>
+      <marker id="df-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tde-red-text)" />
+      </marker>
+    </defs>
+
+    <!-- Step 1: Damage Source -->
+    <rect data-df-box="1" x="16" y="48" width="168" height="106" rx="8" fill="var(--tde-red-bg)" stroke="var(--tde-red-border)" stroke-width="1.5" />
+    <text x="100" y="72" font-size="12" font-weight="700" text-anchor="middle" fill="var(--tde-red-text)" font-family="var(--sl-font-mono)">1. DAMAGE SOURCE</text>
+    <text x="100" y="94" font-size="11.5" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">DamageOnTouch</text>
+    <text x="100" y="112" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Min/Max Damage: 10</text>
+    <text x="100" y="128" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">BoxCollider (Trigger)</text>
+
+    <line x1="184" y1="101" x2="218" y2="101" stroke="var(--tde-text-muted)" stroke-width="1.75" marker-end="url(#df-arrow)" />
+
+    <!-- Step 2: Layer Mask Gate -->
+    <rect data-df-box="2" x="222" y="48" width="172" height="106" rx="8" fill="var(--tde-amber-bg)" stroke="var(--tde-amber-border)" stroke-width="1.5" />
+    <text x="308" y="72" font-size="12" font-weight="700" text-anchor="middle" fill="var(--tde-amber-text)" font-family="var(--sl-font-mono)">2. LAYER GATE</text>
+    <text x="308" y="94" font-size="11.5" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">TargetLayerMask</text>
+    <text data-df-gate-lbl x="308" y="114" font-size="11" text-anchor="middle" fill="var(--tde-green-text)" font-family="var(--sl-font-mono)">Target = Enemies ✓</text>
+    <text x="308" y="132" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">Mask includes Enemies</text>
+
+    <!-- Gate miss branch -->
+    <line x1="308" y1="154" x2="308" y2="202" stroke="var(--tde-text-muted)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#df-arrow)" />
+    <rect data-df-box="miss" x="210" y="206" width="196" height="36" rx="6" fill="var(--tde-card-bg-alt)" stroke="var(--tde-border)" />
+    <text x="308" y="228" font-size="11" text-anchor="middle" fill="var(--tde-text-muted)" font-family="var(--sl-font)">No match → ignored (0 damage)</text>
+
+    <line x1="394" y1="101" x2="428" y2="101" stroke="var(--tde-text-muted)" stroke-width="1.75" marker-end="url(#df-arrow)" />
+
+    <!-- Step 3: Health Component with live HP bar -->
+    <rect data-df-box="3" x="432" y="48" width="176" height="106" rx="8" fill="var(--tde-blue-bg)" stroke="var(--tde-blue-border)" stroke-width="1.5" />
+    <text x="520" y="72" font-size="12" font-weight="700" text-anchor="middle" fill="var(--tde-blue-text)" font-family="var(--sl-font-mono)">3. TARGET HEALTH</text>
+    <text x="520" y="92" font-size="11.5" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">Health.Damage(-10)</text>
+
+    <!-- Live HP Bar inside Health node -->
+    <rect x="452" y="106" width="136" height="14" rx="4" fill="var(--tde-card-bg)" stroke="var(--tde-border-strong)" />
+    <rect data-df-hp-bar x="452" y="106" width="136" height="14" rx="4" fill="var(--tde-green-border)" />
+    <text data-df-hp-text x="520" y="138" font-size="11" font-weight="700" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font-mono)">30 / 30 HP (Alive)</text>
+
+    <!-- Split to Reactions -->
+    <path d="M 608 82 L 648 56" stroke="var(--tde-text-muted)" stroke-width="1.75" fill="none" marker-end="url(#df-arrow)" />
+    <path d="M 608 122 L 648 152" stroke="var(--tde-red-text)" stroke-width="1.75" fill="none" marker-end="url(#df-arrow-red)" />
+
+    <!-- Step 4A: Hit Reaction -->
+    <rect data-df-box="hit" x="652" y="20" width="192" height="82" rx="8" fill="var(--tde-green-bg)" stroke="var(--tde-green-border)" stroke-width="1.5" />
+    <text x="748" y="42" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-green-text)" font-family="var(--sl-font-mono)">4A. HIT (Health &gt; 0)</text>
+    <text x="748" y="62" font-size="11" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">• DamageMMFeedbacks</text>
+    <text x="748" y="79" font-size="11" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">• Knockback + Invincibility</text>
+
+    <!-- Step 4B: Death Reaction -->
+    <rect data-df-box="death" x="652" y="122" width="192" height="92" rx="8" fill="var(--tde-purple-bg)" stroke="var(--tde-purple-border)" stroke-width="1.5" />
+    <text x="748" y="144" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--tde-purple-text)" font-family="var(--sl-font-mono)">4B. DEATH (Health ≤ 0)</text>
+    <text x="748" y="164" font-size="11" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">• DeathMMFeedbacks</text>
+    <text x="748" y="181" font-size="11" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">• Disable Collider / Model</text>
+    <text x="748" y="198" font-size="11" text-anchor="middle" fill="var(--tde-text)" font-family="var(--sl-font)">• Destroy after delay</text>
+
+    <!-- Animated Signal Pulse Dot -->
+    <circle data-df-pulse cx="100" cy="101" r="6" fill="var(--tde-red-text)" opacity="0" />
+  </svg>
+
+  <div class="tde-ctrl-bar">
+    <div class="tde-ctrl-group">
+      <button type="button" class="tde-ctrl-btn is-danger" data-df-fire data-icon="play">
+        Simulate Hit (−10 HP)
+      </button>
+      <button type="button" class="tde-ctrl-btn" data-df-reset>
+        ↺ Reset Dummy (30 HP)
+      </button>
+    </div>
+    <div class="tde-ctrl-group" role="group" aria-label="Target GameObject Layer">
+      <button type="button" class="tde-ctrl-btn is-success" aria-pressed="true" data-df-layer="enemies">
+        Target Layer: Enemies
+      </button>
+      <button type="button" class="tde-ctrl-btn is-danger" aria-pressed="false" data-df-layer="default">
+        Target Layer: Default
+      </button>
+    </div>
+  </div>
+
+  <figcaption class="tde-diagram-caption">
+    Most "my weapon swings but deals no damage" bugs happen at <strong>Step 2</strong> (mismatched <code>TargetLayerMask</code> vs. target GameObject Layer) or <strong>Step 3</strong> (<code>Health</code> placed on a child mesh instead of the collider's root object). Click <em>Simulate Hit</em> three times to watch the 3-hit dummy kill pipeline.
+  </figcaption>
+</figure>
+
+<script>
+  function initDamageFlows() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll<HTMLElement>('[data-tde-damage-flow]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const statusEl = root.querySelector<HTMLElement>('[data-df-status]')!;
+      const gateLbl = root.querySelector<SVGTextElement>('[data-df-gate-lbl]')!;
+      const hpBar = root.querySelector<SVGRectElement>('[data-df-hp-bar]')!;
+      const hpText = root.querySelector<SVGTextElement>('[data-df-hp-text]')!;
+      const pulse = root.querySelector<SVGCircleElement>('[data-df-pulse]')!;
+      const fireBtn = root.querySelector<HTMLButtonElement>('[data-df-fire]')!;
+      const resetBtn = root.querySelector<HTMLButtonElement>('[data-df-reset]')!;
+      const layerBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-df-layer]'));
+
+      const boxMiss = root.querySelector<SVGRectElement>('[data-df-box="miss"]')!;
+      const boxHit = root.querySelector<SVGRectElement>('[data-df-box="hit"]')!;
+      const boxDeath = root.querySelector<SVGRectElement>('[data-df-box="death"]')!;
+
+      let hp = 30;
+      let layer: 'enemies' | 'default' = 'enemies';
+      let anim: Animation | null = null;
+
+      function renderState(note?: string) {
+        const pct = Math.max(0, hp / 30);
+        hpBar.setAttribute('width', (136 * pct).toFixed(1));
+        hpBar.setAttribute('fill', hp > 10 ? 'var(--tde-green-border)' : hp > 0 ? 'var(--tde-amber-border)' : 'var(--tde-red-border)');
+        hpText.textContent = hp > 0 ? `${hp} / 30 HP (Alive)` : '0 / 30 HP (Destroyed)';
+
+        gateLbl.textContent = layer === 'enemies' ? 'Target = Enemies (match)' : 'Target = Default (no match)';
+        gateLbl.setAttribute('fill', layer === 'enemies' ? 'var(--tde-green-text)' : 'var(--tde-red-text)');
+
+        boxMiss.setAttribute('stroke', layer === 'default' ? 'var(--tde-red-border)' : 'var(--tde-border)');
+        boxHit.setAttribute('stroke-width', hp > 0 && hp < 30 && layer === 'enemies' ? '2.5' : '1.5');
+        boxDeath.setAttribute('stroke-width', hp === 0 ? '2.5' : '1.5');
+
+        const layerLabel = layer === 'enemies' ? 'Enemies' : 'Default (Mismatched)';
+        statusEl.textContent = note || `TargetDummy HP: ${hp} / 30 · Layer: ${layerLabel}`;
+      }
+
+      function animateWaypoints(pts: Array<[number, number]>, onDone: () => void) {
+        if (anim) anim.cancel();
+        if (reduceMotion.matches) {
+          onDone();
+          return;
+        }
+        pulse.setAttribute('opacity', '1');
+        const keyframes = pts.map(([x, y]) => ({
+          transform: `translate(${x - 100}px, ${y - 101}px)`,
+        }));
+        anim = pulse.animate(keyframes, {
+          duration: 420,
+          easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        });
+        anim.onfinish = () => {
+          pulse.setAttribute('opacity', '0');
+          onDone();
+        };
+      }
+
+      fireBtn.addEventListener('click', () => {
+        if (layer === 'default') {
+          animateWaypoints(
+            [
+              [100, 101],
+              [308, 101],
+              [308, 224],
+            ],
+            () => renderState('BLOCKED AT STEP 2 · TargetLayerMask ignored Default layer (0 dmg)')
+          );
+          return;
+        }
+        if (hp <= 0) {
+          renderState('Dummy already destroyed — click Reset Dummy to test again.');
+          return;
+        }
+
+        const nextHp = Math.max(0, hp - 10);
+        const endPt: [number, number] = nextHp > 0 ? [748, 61] : [748, 168];
+        animateWaypoints(
+          [
+            [100, 101],
+            [308, 101],
+            [520, 101],
+            endPt,
+          ],
+          () => {
+            hp = nextHp;
+            renderState(
+              hp > 0
+                ? `HIT! −10 HP → ${hp} / 30 remaining (Hit Feedback + Knockback)`
+                : 'KILL ON HIT 3! HP reached 0 → Death Feedback & Destroyed'
+            );
+          }
+        );
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (anim) anim.cancel();
+        pulse.setAttribute('opacity', '0');
+        hp = 30;
+        renderState();
+      });
+
+      layerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          layer = (btn.dataset.dfLayer as 'enemies' | 'default') || 'enemies';
+          layerBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderState();
+        });
+      });
+
+      renderState();
+    });
+  }
+
+  initDamageFlows();
+  document.addEventListener('astro:page-load', initDamageFlows);
+</script>
+
+<style>
+  [data-df-hp-bar] {
+    transition: width 220ms var(--tde-ease-out), fill 180ms var(--tde-ease-out);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-df-hp-bar] {
+      transition: none;
+    }
+  }
+</style>
