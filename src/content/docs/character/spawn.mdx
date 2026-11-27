@@ -39,31 +39,32 @@ Do not place your player in the scene. Give the prefab to the **Level Manager**,
 2. Expand **Player Prefabs** in the `LevelManager` Inspector and set array size to `1`.
 3. Drag `Assets/_Guide/Prefabs/PlayerCharacter.prefab` into **Element 0**.
 4. Confirm **Initial Spawn Point** still references your `InitialSpawnPoint` object (the one with `CheckPoint`) above the floor.
+
+   <UnityInspector
+     objectName="LevelManager"
+     caption="LevelManager instantiates Element 0 at InitialSpawnPoint on scene load."
+     components={[
+       {
+         name: 'LevelManager',
+         fields: [
+           { name: 'Player Prefabs → Size', value: '1' },
+           { name: 'Element 0', value: 'PlayerCharacter (Prefab)', tone: 'lit' },
+           { name: 'Initial Spawn Point', value: 'InitialSpawnPoint (CheckPoint)', tone: 'green' },
+         ],
+       },
+     ]}
+   />
+
 5. (Optional) If using a Cinemachine camera rig later, ensure the camera targeter listens for `LevelManager` spawn events; for now, our fixed angled `Main Camera` lets you verify movement immediately.
 
    <Predict ask="after you press Play, how many player objects will the Hierarchy hold, and where?">
    One, named `PlayerCharacter` (the engine drops Unity's usual `(Clone)` suffix), at your spawn point.
    </Predict>
 
-6. Press **Play** and test `WASD` / Arrow keys.
+6. Press **Play** and test `WASD`. The engine's default movement bindings do not include the arrow keys.
 7. Watch the Scene view to confirm `PlayerCharacter` spawns upright at `InitialSpawnPoint`, drops onto the floor, and rotates its `Model` child smoothly as you move.
 
 </Steps>
-
-<UnityInspector
-  objectName="LevelManager"
-  caption="LevelManager instantiates Element 0 at InitialSpawnPoint on scene load."
-  components={[
-    {
-      name: 'LevelManager',
-      fields: [
-        { name: 'Player Prefabs → Size', value: '1' },
-        { name: 'Element 0', value: 'PlayerCharacter (Prefab)', tone: 'lit' },
-        { name: 'Initial Spawn Point', value: 'InitialSpawnPoint (CheckPoint)', tone: 'green' },
-      ],
-    },
-  ]}
-/>
 
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/1.2/</code>):</strong> Add a short clip or screenshot of <code>LevelManager</code> spawning <code>PlayerCharacter</code> and moving across <code>Sandbox3D</code>.
@@ -76,7 +77,7 @@ Do not place your player in the scene. Give the prefab to the **Level Manager**,
   checks={[
     "LevelManager → Player Prefabs[0] references PlayerCharacter.prefab.",
     "Pressing Play spawns exactly one PlayerCharacter at InitialSpawnPoint.",
-    "WASD / Arrow movement moves the character smoothly across the ground without sinking.",
+    "WASD moves the character smoothly across the ground without sinking.",
     "The Model's +Z nose/visor rotates toward the direction of travel."
   ]}
 />
@@ -92,8 +93,8 @@ Do not place your player in the scene. Give the prefab to the **Level Manager**,
     },
     {
       symptom: "Character spawns in the Hierarchy but stays frozen when pressing WASD.",
-      cause: "InputManager is missing, or CharacterMovement is disabled/missing on PlayerCharacter.",
-      fix: "Confirm InputManager is active in the scene with PlayerID = Player1 and CharacterMovement is enabled on PlayerCharacter."
+      cause: "Input System Manager is missing, or CharacterMovement is disabled or missing on PlayerCharacter.",
+      fix: "Confirm Input System Manager is active in the scene with PlayerID = Player1 and CharacterMovement is enabled on PlayerCharacter."
     }
   ]}
 />

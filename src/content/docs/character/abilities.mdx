@@ -37,7 +37,7 @@ Each thing your character can do is a separate **ability** component on the logi
    - **Movement Rotation Speed**: `Smooth`, then **Rotate To Face Movement Direction Speed** `10`–`15`. `Instant` snaps with no easing.
 4. (Optional) AutoBuild already added `Character Dash 3D`, so you can test a second ability:
    - Set **Dash Distance** to `4` and **Dash Duration** to `0.2`. The wait between dashes is set in its **Cooldown** section.
-   - The Dash button is `F` in the engine's own input settings. Check yours under **Project Settings → Input Manager** (`Player1_Dash`).
+   - Dash is bound to `F`. Bindings live in the engine's `TopDownEngineInputActions` asset, under `Common/ScriptsInputSystem/InputActions`.
 5. Save the prefab and press **Play** in `Sandbox3D` to feel the tuned movement and dash.
 
 </Steps>
@@ -67,7 +67,7 @@ Each thing your character can do is a separate **ability** component on the logi
       fix: "Use MovementDirection until you attach a weapon with aim configured, or configure WeaponAim3D on the weapon prefab."
     },
     {
-      symptom: "Added ability never fires even though InputManager is present.",
+      symptom: "Added ability never fires even though the input manager is in the scene.",
       cause: "Ability is blocked by Blocking Movement States or Blocking Condition States in its Inspector.",
       fix: "Check the ability's Ability Permitted checkbox and inspect its Blocking States foldout."
     }

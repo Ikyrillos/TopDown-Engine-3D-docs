@@ -39,12 +39,12 @@ There are two ways to get an item to a player: lay it in the world as an **item 
    - Add `ItemPicker`, set **Item** to `SwordItem`, and **Quantity** to `1`.
 2. **Configure Prefilled / Auto-Equip (Alternative or Combo)**:
    - On `PlayerCharacter` → `CharacterInventory`:
-     - Add entries to **Auto Pick Items** (e.g. `SwordItem` x1, `BlasterItem` x1).
+     - Add entries to **Auto Pick Items** (e.g. `SwordItem` x1, plus a `BlasterItem` made the same way with `BasicBlasterWeapon`).
      - Drag `SwordItem` into **Auto Equip Weapon On Start**.
 3. **Test Weapon Cycling**:
    - Press **Play** in `Sandbox3D`.
    - Walk over `SwordPickup` (or spawn with `AutoPickItems`) and confirm `BasicSwordWeapon` equips into `WeaponAttachment`.
-   - Press the **Switch Weapon** input (default `T` in TDE's `InputManager`) to cycle between weapons in `WeaponInventory` and attack `TargetDummy`.
+   - Press the **Switch Weapon** input (`T` by default) to cycle between the weapons you carry, then attack `TargetDummy`.
 
 </Steps>
 
@@ -59,7 +59,7 @@ There are two ways to get an item to a player: lay it in the world as an **item 
   checks={[
     "Walking into SwordPickup adds SwordItem to the matching inventory.",
     "AutoEquipWeaponOnStart (or equipping from inventory) instantiates the weapon into WeaponAttachment.",
-    "Pressing Switch Weapon cycles cleanly between equipped weapons.",
+    "Pressing Switch Weapon cycles cleanly between the weapons you carry.",
     "Equipped weapon still deals 10 damage per hit to TargetDummy."
   ]}
 />
@@ -75,8 +75,8 @@ There are two ways to get an item to a player: lay it in the world as an **item 
     },
     {
       symptom: "Pressing the Switch Weapon key does nothing.",
-      cause: "Only one weapon is in WeaponInventory, or SwitchWeapon input binding is missing in InputManager.",
-      fix: "Put two distinct InventoryWeapon items in WeaponInventory and verify the SwitchWeapon button exists in InputManager."
+      cause: "You carry only one weapon item, a weapon item's Item Class is not Weapon, or the SwitchWeapon action has no binding.",
+      fix: "Carry two InventoryWeapon items with different IDs and Item Class Weapon, and check SwitchWeapon in TopDownEngineInputActions."
     }
   ]}
 />

@@ -3,6 +3,7 @@ title: 4.1 Hand Socket & Grip Offset
 description: Add a WeaponAttachment socket under your character's Model, align +Z forward, and bind BasicSwordWeapon as Initial Weapon.
 ---
 
+import SpotMistake from '../../../components/SpotMistake.astro';
 import Predict from '../../../components/Predict.astro';
 import Sources from '../../../components/Sources.astro';
 import Recall from '../../../components/Recall.astro';
@@ -28,11 +29,11 @@ import NextModule from '../../../components/NextModule.astro';
 
 <Recall id="4.1" />
 
-<HandSocketDiagram />
-
 ## The idea
 
 The **hand socket** is an empty object that marks where the weapon goes. Put it under the **Model**, because the Model is what turns. Anything under the Model turns with it.
+
+<HandSocketDiagram />
 
 ## Why Attach to a Child of Model
 
@@ -50,35 +51,40 @@ If you leave `CharacterHandleWeapon → Weapon Attachment` empty (`None`), TopDo
    - **Weapon Attachment**: drag `WeaponAttachment` into this slot.
    - **Initial Weapon**: drag `BasicSwordWeapon.prefab` into this slot.
    - Confirm **Ability Permitted** is checked.
+
+   <UnityInspector
+     objectName="PlayerCharacter"
+     layer="Player"
+     caption="CharacterHandleWeapon must point Weapon Attachment to the child transform under Model, never None."
+     components={[
+       {
+         name: 'CharacterHandleWeapon',
+         fields: [
+           { name: 'Ability Permitted', value: 'true' },
+           { name: 'Weapon Attachment', value: 'WeaponAttachment (under Model)', tone: 'green' },
+           { name: 'Initial Weapon', value: 'BasicSwordWeapon.prefab', tone: 'lit' },
+         ],
+       },
+     ]}
+   />
+
 6. Save `PlayerCharacter.prefab`.
 
    <Predict ask="you walk left and then attack. Which way will the sword point?">
    Left, with the Model, because the hand socket is its child.
    </Predict>
 
-7. Press **Play** in `Sandbox3D`, walk around with `WASD`, and attack with the left mouse button or `E` (the engine's `Player1_Shoot` bindings) to verify the sword turns with `Model` and stays gripped in the socket.
+7. Press **Play** in `Sandbox3D`, walk around with `WASD`, and attack with the left mouse button or `E` (the default `Shoot` bindings) to verify the sword turns with `Model` and stays gripped in the socket.
 
 </Steps>
-
-<UnityInspector
-  objectName="PlayerCharacter"
-  layer="Player"
-  caption="CharacterHandleWeapon must point Weapon Attachment to the child transform under Model, never None."
-  components={[
-    {
-      name: 'CharacterHandleWeapon',
-      fields: [
-        { name: 'Ability Permitted', value: 'true' },
-        { name: 'Weapon Attachment', value: 'WeaponAttachment (under Model)', tone: 'green' },
-        { name: 'Initial Weapon', value: 'BasicSwordWeapon.prefab', tone: 'lit' },
-      ],
-    },
-  ]}
-/>
 
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/4.1/</code>):</strong> Add a Scene-view screenshot of <code>WeaponAttachment</code> selected with Local gizmo active showing <code>+Z</code> aligned with <code>Model</code> forward, and <code>BasicSwordWeapon</code> equipped in Play mode.
 </div>
+
+## Spot the mistake
+
+<SpotMistake id="4.1" />
 
 ## Verification Check
 

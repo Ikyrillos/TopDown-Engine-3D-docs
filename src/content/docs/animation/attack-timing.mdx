@@ -51,7 +51,7 @@ Inspect your attack clip in Unity's Animation window, note the **Contact Start F
    - Keep **Delay Before Use** at `0` so animation feedback is instant.
    - Paste the calculated **Initial Delay** into `MeleeWeapon → Initial Delay`.
    - Paste **Active Duration** into `MeleeWeapon → Active Duration`.
-   - Set **Time Between Uses** to at least `Initial Delay + Active Duration` (up to the full clip length if you want full recovery before the next swing).
+   - Set **Time Between Uses** to at least `Initial Delay + Active Duration` (up to the full clip length if you want full recovery before the next swing), and keep **Time Between Uses Release Interruption** off.
 
 </Steps>
 
@@ -67,7 +67,7 @@ Inspect your attack clip in Unity's Animation window, note the **Contact Start F
     "DelayBeforeUse is 0 so the swing animation begins immediately on input.",
     "InitialDelay matches the wind-up frames before blade contact.",
     "ActiveDuration covers only the active swing arc frames.",
-    "TimeBetweenUses is >= InitialDelay + ActiveDuration so rapid clicks cannot overlap damage windows."
+    "TimeBetweenUses is >= InitialDelay + ActiveDuration, and Time Between Uses Release Interruption is off, so each new swing gets its own damage window."
   ]}
 />
 
@@ -81,9 +81,9 @@ Inspect your attack clip in Unity's Animation window, note the **Contact Start F
       fix: "Set InitialDelay to ContactStartFrame / (FPS * Speed) and keep DelayBeforeUse at 0."
     },
     {
-      symptom: "Spamming attack cuts off the damage window before DamageArea ever turns on.",
-      cause: "TimeBetweenUses is shorter than InitialDelay + ActiveDuration.",
-      fix: "Increase TimeBetweenUses so a new attack cannot interrupt or reset the active damage window."
+      symptom: "When you click quickly, some swings play but deal no damage.",
+      cause: "A new use arrived while the previous attack was still running, so it started no damage window. TimeBetweenUses is shorter than InitialDelay + ActiveDuration, or Time Between Uses Release Interruption is on and releasing the button skipped the wait.",
+      fix: "Make TimeBetweenUses at least InitialDelay + ActiveDuration and turn Time Between Uses Release Interruption off."
     }
   ]}
 />

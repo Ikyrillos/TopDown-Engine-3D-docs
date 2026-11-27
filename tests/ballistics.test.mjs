@@ -29,4 +29,9 @@ assert.equal(run({ speed: 10, lifeTime: 0.1 }).shotsToKill, null);
 assert.equal(run({ invincibility: 0.25 }).shotsToKill, 3, 'an equal window still counts');
 assert.equal(poolNeeded(2, 0.25), 8);
 assert.equal(poolNeeded(0, 0.25), Infinity);
+// the numbers in the 2.3 "Your turn" answer
+v = run({ interval: 0.1, invincibility: 0.05 });
+assert.equal(v.shotsToKill, 3);
+assert.equal(v.wasted, 0);
+assert.equal(poolNeeded(2, 0.1), 20);
 console.log('ballistics: all assertions passed');

@@ -27,11 +27,11 @@ import NextModule from '../../../components/NextModule.astro';
 
 <Recall id="1.1" />
 
-<CharacterHierarchyDiagram />
-
 ## The idea
 
 Think of the character as a trolley with a mannequin on it. The trolley (the **logic root**) collides with walls and moves. The mannequin (the **Model**) is what turns to face where you are going. Keep them apart, and turning never disturbs movement.
+
+<CharacterHierarchyDiagram />
 
 ## Steps
 
@@ -56,33 +56,33 @@ Think of the character as a trolley with a mannequin on it. The trolley (the **l
    Only the Model's. The logic root keeps its rotation.
    </Predict>
 
+   <UnityInspector
+     objectName="PlayerCharacter"
+     layer="Player"
+     tag="Player"
+     caption="Target root Inspector state: CharacterOrientation3D rotates the child Model while CharacterController stays unrotated on the root."
+     components={[
+       {
+         name: 'Character',
+         fields: [
+           { name: 'Character Type', value: 'Player', tone: 'lit' },
+           { name: 'Player ID', value: 'Player1' },
+           { name: 'Character Model', value: 'Model (Transform)', tone: 'green', note: 'Child object, no Collider' },
+         ],
+       },
+       {
+         name: 'CharacterOrientation3D',
+         fields: [
+           { name: 'Rotation Mode', value: 'MovementDirection' },
+           { name: 'Movement Rotating Model', value: 'Model (Transform)', tone: 'green' },
+         ],
+       },
+     ]}
+   />
+
 7. Drag `PlayerCharacter` from the Hierarchy into `Assets/_Guide/Prefabs/PlayerCharacter.prefab` to save it as a prefab, then delete the scene instance.
 
 </Steps>
-
-<UnityInspector
-  objectName="PlayerCharacter"
-  layer="Player"
-  tag="Player"
-  caption="Target root Inspector state: CharacterOrientation3D rotates the child Model while CharacterController stays unrotated on the root."
-  components={[
-    {
-      name: 'Character',
-      fields: [
-        { name: 'Character Type', value: 'Player', tone: 'lit' },
-        { name: 'Player ID', value: 'Player1' },
-        { name: 'Character Model', value: 'Model (Transform)', tone: 'green', note: 'Child object, no Collider' },
-      ],
-    },
-    {
-      name: 'CharacterOrientation3D',
-      fields: [
-        { name: 'Rotation Mode', value: 'MovementDirection' },
-        { name: 'Movement Rotating Model', value: 'Model (Transform)', tone: 'green' },
-      ],
-    },
-  ]}
-/>
 
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/1.1/</code>):</strong> Add a screenshot of the <code>PlayerCharacter</code> prefab Inspector showing <code>Character</code>, <code>TopDownController3D</code>, and <code>CharacterOrientation3D</code> with <code>Model</code> bound.

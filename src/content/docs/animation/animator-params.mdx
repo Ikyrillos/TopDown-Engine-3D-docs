@@ -38,14 +38,14 @@ TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` /
    - `Idle` (`Bool`)
    - `Walking` (`Bool`)
    - `Speed` (`Float`)
-   - For weapon swings: match the **Single Use** / **Use** animation parameter name configured on your `Weapon` Inspector (under **Animation Parameters**).
+   - For weapon swings: match the **Single Use** / **Use** animation parameter name configured on your `Weapon` Inspector (under **Animation Parameters Names**).
 4. Keep transitions crisp: disable **Has Exit Time** on Idle ↔ Walking transitions so movement stops feel immediate.
 5. Check **Apply Root Motion** is **unchecked** on the `Animator`, because `TopDownController3D` owns character translation.
 
 </Steps>
 
 <div class="tde-media-slot">
-  <strong>Capture Slot (<code>assets/3.1/</code>):</strong> Add a screenshot of your Animator Parameters panel alongside the <code>Weapon</code> Inspector's Animation Parameters foldout.
+  <strong>Capture Slot (<code>assets/3.1/</code>):</strong> Add a screenshot of your Animator Parameters panel alongside the <code>Weapon</code> Inspector's Animation Parameters Names foldout.
 </div>
 
 ## Verification Check

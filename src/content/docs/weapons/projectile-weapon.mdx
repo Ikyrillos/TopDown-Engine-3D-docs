@@ -3,6 +3,7 @@ title: 2.3 Projectile Weapons
 description: Build a pooled 3D projectile and a ProjectileWeapon in TopDown Engine, kill the target dummy in three shots, then add mouse aim, spread, and reloading.
 ---
 
+import SpotMistake from '../../../components/SpotMistake.astro';
 import Predict from '../../../components/Predict.astro';
 import Sources from '../../../components/Sources.astro';
 import Recall from '../../../components/Recall.astro';
@@ -67,90 +68,99 @@ You build two prefabs: `BasicBullet`, which moves and does damage, and `BasicBla
    - **Invincibility Duration**: `0.1`. This is how long the **target** ignores further hits, so keep it below the weapon's Time Between Uses.
    - **Damage Taken Every Time**: `1`. The bullet damages itself on every hit, including walls.
 
+   <UnityInspector
+     objectName="BasicBullet"
+     layer="Projectile"
+     caption="The bullet root. All five components sit on the same GameObject."
+     components={[
+       {
+         name: 'Projectile',
+         fields: [
+           { name: 'Speed', value: '300', tone: 'lit', note: '30 units per second' },
+           { name: 'Life Time', value: '2', tone: 'amber', note: 'Default is 0' },
+         ],
+       },
+       {
+         name: 'Health',
+         fields: [
+           { name: 'Initial / Maximum Health', value: '1 / 1' },
+           { name: 'Destroy On Death', value: 'true' },
+         ],
+       },
+       {
+         name: 'Damage On Touch',
+         fields: [
+           { name: 'Target Layer Mask', value: 'Enemies, Obstacles', tone: 'green' },
+           { name: 'Min / Max Damage Caused', value: '10 / 10' },
+           { name: 'Invincibility Duration', value: '0.1', tone: 'amber', note: 'Default is 0.5' },
+           { name: 'Damage Taken Every Time', value: '1', tone: 'amber', note: 'Returns on hit' },
+         ],
+       },
+     ]}
+   />
+
 7. Save it as `Assets/_Guide/Prefabs/BasicBullet.prefab` and delete the copy in the scene.
 
 </Steps>
-
-<UnityInspector
-  objectName="BasicBullet"
-  layer="Projectile"
-  caption="The bullet root. All five components sit on the same GameObject."
-  components={[
-    {
-      name: 'Projectile',
-      fields: [
-        { name: 'Speed', value: '300', tone: 'lit', note: '30 units per second' },
-        { name: 'Life Time', value: '2', tone: 'amber', note: 'Default is 0' },
-      ],
-    },
-    {
-      name: 'Health',
-      fields: [
-        { name: 'Initial / Maximum Health', value: '1 / 1' },
-        { name: 'Destroy On Death', value: 'true' },
-      ],
-    },
-    {
-      name: 'Damage On Touch',
-      fields: [
-        { name: 'Target Layer Mask', value: 'Enemies, Obstacles', tone: 'green' },
-        { name: 'Min / Max Damage Caused', value: '10 / 10' },
-        { name: 'Invincibility Duration', value: '0.1', tone: 'amber', note: 'Default is 0.5' },
-        { name: 'Damage Taken Every Time', value: '1', tone: 'amber', note: 'Returns on hit' },
-      ],
-    },
-  ]}
-/>
 
 ## Part 2: Build the weapon
 
 <Steps>
 
-1. Create an empty GameObject named `BasicBlasterWeapon` at `(0, 0, 0)`. Its origin is the grip, and `+Z` is forward, as in [2.1 Weapon Anatomy](/weapons/weapon-anatomy/).
+1. Create `BasicBlasterWeapon` with the same shape as [your sword](/weapons/melee-weapon/): an empty root at the grip, and a `WeaponModel` child with **no collider** pointing along `+Z`.
 
-2. Add a child **Cube** named `WeaponModel`, **remove its collider**, set its scale to `(0.15, 0.15, 0.6)`, and move it to `(0, 0, 0.3)`.
+   <details>
+   <summary>Show me every click</summary>
 
-3. On the root, add **Projectile Weapon**:
+   - Create an empty GameObject named `BasicBlasterWeapon` at `(0, 0, 0)`.
+   - Add a child **Cube** named `WeaponModel` and **remove its collider**.
+   - Set its scale to `(0.15, 0.15, 0.6)` and move it to `(0, 0, 0.3)`.
+
+   </details>
+
+2. On the root, add **Projectile Weapon**:
    - **Trigger Mode**: `Auto` (keeps firing while you hold the button).
    - **Delay Before Use**: `0`.
    - **Time Between Uses**: `0.25`.
+   - **Time Between Uses Release Interruption**: off, so tapping the button cannot fire faster than that.
    - **Projectile Spawn Offset**: `(0, 0, 0.7)`, just past the end of the barrel.
    - **Projectiles Per Shot**: `1`.
 
-4. On the same root, add **MM Simple Object Pooler**:
+3. On the same root, add **MM Simple Object Pooler**:
    - **Game Object To Pool**: `BasicBullet.prefab`.
    - **Pool Size**: `20`.
    - **Pool Can Expand**: on.
 
-5. Select the weapon and check that a small white wire sphere appears just in front of the barrel. That is where bullets spawn.
+   <UnityInspector
+     objectName="BasicBlasterWeapon"
+     caption="The weapon finds the pooler on its own GameObject when Object Pooler is left empty."
+     components={[
+       {
+         name: 'Projectile Weapon',
+         fields: [
+           { name: 'Trigger Mode', value: 'Auto' },
+           { name: 'Time Between Uses', value: '0.25', tone: 'lit' },
+           { name: 'Time Between Uses Release Interruption', value: 'false', tone: 'amber', note: 'Default is true' },
+           { name: 'Projectile Spawn Offset', value: '(0, 0, 0.7)', tone: 'lit' },
+           { name: 'Object Pooler', value: 'None (found automatically)' },
+         ],
+       },
+       {
+         name: 'MM Simple Object Pooler',
+         fields: [
+           { name: 'Game Object To Pool', value: 'BasicBullet', tone: 'green' },
+           { name: 'Pool Size', value: '20' },
+           { name: 'Pool Can Expand', value: 'true' },
+         ],
+       },
+     ]}
+   />
 
-6. Save it as `Assets/_Guide/Prefabs/BasicBlasterWeapon.prefab` and delete the copy in the scene.
+4. Select the weapon and check that a small white wire sphere appears just in front of the barrel. That is where bullets spawn.
+
+5. Save it as `Assets/_Guide/Prefabs/BasicBlasterWeapon.prefab` and delete the copy in the scene.
 
 </Steps>
-
-<UnityInspector
-  objectName="BasicBlasterWeapon"
-  caption="The weapon finds the pooler on its own GameObject when Object Pooler is left empty."
-  components={[
-    {
-      name: 'Projectile Weapon',
-      fields: [
-        { name: 'Trigger Mode', value: 'Auto' },
-        { name: 'Time Between Uses', value: '0.25', tone: 'lit' },
-        { name: 'Projectile Spawn Offset', value: '(0, 0, 0.7)', tone: 'lit' },
-        { name: 'Object Pooler', value: 'None (found automatically)' },
-      ],
-    },
-    {
-      name: 'MM Simple Object Pooler',
-      fields: [
-        { name: 'Game Object To Pool', value: 'BasicBullet', tone: 'green' },
-        { name: 'Pool Size', value: '20' },
-        { name: 'Pool Can Expand', value: 'true' },
-      ],
-    },
-  ]}
-/>
 
 ## Part 3: Equip it and fire
 
@@ -185,6 +195,10 @@ The range is a timing model, so use it to catch mistakes, not to predict exact f
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/2.3/</code>):</strong> Add a short clip of three shots killing the dummy, with the pool expanded in the Hierarchy.
 </div>
+
+## Spot the mistake
+
+<SpotMistake id="2.3" />
 
 ## Verification check
 
@@ -280,6 +294,20 @@ On its own this gives unlimited reserve ammo. Limited ammo taken from an invento
     }
   ]}
 />
+
+## Your turn
+
+Turn the blaster into a rapid-fire one, **without looking back at the steps**: a shot every `0.1` seconds, and every shot that hits must count. Decide what else has to change, then try your numbers in the firing range.
+
+<details>
+<summary>Compare with one answer</summary>
+
+- **Time Between Uses** `0.1` on Projectile Weapon.
+- **Invincibility Duration** on the bullet shorter than Time Between Uses, for example `0.05`. At `0.1` the two are equal, which leaves no margin; `0.05` does.
+- **Pool Size**: a missed bullet lives 2 seconds, so about `20` are in the air at once. Raise it to `25` for headroom.
+- Damage can stay at `10`. The dummy then dies in three shots, about three times as fast.
+
+</details>
 
 <Sources id="2.3" />
 

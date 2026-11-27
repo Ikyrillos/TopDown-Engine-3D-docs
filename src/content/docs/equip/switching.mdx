@@ -39,7 +39,7 @@ Your character holds one weapon per handling ability. Changing weapons removes t
    - **Initial Weapon** is set if you want a default starter weapon.
    - **Automatically Bind Animator** is enabled if your weapons drive Animator parameters.
 3. If you want dual-wielding or an off-hand shield later, add a `CharacterHandleSecondaryWeapon` component to `PlayerCharacter`, give it its own `LeftHandAttachment`, and use the `SecondaryShoot` input.
-4. For testing swaps before adding Inventory Engine, verify you can trigger `ChangeWeapon` via an `ItemPicker` / `WeaponAutoEquip` or a tiny test harness script that swaps between two `Weapon` prefab references.
+4. To test swapping before adding Inventory Engine, make a weapon pickup: an object with a trigger collider and `PickableWeapon`, with **Weapon To Give** set to the other weapon prefab. Walk into it and the weapon in your hand changes.
 
 </Steps>
 

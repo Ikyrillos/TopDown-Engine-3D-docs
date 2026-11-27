@@ -1,0 +1,145 @@
+---
+// One wrong value hides in a correct-looking setup. The reader picks it and gets feedback.
+import { mistakes } from '../data/mistakes';
+
+interface Props {
+  id: string;
+}
+
+const examples = mistakes[Astro.props.id];
+if (!examples) throw new Error(`No mistake examples for module ${Astro.props.id}`);
+---
+
+{examples.map((example) => (
+  <fieldset class="tde-spot not-content" data-tde-spot>
+    <legend>
+      <strong>Spot the mistake.</strong> {example.symptom} Which setting causes this?
+    </legend>
+    <ul>
+      {example.rows.map((row) => (
+        <li>
+          <button type="button" aria-pressed="false" data-why={row.why} data-wrong={row.wrong ? '' : undefined}>
+            <span class="tde-spot-component">{row.component}</span>
+            <span class="tde-spot-name">{row.name}</span>
+            <code>{row.value}</code>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <p role="status"></p>
+  </fieldset>
+))}
+
+<script>
+  function initSpot() {
+    document.querySelectorAll<HTMLElement>('[data-tde-spot]').forEach((field) => {
+      if (field.dataset.initialized === 'true') return;
+      field.dataset.initialized = 'true';
+
+      const buttons = Array.from(field.querySelectorAll<HTMLButtonElement>('button'));
+      const result = field.querySelector<HTMLElement>('[role="status"]')!;
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const found = button.hasAttribute('data-wrong');
+          buttons.forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === button));
+            delete b.dataset.mark;
+          });
+          // "found" = the reader picked the faulty setting
+          button.dataset.mark = found ? 'found' : 'fine';
+          result.dataset.tone = found ? 'found' : 'fine';
+          result.textContent = `${found ? 'That is the mistake.' : 'That one is fine, try another.'} ${button.dataset.why}`;
+        });
+      });
+    });
+  }
+
+  initSpot();
+  document.addEventListener('astro:page-load', initSpot);
+</script>
+
+<style>
+  .tde-spot {
+    margin: 1.5rem 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 0.6rem;
+    line-height: 1.55;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.65rem;
+    overflow: hidden;
+  }
+  li + li {
+    border-top: 1px solid var(--tde-border);
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: start;
+    cursor: pointer;
+    color: var(--tde-text);
+    background: var(--tde-card-bg);
+    border: 0;
+    border-inline-start: 4px solid transparent;
+  }
+  button:focus-visible {
+    outline-offset: -3px !important;
+  }
+  button[data-mark='found'] {
+    background: var(--tde-green-bg);
+    border-inline-start-color: var(--tde-green-text);
+  }
+  button[data-mark='fine'] {
+    background: var(--tde-amber-bg);
+    border-inline-start-color: var(--tde-amber-text);
+  }
+
+  .tde-spot-component {
+    color: var(--tde-text-muted);
+  }
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    min-height: 1.5em;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  p[data-tone='found'] {
+    color: var(--tde-green-text);
+  }
+  p[data-tone='fine'] {
+    color: var(--tde-amber-text);
+  }
+
+  @media (max-width: 32rem) {
+    button {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .tde-spot-component {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+    }
+  }
+</style>

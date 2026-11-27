@@ -743,3 +743,9 @@ h1#_top {
     margin-top: 0.8rem !important;
   }
 }
+
+/* Fold-out answers written in page text */
+.sl-markdown-content details > summary {
+  min-height: 2rem;
+  cursor: pointer;
+}

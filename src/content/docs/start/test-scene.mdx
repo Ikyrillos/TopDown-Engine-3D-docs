@@ -33,7 +33,7 @@ A TopDown Engine scene needs a few **managers**: invisible objects that run the 
 3. Add a **Main Camera** angled downward from roughly `(0, 14, -10)` with rotation `(55, 0, 0)` so you can clearly see the arena without Cinemachine yet.
 4. Create an empty GameObject named `Managers` and add (or place as children from the TopDown Engine prefabs):
    - `GameManager` — controls pause state and game loop life cycle.
-   - `InputManager` — reads keyboard/mouse/gamepad axes and weapon actions.
+   - `Input System Manager` — reads keyboard, mouse and gamepad input. Use this one, not the older `InputManager`, which reads Unity's old input API and fails in a project set to the new Input System only.
    - `LevelManager` — spawns the player character at runtime and tracks checkpoints.
    - `MM Time Manager` — handles freeze frames and time scale changes.
 5. Create an empty GameObject named `InitialSpawnPoint` at `(0, 1, 0)` (raised above the floor so the character does not spawn inside the ground), and **add the `CheckPoint` component** to it.
@@ -47,6 +47,10 @@ A TopDown Engine scene needs a few **managers**: invisible objects that run the 
 
 </Steps>
 
+:::tip
+If you would rather not assemble the scene, copy `Assets/TopDownEngine/Demos/Minimal3D/MinimalScene3D.unity` into your own folder. Its camera rig already carries the input manager.
+:::
+
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/0.1/</code>):</strong> Add a clean screenshot of the <code>Sandbox3D</code> Hierarchy showing the 4 managers, <code>InitialSpawnPoint</code>, and <code>Ground</code> once verified in Unity.
 </div>
@@ -57,7 +61,7 @@ A TopDown Engine scene needs a few **managers**: invisible objects that run the 
   moduleId="0.1"
   checks={[
     "Sandbox3D scene has a ground object with an enabled Collider.",
-    "GameManager, InputManager, LevelManager, and MM Time Manager exist in the scene.",
+    "GameManager, Input System Manager, LevelManager, and MM Time Manager exist in the scene.",
     "InitialSpawnPoint has a CheckPoint component, sits above the floor (Y ≈ 1.0), and is assigned on LevelManager.",
     "Pressing Play produces zero NullReferenceException errors in the Console."
   ]}
@@ -70,7 +74,7 @@ A TopDown Engine scene needs a few **managers**: invisible objects that run the 
     {
       symptom: "NullReferenceException mentioning GameManager.Instance or InputManager.Instance on Play.",
       cause: "One of the core singleton managers is missing from the scene or disabled on start.",
-      fix: "Confirm GameManager, InputManager, and MM Time Manager are active root GameObjects in Sandbox3D (do not nest them under a disabled parent)."
+      fix: "Confirm GameManager, Input System Manager, and MM Time Manager are active root GameObjects in Sandbox3D (do not nest them under a disabled parent)."
     },
     {
       symptom: "Character later spawns at (0, 0, 0) and falls through the floor.",
@@ -79,8 +83,8 @@ A TopDown Engine scene needs a few **managers**: invisible objects that run the 
     },
     {
       symptom: "Input does not respond even when a character is present.",
-      cause: "InputManager is missing, or its PlayerID string does not match the Character's PlayerID.",
-      fix: "Keep PlayerID as Player1 on both InputManager and the Character component until you intentionally add multiple players."
+      cause: "Input System Manager is missing, its PlayerID does not match the Character's PlayerID, or the older InputManager was added in its place.",
+      fix: "Use Input System Manager and keep PlayerID as Player1 on both it and the Character component until you intentionally add multiple players."
     }
   ]}
 />

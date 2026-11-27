@@ -3,6 +3,7 @@ title: 1.4 Target Dummy with Health
 description: Build a stationary 3D target dummy with a Collider and Health component configured to die in three hits.
 ---
 
+import SpotMistake from '../../../components/SpotMistake.astro';
 import Predict from '../../../components/Predict.astro';
 import Sources from '../../../components/Sources.astro';
 import Recall from '../../../components/Recall.astro';
@@ -49,36 +50,40 @@ Before building a weapon, build something to hit. A dummy that stands still has 
    Three: 30, then 20, then 10, then gone.
    </Predict>
 
+   <UnityInspector
+     objectName="TargetDummy"
+     layer="Enemies"
+     caption="TargetDummy keeps both the active BoxCollider and Health component on the same root GameObject."
+     components={[
+       {
+         name: 'BoxCollider',
+         fields: [
+           { name: 'Is Trigger', value: 'false' },
+           { name: 'Size', value: '(1, 2, 1)' },
+         ],
+       },
+       {
+         name: 'Health',
+         fields: [
+           { name: 'Initial Health', value: '30', tone: 'green' },
+           { name: 'Maximum Health', value: '30' },
+           { name: 'Destroy On Death', value: 'true', tone: 'lit' },
+         ],
+       },
+     ]}
+   />
+
 7. Save `TargetDummy` as a prefab at `Assets/_Guide/Prefabs/TargetDummy.prefab` (keep one instance placed in `Sandbox3D`).
 
 </Steps>
 
-<UnityInspector
-  objectName="TargetDummy"
-  layer="Enemies"
-  caption="TargetDummy keeps both the active BoxCollider and Health component on the same root GameObject."
-  components={[
-    {
-      name: 'BoxCollider',
-      fields: [
-        { name: 'Is Trigger', value: 'false' },
-        { name: 'Size', value: '(1, 2, 1)' },
-      ],
-    },
-    {
-      name: 'Health',
-      fields: [
-        { name: 'Initial Health', value: '30', tone: 'green', note: '3 hits at 10 dmg' },
-        { name: 'Maximum Health', value: '30' },
-        { name: 'Destroy On Death', value: 'true', tone: 'lit' },
-      ],
-    },
-  ]}
-/>
-
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/1.4/</code>):</strong> Add a screenshot of <code>TargetDummy</code> in the Inspector showing <code>Layer: Enemies</code>, its root Collider, and <code>Health = 30 / 30</code>.
 </div>
+
+## Spot the mistake
+
+<SpotMistake id="1.4" />
 
 ## Verification Check
 

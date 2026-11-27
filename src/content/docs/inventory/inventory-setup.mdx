@@ -36,11 +36,13 @@ TopDown Engine ships with More Mountains' **Inventory Engine**. The bridge betwe
 
 <Steps>
 
-1. In your Project panel (`Assets/_Guide/Items/`), right-click → **Create → MoreMountains → TopDownEngine → InventoryWeapon** and name it `SwordItem`.
+1. Create the folder `Assets/_Guide/Resources/Items/`. Inside it, right-click → **Create → MoreMountains → TopDownEngine → InventoryWeapon** and name it `SwordItem`.
 2. In the `SwordItem` Inspector:
-   - **Item ID**: `GuideSword` (unique string ID).
+   - **Item ID**: `SwordItem`, exactly the same as the file name. Saved inventories reload each item from `Resources/Items/` by this ID.
    - **Item Name**: `Basic Sword`.
-   - **Target Inventory Name**: `WeaponInventory` (or `MainInventory` depending on your UI).
+   - **Target Inventory Name**: `MainInventory`, where you carry it.
+   - **Target Equipment Inventory Name**: `WeaponInventory`, where it goes when equipped.
+   - **Item Class**: `Weapon`. Weapon switching only looks for this class.
    - **Equippable Weapon**: drag `BasicSwordWeapon.prefab` into this field.
    - **Equippable**: checked.
 3. Add an **Inventory** scene setup (e.g. a `MainInventory` and `WeaponInventory` object or Inventory Canvas prefab from the Inventory Engine demos) where each GameObject that carries an `Inventory` component is **named** exactly `WeaponInventory` or `MainInventory`.
@@ -74,12 +76,17 @@ TopDown Engine ships with More Mountains' **Inventory Engine**. The bridge betwe
     {
       symptom: "Picking up or equipping an item does nothing and logs 'Inventory not found'.",
       cause: "The string in CharacterInventory (e.g. WeaponInventory) does not match the name of the GameObject that carries the Inventory component, or the Player IDs differ.",
-      fix: "Copy-paste the exact inventory name across the inventory GameObject's name, Item asset TargetInventoryName, and CharacterInventory."
+      fix: "Copy-paste the exact inventory name across the inventory GameObject's name, the item's Target Inventory Name and Target Equipment Inventory Name, and CharacterInventory."
     },
     {
       symptom: "Item enters the inventory slot, but clicking Equip never spawns the weapon in hand.",
       cause: "SwordItem is a base InventoryItem instead of InventoryWeapon, or Equippable Weapon is None.",
       fix: "Use an InventoryWeapon asset and assign BasicSwordWeapon.prefab to Equippable Weapon."
+    },
+    {
+      symptom: "Items from your last Play session are still in the inventory.",
+      cause: "Inventory components are Persistent by default, so their contents are saved.",
+      fix: "Use Tools, More Mountains, Reset all saved inventories, or turn Persistent off while testing."
     }
   ]}
 />

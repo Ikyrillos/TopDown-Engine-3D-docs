@@ -24,7 +24,7 @@ Then open the address printed in the terminal.
 | `npm run dev` | Starts the local development server |
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site |
-| `npm test` | Checks the quiz rules, the firing-range timing model, and the wording |
+| `npm test` | Checks the quiz rules, the firing-range timing model, the wording, and the mistake examples |
 
 The output in `dist/` is a static site that needs no backend. Set `site` in `astro.config.mjs` before deploying if you want a sitemap.
 
@@ -54,7 +54,7 @@ src/
     reference/             Glossary and values sheet
   components/              Module header, checkpoint, quiz, prediction, calculators
     diagrams/              Diagrams used inside modules
-  data/recall.ts           Recall questions
+  data/                    Recall questions and spot-the-mistake examples
   lib/                     Firing-range timing model, isometric drawing helpers
   styles/custom.css        Theme, layout and print styles
   assets/                  Screenshots and clips, grouped by module id
@@ -63,7 +63,7 @@ tests/                     Run with npm test
 
 ## Writing a module
 
-Each page follows the same order: `ModuleHeader`, recall questions (where used), diagram, **The idea**, steps, verification check, common failures, official source, next module. Copy an existing page such as `src/content/docs/weapons/melee-weapon.mdx`.
+Each page follows the same order: `ModuleHeader`, recall questions (where used), **The idea**, diagram, steps, spot the mistake (where used), verification check, common failures, your turn (where used), official source, next module. Put each Inspector panel directly under the step it describes. Copy an existing page such as `src/content/docs/weapons/melee-weapon.mdx`.
 
 When you add or renumber a module, update the places that list modules:
 
@@ -90,6 +90,10 @@ Recall questions live in `src/data/recall.ts` and test an earlier module. `npm t
 - the tested module has a link in `moduleLinks`
 
 Only ask about, or predict, behaviour you have checked in the engine scripts or in Unity.
+
+### Spot the mistake
+
+Examples live in `src/data/mistakes.ts`. Each has exactly one wrong value, a reason for every row, and no highlighting that gives the answer away. Place them after the correct steps, never before: a reader needs to know the right version first.
 
 ### Progress saved in the browser
 

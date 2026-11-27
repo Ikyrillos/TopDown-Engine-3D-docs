@@ -15,7 +15,7 @@ const allowed = ['**Cooldown**'];
 
 const files = readdirSync(src, { recursive: true })
   .map(String)
-  .filter((f) => /\.(mdx|md|astro)$/.test(f) && !f.endsWith('glossary.mdx'));
+  .filter((f) => (/\.(mdx|md|astro)$/.test(f) || /^data[\\/].*\.ts$/.test(f)) && !f.endsWith('glossary.mdx'));
 
 const found = [];
 for (const file of files) {
