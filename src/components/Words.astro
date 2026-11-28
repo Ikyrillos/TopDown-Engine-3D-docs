@@ -1,0 +1,73 @@
+---
+// Short box of hard words at the top of a module, for readers who are still learning English.
+import { words } from '../data/words';
+
+export interface Props {
+  use: string[];
+}
+
+const entries = Astro.props.use.map((key) => {
+  const entry = words[key];
+  if (!entry) throw new Error(`No word called "${key}" in src/data/words.ts`);
+  return entry;
+});
+---
+
+<details class="tde-words not-content" open>
+  <summary>Words on this page</summary>
+  <dl>
+    {entries.map(([word, meaning]) => (
+      <div>
+        <dt>{word}</dt>
+        <dd>{meaning}</dd>
+      </div>
+    ))}
+  </dl>
+</details>
+
+<style>
+  .tde-words {
+    margin: 1.25rem 0;
+    padding: 0.5rem 0.9rem 0.75rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border);
+    border-radius: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--tde-text);
+  }
+
+  summary {
+    min-height: 2rem;
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 2rem;
+  }
+
+  dl {
+    margin: 0.25rem 0 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0.15rem 0.75rem;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--tde-text-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 34rem) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

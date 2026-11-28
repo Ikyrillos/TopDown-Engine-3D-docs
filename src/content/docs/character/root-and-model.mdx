@@ -3,6 +3,7 @@ title: 1.1 Logic Root & Model Child
 description: Keep TopDown Engine 3D components on the logic root, separate from the Model child that rotates.
 ---
 
+import Words from '../../../components/Words.astro';
 import Predict from '../../../components/Predict.astro';
 import Sources from '../../../components/Sources.astro';
 import Recall from '../../../components/Recall.astro';
@@ -16,7 +17,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="1.1"
-  goal="Assemble a reusable 3D PlayerCharacter prefab where TopDownController3D and Character sit on the root and the visuals sit on a child Model object."
+  goal="Make the PlayerCharacter prefab: the scripts on the top object, the visible part in a child called Model."
   needs={[
     { id: '0.1', label: 'Minimal 3D Test Scene', href: '/start/test-scene/' },
   ]}
@@ -27,9 +28,11 @@ import NextModule from '../../../components/NextModule.astro';
 
 <Recall id="1.1" />
 
+<Words use={['root', 'child', 'component', 'collider', 'prefab', 'layer', 'ability']} />
+
 ## The idea
 
-Think of the character as a trolley with a mannequin on it. The trolley (the **logic root**) collides with walls and moves. The mannequin (the **Model**) is what turns to face where you are going. Keep them apart, and turning never disturbs movement.
+Think of a shop mannequin standing on a trolley. The trolley moves and bumps into walls. The mannequin turns to look the way you are going. In Unity the trolley is the top object, called the **logic root**. The mannequin is a child called **Model**. Because they are separate, turning never disturbs movement.
 
 <CharacterHierarchyDiagram />
 
@@ -37,55 +40,72 @@ Think of the character as a trolley with a mannequin on it. The trolley (the **l
 
 <Steps>
 
-1. Create an empty GameObject at `(0, 0, 0)` and name it `PlayerCharacter`. Set its **Layer** to `Player`.
-2. Right-click `PlayerCharacter` → **3D Object → Capsule** (or Cube), rename the child to `Model`, and reset its local position to `(0, 0, 0)`.
-3. **Remove the Collider** from `Model` (`CapsuleCollider` or `BoxCollider`). The root `CharacterController` will handle solid character collision.
-   - Add a tiny nose/visor cube on the `+Z` face of `Model` so you can immediately tell which way the character is facing.
-4. Select `PlayerCharacter` (the root) and add the `Character` component.
-5. In the `Character` Inspector:
-   - Click **AutoBuild Player Character 3D** at the bottom of the Inspector. This adds `CharacterController`, `TopDownController3D`, `CharacterMovement`, `CharacterOrientation3D` and other abilities, and sets the layer and tag to `Player`.
-   - Check **Character Type** is `Player` and **Player ID** is `Player1`.
+1. Make an empty GameObject at `(0, 0, 0)` and name it `PlayerCharacter`. Set its **Layer** to `Player`.
+
+2. Right-click `PlayerCharacter` → **3D Object → Capsule**. Name the child `Model`. Put it at `(0, 0, 0)`.
+
+3. **Remove the collider** from `Model`. The top object gets its own collider later.
+   - Add a small cube to the front of `Model` (the `+Z` side), like a nose. Then you can see which way the character faces.
+
+4. Select `PlayerCharacter` (the top object) and add the **Character** component.
+
+5. In **Character**:
+   - Press the **AutoBuild Player Character 3D** button at the bottom. It adds the movement components for you. It also sets the layer, the tag, **Character Type** and **Player ID**.
    - Drag `Model` into **Character Model**.
-   - Then use **Add Component** to add `Character Handle Weapon`. AutoBuild does **not** add it, and module 4.1 needs it.
-6. Configure the auto-added components on `PlayerCharacter`:
-   - `CharacterController`: adjust **Height** (e.g. `1.8` or `1.0` depending on your model scale) and **Center** so the green capsule matches your visual `Model` feet-to-head.
-   - `TopDownController3D`: set **Update Mode** to `Update` (or `FixedUpdate` consistently across your project) and verify **Obstacles Layer Mask** includes `Ground` / `Obstacles`.
-   - `CharacterOrientation3D`: assign `Model` to **Movement Rotating Model**, and set **Rotation Mode** to `MovementDirection` (or `WeaponDirection` later).
+   - Press **Add Component** and add **Character Handle Weapon**. AutoBuild does **not** add it. Module 4.1 needs it.
+
+6. Check the other components on `PlayerCharacter`:
+   - **Character Controller** (the character’s collider): change **Height** so the green capsule goes from the feet to the head of your `Model`.
+   - **TopDown Controller 3D**: change **Update Mode**.
+   - **Character Orientation 3D**: choose how the character turns, and give it your `Model`.
 
    <Predict ask="if you later turn the character left, which object's rotation changes?">
    Only the Model's. The logic root keeps its rotation.
    </Predict>
 
-   <UnityInspector
-     objectName="PlayerCharacter"
-     layer="Player"
-     tag="Player"
-     caption="Target root Inspector state: CharacterOrientation3D rotates the child Model while CharacterController stays unrotated on the root."
-     components={[
-       {
-         name: 'Character',
-         fields: [
-           { name: 'Character Type', value: 'Player', tone: 'lit' },
-           { name: 'Player ID', value: 'Player1' },
-           { name: 'Character Model', value: 'Model (Transform)', tone: 'green', note: 'Child object, no Collider' },
-         ],
-       },
-       {
-         name: 'CharacterOrientation3D',
-         fields: [
-           { name: 'Rotation Mode', value: 'MovementDirection' },
-           { name: 'Movement Rotating Model', value: 'Model (Transform)', tone: 'green' },
-         ],
-       },
-     ]}
-   />
-
-7. Drag `PlayerCharacter` from the Hierarchy into `Assets/_Guide/Prefabs/PlayerCharacter.prefab` to save it as a prefab, then delete the scene instance.
+7. Drag `PlayerCharacter` from the Hierarchy into the folder `Assets/_Guide/Prefabs/`. This saves it as a prefab. Then delete the copy in the scene.
 
 </Steps>
 
+**Values you changed**
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  layer="Player"
+  tag="Player"
+  caption="Lines marked “only check” were set by the AutoBuild button."
+  components={[
+    {
+      type: 'Character',
+      fields: [
+        { name: 'Character Type', from: 'Player', to: 'Player' },
+        { name: 'Player ID', from: 'Player1', to: 'Player1' },
+        { name: 'Character Model', to: 'Model' },
+      ],
+    },
+    {
+      builtIn: 'Character Controller',
+      fields: [{ name: 'Height', from: '2', to: 'the height of your Model' }],
+    },
+    {
+      type: 'TopDownController3D',
+      fields: [
+        { name: 'Update Mode', to: 'Update' },
+        { name: 'Obstacles Layer Mask', from: 'Obstacles, Ground, and others', to: 'Obstacles, Ground, and others' },
+      ],
+    },
+    {
+      type: 'CharacterOrientation3D',
+      fields: [
+        { name: 'Rotation Mode', to: 'Movement Direction', why: 'The Model turns to face where you walk.' },
+        { name: 'Movement Rotating Model', to: 'Model' },
+      ],
+    },
+  ]}
+/>
+
 <div class="tde-media-slot">
-  <strong>Capture Slot (<code>assets/1.1/</code>):</strong> Add a screenshot of the <code>PlayerCharacter</code> prefab Inspector showing <code>Character</code>, <code>TopDownController3D</code>, and <code>CharacterOrientation3D</code> with <code>Model</code> bound.
+  <strong>Capture Slot (<code>assets/1.1/</code>):</strong> Add a screenshot of the <code>PlayerCharacter</code> prefab Inspector showing <code>Character</code>, <code>TopDown Controller 3D</code>, and <code>Character Orientation 3D</code> with <code>Model</code> bound.
 </div>
 
 ## Verification Check
@@ -93,11 +113,11 @@ Think of the character as a trolley with a mannequin on it. The trolley (the **l
 <Checkpoint
   moduleId="1.1"
   checks={[
-    "PlayerCharacter root is on Layer Player and has no MeshRenderer on the root.",
-    "Model child has no Collider component and has a clear +Z forward indicator.",
-    "AutoBuild Player Character 3D completed, and Model is set as Character Model and Movement Rotating Model.",
+    "The top object is on the Player layer and shows no shape itself.",
+    "Model has no collider, and you can see which side is the front.",
+    "You pressed AutoBuild, and Model is in Character Model and in Movement Rotating Model.",
     "Character Handle Weapon has been added by hand.",
-    "PlayerCharacter is saved as a prefab and removed from the scene hierarchy."
+    "PlayerCharacter is saved as a prefab, and the copy in the scene is deleted."
   ]}
 />
 
@@ -106,14 +126,14 @@ Think of the character as a trolley with a mannequin on it. The trolley (the **l
 <Troubleshoot
   items={[
     {
-      symptom: "Character refuses to move or jitters violently on spawn.",
-      cause: "Model still has its default CapsuleCollider/BoxCollider overlapping the root CharacterController.",
-      fix: "Select Model and remove its Collider component completely."
+      symptom: "The character does not move, or it shakes when it appears.",
+      cause: "Model still has a collider. It pushes against the character’s own collider.",
+      fix: "Select Model and remove its collider."
     },
     {
-      symptom: "Character slides around without rotating to face its travel direction.",
-      cause: "CharacterOrientation3D → Movement Rotating Model and Character → Character Model are both None, or Rotation Mode is None.",
-      fix: "Drag the child Model GameObject into CharacterOrientation3D's rotating model slot."
+      symptom: "The character moves but does not turn.",
+      cause: "Movement Rotating Model and Character Model are empty, or Rotation Mode is None.",
+      fix: "Drag Model into Movement Rotating Model. Set Rotation Mode to Movement Direction."
     }
   ]}
 />
@@ -124,5 +144,5 @@ Think of the character as a trolley with a mannequin on it. The trolley (the **l
   id="1.2"
   title="Spawning via LevelManager"
   href="/character/spawn/"
-  summary="Bind your new PlayerCharacter prefab to LevelManager so it spawns automatically at InitialSpawnPoint on Play."
+  summary="Tell the Level Manager to create your player when the game starts."
 />

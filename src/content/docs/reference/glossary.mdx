@@ -4,7 +4,11 @@ description: The words this guide uses for TopDown Engine 3D concepts, with one 
 tableOfContents: true
 ---
 
+import { words } from '../../../data/words';
+
 Every module uses these words, and only these words, for these things. Names in `code` are what you see in Unity.
+
+New to these words? Start with [simple words](#simple-words), at the bottom of this page.
 
 ## Character
 
@@ -59,3 +63,16 @@ Every module uses these words, and only these words, for these things. Names in 
 - **Component**: A part attached to a GameObject, shown as a section in the Inspector.
 - **Prefab**: A saved GameObject that you can place or spawn many times.
 - **Inspector**: The panel that shows the selected object's components and values.
+
+## Simple words
+
+The same words as the “Words on this page” boxes, in one list.
+
+<dl>
+  {Object.values(words).sort((a, b) => a[0].localeCompare(b[0])).map(([word, meaning]) => (
+    <>
+      <dt><strong>{word}</strong></dt>
+      <dd>{meaning}</dd>
+    </>
+  ))}
+</dl>

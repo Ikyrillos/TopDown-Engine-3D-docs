@@ -3,6 +3,8 @@ title: 3.4 Aimed Movement & Weapon Layers
 description: Build a rifle blend tree driven by TopDown Engine's relative speed parameters and play fire and reload on an upper-body Animator layer.
 ---
 
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
 import SpotMistake from '../../../components/SpotMistake.astro';
 import Predict from '../../../components/Predict.astro';
 import Recall from '../../../components/Recall.astro';
@@ -16,7 +18,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="3.4"
-  goal="Walk in any direction while aiming with the mouse, and fire and reload without stopping your legs."
+  goal="Walk in any direction while you aim with the mouse. Shoot and reload while walking."
   needs={[
     { id: '2.3', label: 'Projectile Weapons, with mouse aim and magazine', href: '/weapons/projectile-weapon/' },
     { id: '3.3', label: 'Choosing Mixamo Animations', href: '/animation/mixamo-animations/' },
@@ -29,9 +31,11 @@ import NextModule from '../../../components/NextModule.astro';
 
 Parameter names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
 
+<Words use={['blendTree', 'clip', 'state', 'transition', 'parameter', 'animatorLayer', 'avatarMask', 'aim', 'magazine', 'reload', 'loop']} />
+
 ## The idea
 
-The legs answer **where am I going, compared with where I am aiming?** A blend tree turns that into a mix of clips. The arms answer **am I firing or reloading?** A second Animator layer, limited to the upper body, plays those on top.
+The **legs** answer one question: *which way am I walking, compared with where I am aiming?* A **blend tree** answers it by mixing animations. The **arms** answer another: *am I shooting or reloading?* A second Animator **layer**, only for the upper body, plays those on top.
 
 <BlendTreeDiagram />
 
@@ -39,7 +43,7 @@ The legs answer **where am I going, compared with where I am aiming?** A blend t
 
 <Steps>
 
-1. Duplicate `BasicBlasterWeapon.prefab` and name the copy `BasicRifleWeapon`.
+1. Copy `BasicBlasterWeapon.prefab` and name the copy `BasicRifleWeapon`.
 
 2. On **Projectile Weapon**, set:
    - **Weapon Name**: `BasicRifleWeapon`.
@@ -48,19 +52,58 @@ The legs answer **where am I going, compared with where I am aiming?** A blend t
    - **Reload Start Animation Parameter**: `Reload`.
    - **Magazine Based** on, **Magazine Size** `30`, **Reload Time** `1.5`, **Auto Reload** on.
 
-3. Check that it has **Weapon Aim 3D** with **Aim Control** `Mouse` (the extra at the end of module 2.3).
+3. Check that it has **Weapon Aim 3D**, with **Aim Control** `Mouse` (“Aim with the mouse” in module 2.3).
 
 4. Set it as **Initial Weapon** on `PlayerCharacter` → **Character Handle Weapon**.
 
-5. On **Character Orientation 3D**, set **Rotation Mode** to `Both` and keep **Should Rotate To Face Weapon Direction** on. Without this the character turns to face where it walks, and you never see a strafe.
+5. In **Character Orientation 3D**, change **Rotation Mode** to `Both`. Without this, the character turns to face where it walks, and you never see it walk sideways (a **strafe**).
 
 </Steps>
+
+**Values you changed for the rifle**
+
+<UnityInspector
+  objectName="BasicRifleWeapon (the copy of your blaster)"
+  caption="“your value” depends on whether you tried the extras in module 2.3."
+  components={[
+    {
+      type: 'ProjectileWeapon',
+      fields: [
+        { name: 'Weapon Name', from: 'BasicBlasterWeapon or empty', to: 'BasicRifleWeapon' },
+        { name: 'Magazine Based', from: 'your value', to: 'On' },
+        { name: 'Magazine Size', from: 'your value', to: '30' },
+        { name: 'Auto Reload', from: 'your value', to: 'On' },
+        { name: 'Reload Time', from: 'your value', to: '1.5' },
+        { name: 'Weapon Animation ID', to: '1', why: 'The Animator reads this number to know you hold a rifle.' },
+        { name: 'Single Use Animation Parameter', to: 'Shoot' },
+        { name: 'Reload Start Animation Parameter', to: 'Reload' },
+        { name: 'Projectiles Per Shot', from: '1 or 5', to: '1' },
+        { name: 'Spread', from: 'your value', to: '(0, 0, 0)' },
+      ],
+    },
+    { type: 'WeaponAim3D', fields: [{ name: 'Aim Control', from: 'your value', to: 'Mouse' }] },
+  ]}
+/>
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[
+    { type: 'CharacterHandleWeapon', fields: [{ name: 'Initial Weapon', from: 'BasicSwordWeapon', to: 'BasicRifleWeapon' }] },
+    {
+      type: 'CharacterOrientation3D',
+      fields: [
+        { name: 'Rotation Mode', from: 'Movement Direction or Both', to: 'Both' },
+        { name: 'Should Rotate To Face Weapon Direction', to: 'On' },
+      ],
+    },
+  ]}
+/>
 
 ## Build the movement blend tree
 
 <Steps>
 
-1. In the character's Animator Controller, add these parameters (skip any already in the list). Spelling and type must match exactly:
+1. Open the character’s Animator Controller and add these parameters. Skip a name that is already there. Spell each one exactly, and choose the same type:
    - `RemappedForwardSpeedNormalized` (`Float`)
    - `RemappedLateralSpeedNormalized` (`Float`)
    - `WeaponEquippedID` (`Int`)
@@ -83,33 +126,82 @@ The legs answer **where am I going, compared with where I am aiming?** A blend t
    For diagonal clips, multiply by `0.707`: a diagonal walk sits at `0.265, 0.265`, a diagonal run at `0.707, 0.707`.
 
    <Predict ask="why does walking sit at 0.375 and not at 1?">
-   The engine divides your speed by the Run Speed when the character has Character Run. With Walk Speed 6 and Run Speed 16, walking reads 6 ÷ 16 = 0.375. If your speeds differ, use your own ratio.
+   The engine divides your speed by Run Speed, if the character has Character Run. Walk Speed 6 ÷ Run Speed 16 = 0.375. If your speeds are different, do the same sum with your numbers.
    </Predict>
 
 5. Make transitions from your Idle and Walking states into `RifleMove` with the condition `WeaponEquippedID` **Equals** `1`, and one from `RifleMove` back to Idle with **NotEqual** `1`. Turn **Has Exit Time** off on all of them.
 
 </Steps>
 
+**Values you changed in the blend tree**
+
+<UnityInspector
+  objectName="RifleMove (the blend tree)"
+  components={[
+    {
+      builtIn: 'Blend Tree',
+      fields: [
+        { name: 'Blend Type', from: '1D', to: '2D Freeform Cartesian' },
+        { name: 'Parameters: first box (X)', from: 'your value', to: 'RemappedLateralSpeedNormalized' },
+        { name: 'Parameters: second box (Y)', from: 'your value', to: 'RemappedForwardSpeedNormalized' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="The arrows into and out of RifleMove"
+  components={[{ builtIn: 'Transition', fields: [{ name: 'Has Exit Time', from: 'On', to: 'Off' }] }]}
+/>
+
 ## Add the upper-body layer
 
 <Steps>
 
-1. Create **Assets → Create → Avatar Mask** named `UpperBody`. In the **Humanoid** diagram keep the head, body, both arms and both hands green. Turn both legs and the root circle red. Keep the two hand **IK** markers green, because module 4.3 needs them.
+1. Choose **Assets → Create → Avatar Mask** and name it `UpperBody`. You see a drawing of a person. Click parts to change their colour.
+   - Green (moves): head, body, both arms, both hands, and the two hand **IK** marks (module 4.3 needs them).
+   - Red (does not move): both legs, and the circle under the feet.
 
 2. Add an Animator layer named `UpperBody`. In its settings set **Weight** `1`, **Mask** `UpperBody`, **Blending** `Override`.
 
-3. In that layer, make an empty state as the default. Add a `Fire` state with Firing Rifle and a `Reload` state with Reloading.
+3. In that layer, make an empty state first, so it is the starting state. Then add a state `Fire` with the Firing Rifle animation, and a state `Reload` with the Reloading animation.
 
 4. Add transitions:
    - Empty → `Fire` when `Shoot` is true, **Has Exit Time** off.
    - Empty → `Reload` when `Reload` is true, **Has Exit Time** off.
    - `Fire` → Empty and `Reload` → Empty with **Has Exit Time** on and no condition.
 
-5. Match the reload clip to the weapon: set the `Reload` state's **Speed** to the clip length divided by **Reload Time**. A 3 second clip with Reload Time 1.5 needs Speed `2`.
+5. Make the reload animation last as long as the weapon’s reload. Set the **Speed** of the `Reload` state to: animation seconds ÷ **Reload Time**. For example, 3 ÷ 1.5 = Speed `2`.
 
 6. Press **Play**. Aim with the mouse, walk around the dummy, fire, and press `R`.
 
 </Steps>
+
+**Values you changed on the upper-body layer**
+
+<UnityInspector
+  objectName="UpperBody layer (press the small wheel next to its name)"
+  components={[
+    {
+      builtIn: 'Layer settings',
+      fields: [
+        { name: 'Weight', from: '0', to: '1', why: 'With 0, the layer does nothing.' },
+        { name: 'Mask', from: 'None', to: 'UpperBody' },
+        { name: 'Blending', from: 'Override', to: 'Override' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="Empty → Fire, and Empty → Reload"
+  components={[{ builtIn: 'Transition', fields: [{ name: 'Has Exit Time', from: 'On', to: 'Off' }] }]}
+/>
+
+<UnityInspector
+  objectName="Reload (the state)"
+  components={[{ builtIn: 'State', fields: [{ name: 'Speed', from: '1', to: 'clip seconds ÷ Reload Time' }] }]}
+/>
 
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/3.4/</code>):</strong> Add a clip of the character strafing around the dummy while firing, then reloading on the move.
@@ -125,9 +217,9 @@ The legs answer **where am I going, compared with where I am aiming?** A blend t
   moduleId="3.4"
   checks={[
     "The character faces the mouse while WASD moves it in any direction.",
-    "Walking sideways and backwards plays the matching clips, not the forward walk.",
+    "Walking sideways or backwards plays its own animation.",
     "Firing moves the arms while the legs keep walking.",
-    "Pressing R plays the reload once, and it ends about when you can fire again."
+    "Pressing R plays the reload one time. It ends at about the moment you can shoot again."
   ]}
 />
 
@@ -137,12 +229,12 @@ The legs answer **where am I going, compared with where I am aiming?** A blend t
   items={[
     {
       symptom: "The legs always play the forward clip.",
-      cause: "The character turns toward its movement, or the blend tree uses the wrong parameters.",
-      fix: "Set Rotation Mode to Both or WeaponDirection, give the weapon Weapon Aim 3D set to Mouse, and check the two Remapped parameter names."
+      cause: "The character turns to where it walks, or the blend tree uses the wrong parameters.",
+      fix: "Set Rotation Mode to Both or Weapon Direction, give the weapon Weapon Aim 3D set to Mouse, and check the two Remapped parameter names."
     },
     {
       symptom: "Walking looks like a mix of idle and walk.",
-      cause: "The walk clips are placed further out than your walking speed reaches, for example at 1. A scaled Model also changes the values, because the speed is measured in its local space.",
+      cause: "The walk animations are placed too far from the centre, for example at 1. Changing the size of Model also changes these numbers.",
       fix: "Place them at Walk Speed divided by Run Speed, and keep Model at scale 1."
     },
     {
@@ -157,20 +249,20 @@ The legs answer **where am I going, compared with where I am aiming?** A blend t
     },
     {
       symptom: "The legs stop or slide whenever the character fires.",
-      cause: "The upper-body layer has no Avatar Mask, so it overrides the legs too.",
+      cause: "The upper-body layer has no Avatar Mask, so it also moves the legs.",
       fix: "Assign the UpperBody mask to that layer, with both legs red."
     },
     {
       symptom: "The feet slide while running.",
-      cause: "The clip's stride does not match Run Speed 16, which is fast.",
-      fix: "Lower Run Speed (and move the walk positions to the new ratio), or raise the run state's playback speed."
+      cause: "The steps in the animation are too short for Run Speed 16, which is fast.",
+      fix: "Lower Run Speed (then work out the walk positions again), or make the run animation play faster."
     }
   ]}
 />
 
 ## Your turn
 
-Add a pistol with `Weapon Animation ID` `2`, **without looking back**. Decide which states and transitions you need, and which you can reuse.
+Add a pistol with **Weapon Animation ID** `2`. Do it **without looking back**. Decide which states and arrows are new, and which you can use again.
 
 <details>
 <summary>Compare with one answer</summary>
@@ -188,5 +280,5 @@ Add a pistol with `Weapon Animation ID` `2`, **without looking back**. Decide wh
   id="4.3"
   title="Two-Hand IK for Long Guns"
   href="/equip/two-hand-ik/"
-  summary="Put a visible rifle in the right hand and pin the left hand to it."
+  summary="Put a rifle you can see in the right hand, and hold it with the left hand too."
 />

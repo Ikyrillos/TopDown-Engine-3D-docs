@@ -1,8 +1,10 @@
 ---
 title: 1.3 Movement & Abilities
-description: Tune CharacterMovement, CharacterOrientation3D, and optional abilities like Run or Dash without breaking movement states.
+description: Tune Character Movement, Character Orientation 3D, and optional abilities like Run or Dash without breaking movement states.
 ---
 
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
 import Sources from '../../../components/Sources.astro';
 import { Steps } from '@astrojs/starlight/components';
 import ModuleHeader from '../../../components/ModuleHeader.astro';
@@ -12,7 +14,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="1.3"
-  goal="Tune walking acceleration, aim-vs-movement orientation modes, and add a clean CharacterDash3D ability."
+  goal="Change how fast you walk, how the character turns, and try a dash."
   needs={[
     { id: '1.2', label: 'Spawning via LevelManager', href: '/character/spawn/' },
   ]}
@@ -20,30 +22,62 @@ import NextModule from '../../../components/NextModule.astro';
   verifiedDate={null}
 />
 
+<Words use={['ability', 'component', 'prefab', 'root']} />
+
 ## The idea
 
-Each thing your character can do is a separate **ability** component on the logic root: walking, turning, dashing. You change behaviour by tuning or adding abilities, not by writing one large script.
+Each thing your character can do is a separate **ability**: walking, turning, dashing. Each ability is a component on the top object. To change how the character behaves, you change or add abilities. You do not write one big program.
 
 ## Steps
 
 <Steps>
 
-1. Open `PlayerCharacter.prefab` in Prefab Mode.
-2. Select `CharacterMovement` and tune:
-   - **Walk Speed**: `6` (good starting pace for top-down 3D)
-   - **Acceleration** / **Deceleration**: `10`–`15` for crisp starts and stops (set higher for snappy arcade feel).
-3. Inspect `CharacterOrientation3D`:
-   - **Rotation Mode**: choose `MovementDirection` for twin-stickless melee games, or `WeaponDirection` / `Both` when aiming with the mouse or right stick.
-   - **Movement Rotation Speed**: `Smooth`, then **Rotate To Face Movement Direction Speed** `10`–`15`. `Instant` snaps with no easing.
-4. (Optional) AutoBuild already added `Character Dash 3D`, so you can test a second ability:
-   - Set **Dash Distance** to `4` and **Dash Duration** to `0.2`. The wait between dashes is set in its **Cooldown** section.
-   - Dash is bound to `F`. Bindings live in the engine's `TopDownEngineInputActions` asset, under `Common/ScriptsInputSystem/InputActions`.
-5. Save the prefab and press **Play** in `Sandbox3D` to feel the tuned movement and dash.
+1. Double-click `PlayerCharacter.prefab` to open it.
+
+2. Find **Character Movement**. **Walk Speed** is how fast you walk. **Acceleration** is how quickly you reach that speed. **Deceleration** is how quickly you stop.
+
+3. Find **Character Orientation 3D**. Choose a smooth turn. `Instant` turns at once; `Smooth` turns over a short time.
+   - To aim with the mouse or a second stick later, you will change **Rotation Mode** (module 2.3).
+
+4. (Optional) AutoBuild already added **Character Dash 3D**. A dash is a very fast short move. Change how far and how long it goes. The waiting time between two dashes is in its **Cooldown** section. The dash key is `F`.
+
+5. Save the prefab. Press **Play** in `Sandbox3D` and try walking and dashing.
 
 </Steps>
 
+**Values you changed**
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[
+    {
+      type: 'CharacterMovement',
+      fields: [
+        { name: 'Walk Speed', to: '6' },
+        { name: 'Acceleration', to: '10' },
+        { name: 'Deceleration', to: '10' },
+      ],
+    },
+    {
+      type: 'CharacterOrientation3D',
+      fields: [
+        { name: 'Rotation Mode', from: 'Movement Direction', to: 'Movement Direction' },
+        { name: 'Movement Rotation Speed', to: 'Smooth' },
+        { name: 'Rotate To Face Movement Direction Speed', to: '10', why: 'A bigger number turns faster.' },
+      ],
+    },
+    {
+      type: 'CharacterDash3D',
+      fields: [
+        { name: 'Dash Distance', to: '4' },
+        { name: 'Dash Duration', to: '0.2', why: 'Seconds.' },
+      ],
+    },
+  ]}
+/>
+
 <div class="tde-media-slot">
-  <strong>Capture Slot (<code>assets/1.3/</code>):</strong> Add an Inspector capture of <code>CharacterMovement</code> and <code>CharacterOrientation3D</code> settings.
+  <strong>Capture Slot (<code>assets/1.3/</code>):</strong> Add an Inspector capture of <code>Character Movement</code> and <code>Character Orientation 3D</code> settings.
 </div>
 
 ## Verification Check
@@ -51,9 +85,9 @@ Each thing your character can do is a separate **ability** component on the logi
 <Checkpoint
   moduleId="1.3"
   checks={[
-    "Walk Speed and Acceleration feel responsive in Sandbox3D.",
-    "CharacterOrientation3D rotation mode matches your intended control scheme.",
-    "Optional CharacterDash3D triggers cleanly without getting stuck inside walls."
+    "Walking starts and stops the way you like.",
+    "The character turns the way you want.",
+    "(Optional) The dash works and you do not get stuck in walls."
   ]}
 />
 
@@ -62,14 +96,14 @@ Each thing your character can do is a separate **ability** component on the logi
 <Troubleshoot
   items={[
     {
-      symptom: "CharacterOrientation3D ignores mouse aim when Rotation Mode is set to WeaponDirection.",
-      cause: "No weapon is equipped yet, or CharacterHandleWeapon has not received aim input.",
-      fix: "Use MovementDirection until you attach a weapon with aim configured, or configure WeaponAim3D on the weapon prefab."
+      symptom: "Rotation Mode is Weapon Direction, but the character does not follow the mouse.",
+      cause: "You hold no weapon, or the weapon has no aim component.",
+      fix: "Use Movement Direction for now, or add Weapon Aim 3D to your weapon (module 2.3)."
     },
     {
-      symptom: "Added ability never fires even though the input manager is in the scene.",
-      cause: "Ability is blocked by Blocking Movement States or Blocking Condition States in its Inspector.",
-      fix: "Check the ability's Ability Permitted checkbox and inspect its Blocking States foldout."
+      symptom: "An ability you added never works.",
+      cause: "The ability is blocked by its Blocking Movement States or Blocking Condition States.",
+      fix: "Check that Ability Permitted is ticked, and look at the Blocking lists."
     }
   ]}
 />

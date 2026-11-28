@@ -3,6 +3,8 @@ title: 3.1 Animator Parameters & Overrides
 description: Connect a Unity Animator Controller to TopDown Engine's Character and Weapon animation parameter pipeline.
 ---
 
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
 import Sources from '../../../components/Sources.astro';
 import { Steps } from '@astrojs/starlight/components';
 import ModuleHeader from '../../../components/ModuleHeader.astro';
@@ -12,7 +14,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="3.1"
-  goal="Bind your character model's Animator to Character so locomotion and weapon use drive Unity Animator parameters automatically."
+  goal="Connect your character’s Animator, so the engine can tell it what the character is doing."
   needs={[
     { id: '1.3', label: 'Movement & Abilities', href: '/character/abilities/' },
   ]}
@@ -20,29 +22,50 @@ import NextModule from '../../../components/NextModule.astro';
   verifiedDate={null}
 />
 
+<Words use={['parameter', 'state', 'transition', 'clip', 'animatorTrigger', 'child']} />
+
 ## The idea
 
-The engine does not play your animation clips. It reports what the character is doing, such as walking or idle, as **Animator parameters**. Your Animator Controller listens and picks the clip. A misspelled parameter is silently ignored.
+The engine does not play your animations. It only says what the character is doing, for example “I am walking”. It writes this as **parameters** in Unity’s **Animator**. Your **Animator Controller** reads them and chooses the animation. If you spell a name wrong, nothing happens and you see no error.
 
-## How TopDown Engine Talks to Unity's Animator
+## How the engine talks to the Animator
 
-TopDown Engine is animation-agnostic: `Character` and every `CharacterAbility` / `Weapon` simply write named parameters, mostly `Bool`, `Float` and `Int`, on the bound `Animator` as the game runs. Health also fires `Damage` and `Death`, which are `Trigger`s. Your Animator Controller decides which clips and transitions react to those parameters. Module 3.0 lists [the common ones](/animation/basics/#what-topdown-engine-writes), and the reference has [every name](/reference/animation-helpers/#parameters-the-engine-writes).
+The character, its abilities and its weapon write values into named parameters while the game runs. Most are `Bool` (yes or no), `Float` (a number with decimals) or `Int` (a whole number). Health also uses two `Trigger`s, `Damage` and `Death`: a trigger is a one-time signal.
+
+Module 3.0 lists [the common names](/animation/basics/#what-topdown-engine-writes). The reference has [every name](/reference/animation-helpers/#parameters-the-engine-writes).
 
 ## Steps
 
 <Steps>
 
-1. Ensure your `Animator` component sits on `Model`, or on the character under it, never on the `PlayerCharacter` logic root.
-2. Select `PlayerCharacter` root → `Character` Inspector → **Character Animator**: drag that `Animator` into the slot (or enable auto-grab if nested).
-3. Create (or duplicate and override via **Animator Override Controller**) an `AnimatorController` with standard TDE parameters you actually use:
+1. Check where your **Animator** component is. It must be on `Model`, or on the character inside `Model`. Never on the top object.
+2. Select `PlayerCharacter`. In **Character**, under the **Animator** heading, drag that Animator into **Character Animator**.
+3. Open your **Animator Controller** (or make one). Add the parameters you will use:
    - `Idle` (`Bool`)
    - `Walking` (`Bool`)
    - `Speed` (`Float`)
-   - For weapon swings: match the **Single Use** / **Use** animation parameter name configured on your `Weapon` Inspector (under **Animation Parameters Names**).
-4. Keep transitions crisp: disable **Has Exit Time** on Idle ↔ Walking transitions so movement stops feel immediate.
-5. Check **Apply Root Motion** is **unchecked** on the `Animator`, because `TopDownController3D` owns character translation.
+   - For a sword swing: the name that you type in the weapon, in the **Animation Parameters Names** group.
+4. Select each arrow (**transition**) between your idle and walking animations. Turn **Has Exit Time** off, so the character reacts at once.
+5. Select the object with the **Animator**. Turn **Apply Root Motion** off. The engine moves your character, so the animation must not move it too.
 
 </Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[{ type: 'Character', fields: [{ name: 'Character Animator', to: 'your Animator' }] }]}
+/>
+
+<UnityInspector
+  objectName="The object with your Animator"
+  components={[{ builtIn: 'Animator', fields: [{ name: 'Apply Root Motion', from: 'your value', to: 'Off' }] }]}
+/>
+
+<UnityInspector
+  objectName="Each arrow between idle and walking"
+  components={[{ builtIn: 'Transition', fields: [{ name: 'Has Exit Time', from: 'On', to: 'Off' }] }]}
+/>
 
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/3.1/</code>):</strong> Add a screenshot of your Animator Parameters panel alongside the <code>Weapon</code> Inspector's Animation Parameters Names foldout.
@@ -57,9 +80,9 @@ Add **Character Animation Parameters Initializer** to the Animator object (**Add
 <Checkpoint
   moduleId="3.1"
   checks={[
-    "Animator sits on Model or the character under it, with Apply Root Motion unchecked.",
-    "Character → Character Animator references that Animator.",
-    "Parameter names in the Animator Controller match exact spelling and type in TDE Inspectors."
+    "The Animator is on Model or the character inside it, with Apply Root Motion off.",
+    "Character Animator, in Character, is that Animator.",
+    "Names and types in the Animator Controller are exactly the same as in the engine."
   ]}
 />
 
@@ -68,14 +91,14 @@ Add **Character Animation Parameters Initializer** to the Animator object (**Add
 <Troubleshoot
   items={[
     {
-      symptom: "Character slides in T-pose or stays stuck in Idle while moving.",
-      cause: "Character → Character Animator is unassigned, or parameter name casing (e.g. walking vs Walking) does not match.",
-      fix: "Bind the Animator on Character and verify exact case-sensitive parameter names in the Animator window."
+      symptom: "The character moves with arms out (T-pose), or always stands still.",
+      cause: "Character Animator is empty, or a name is not exactly the same (walking is not Walking).",
+      fix: "Fill Character Animator. Check each name, including capital letters."
     },
     {
-      symptom: "Character drifts off its collider capsule during attack animations.",
-      cause: "Apply Root Motion is enabled on the Animator, letting the clip move the Model child independently of TopDownController3D.",
-      fix: "Uncheck Apply Root Motion on the Animator component."
+      symptom: "During an attack, the model moves away from its collider.",
+      cause: "Apply Root Motion is on, so the animation moves the model by itself.",
+      fix: "Turn Apply Root Motion off on the Animator."
     }
   ]}
 />
@@ -86,5 +109,5 @@ Add **Character Animation Parameters Initializer** to the Animator object (**Add
   id="3.2"
   title="Attack Timing & Calculator"
   href="/animation/attack-timing/"
-  summary="Synchronize MeleeWeapon InitialDelay and ActiveDuration with your swing animation's exact contact frames."
+  summary="Make the sword hurt at the moment the swing looks like it touches."
 />

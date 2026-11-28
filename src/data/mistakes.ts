@@ -23,7 +23,7 @@ export const mistakes: Record<string, Mistake[]> = {
       symptom: 'Swings pass through the dummy and its health stays at 30.',
       rows: [
         { component: 'TargetDummy', name: 'Layer', value: 'Enemies', why: 'This is the layer your weapon targets.' },
-        { component: 'BoxCollider', name: 'Attached to', value: 'TargetDummy', why: 'The collider belongs on the root.' },
+        { component: 'Box Collider', name: 'Attached to', value: 'TargetDummy', why: 'The collider belongs on the root.' },
         { component: 'Health', name: 'Attached to', value: 'DummyModel (child)', wrong: true, why: 'The hit finds the root’s collider and looks for Health there. Move Health to TargetDummy.' },
         { component: 'Health', name: 'Initial Health', value: '30', why: 'Three hits of 10 will empty it.' },
       ],

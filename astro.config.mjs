@@ -51,7 +51,7 @@ export default defineConfig({
           label: '2 · Weapons',
           items: [
             { label: '2.1 Weapon Anatomy', slug: 'weapons/weapon-anatomy' },
-            { label: '2.2 MeleeWeapon Setup', slug: 'weapons/melee-weapon', attrs: firstHit },
+            { label: '2.2 Melee Weapon Setup', slug: 'weapons/melee-weapon', attrs: firstHit },
             { label: '2.3 Projectile Weapons', slug: 'weapons/projectile-weapon' },
           ],
         },
@@ -76,7 +76,7 @@ export default defineConfig({
         {
           label: '5 · Damage',
           items: [
-            { label: '5.1 DamageOnTouch & Layer Masks', slug: 'damage/damage-on-touch', attrs: firstHit },
+            { label: '5.1 Damage On Touch & Layer Masks', slug: 'damage/damage-on-touch', attrs: firstHit },
             { label: '5.2 Health Reactions & Death', slug: 'damage/health-reactions' },
             { label: '5.3 First Hit Integration Check', slug: 'damage/first-hit-check', attrs: firstHit },
           ],

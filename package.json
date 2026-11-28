@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node tests/recall.test.mjs && node tests/ballistics.test.mjs && node tests/terms.test.mjs && node tests/mistakes.test.mjs && node tests/animations.test.mjs"
+    "test": "node tests/recall.test.mjs && node tests/ballistics.test.mjs && node tests/terms.test.mjs && node tests/mistakes.test.mjs && node tests/animations.test.mjs && node tests/inspector.test.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",

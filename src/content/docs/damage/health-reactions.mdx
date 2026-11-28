@@ -3,6 +3,8 @@ title: 5.2 Health Reactions, Invulnerability & Death
 description: Configure damage feedbacks, invincibility frames, knockback resistance, and death cleanup on Health components.
 ---
 
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
 import Sources from '../../../components/Sources.astro';
 import { Steps } from '@astrojs/starlight/components';
 import ModuleHeader from '../../../components/ModuleHeader.astro';
@@ -12,43 +14,75 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="5.2"
-  goal="Make hits feel readable using Health invulnerability windows, knockback scaling, hit feedbacks, and clean death cleanup."
+  goal="Choose what happens when something is hit, and when it reaches zero health."
   needs={[
-    { id: '5.1', label: 'DamageOnTouch & Layer Masks', href: '/damage/damage-on-touch/' },
+    { id: '5.1', label: 'Damage On Touch & Layer Masks', href: '/damage/damage-on-touch/' },
   ]}
   engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
   verifiedDate={null}
 />
 
+<Words use={['knockback', 'invincibility', 'feedback', 'parameter', 'clip', 'animatorTrigger']} />
+
 ## The idea
 
-**Health** decides what happens after a hit gets through: how much is left, what the player sees and hears, and what happens at zero. The weapon decides how much damage; Health decides the reaction.
+**Health** decides what happens after a hit: how much health is left, what the player sees and hears, and what happens at zero. The weapon decides how much damage. Health decides the reaction.
 
-## Tuning Health Reactions
+## What you can change
 
-Once damage numbers flow reliably, `Health` gives you non-code controls for hit feel:
+You change all of these without writing code:
 
-- **Invincibility after a hit**: set on whatever deals the damage (`MeleeWeapon` or `DamageOnTouch` → **Invincibility Duration**), not on `Health`.
-- **Damage MMFeedbacks**: trigger hit flashes, scale punches, sparks, or sound effects whenever `CurrentHealth` drops.
-- **Knockback Multiplier**: `0` makes a heavy turret immovable; `1` applies full knockback; `0.5` halves pushback.
-- **Death Section**: **Disable Collisions On Death** turns collisions off at once, and **Delay Before Destruction** sets how long the object stays before it is removed. A death clip also needs the model to stay visible (step 4).
+- **Protection after a hit** is set on the thing that does the damage (**Invincibility Duration** on the weapon or bullet), not on Health.
+- **Damage MM Feedbacks**: effects when the target is hit, such as a flash, a shake or a sound.
+- **Immune To Knockback**: tick it so the target is never pushed.
+- The **Death** group: what happens at zero health.
 
 ## Steps
 
 <Steps>
 
-1. Open `TargetDummy.prefab` and select its `Health` component.
-2. Under **Damage**:
-   - Leave **Immune To Damage** off, or the dummy ignores every hit.
-   - Optionally bind a `MMF_Player` (Feel feedback) to **Damage MMFeedbacks** for a brief color flash or scale punch.
-3. Under **Knockback**:
-   - Check **Immune To Knockback** if you want a stationary training dummy, or leave unchecked to test directional pushback.
-4. Under **Death**:
-   - Check **Disable Collisions On Death** so a dying enemy stops blocking projectiles or movement immediately.
-   - Check **Destroy On Death** and set **Delay Before Destruction** (`0.2`s if playing a death feedback, `0`s for instant removal).
-   - To show a death clip, add a `Death` parameter of type `Trigger` to the Animator. If **Health → Model** is assigned, turn **Disable Model On Death** off, or the model is hidden the moment it dies. Set **Delay Before Destruction** to at least the clip's length.
+1. Open `TargetDummy.prefab` and find its **Health** component.
+2. In the **Damage** group, leave **Immune To Damage** off, or nothing can hurt the dummy. (Optional) Put an effect object (`MMF_Player`) in **Damage MM Feedbacks**.
+3. In the **Knockback** group, tick **Immune To Knockback** if the dummy should stand still.
+4. In the **Death** group:
+   - **Disable Collisions On Death** is already on: a dead dummy stops blocking bullets and movement.
+   - **Delay Before Destruction** is how many seconds the dummy stays before it is removed. Give effects time to finish.
+5. (Optional) To show a death animation, add a parameter named `Death`, of type `Trigger`, to the Animator. If **Model** (in the **Bindings** group) is filled, turn **Disable Model On Death** off. If you do not, the model disappears at once and you never see the animation. Make **Delay Before Destruction** at least as long as the animation.
 
 </Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="TargetDummy (the prefab)"
+  components={[
+    {
+      type: 'Health',
+      fields: [
+        { name: 'Immune To Damage', to: 'Off' },
+        { name: 'Immune To Knockback', to: 'On' },
+        { name: 'Destroy On Death', to: 'On' },
+        { name: 'Delay Before Destruction', to: '0.2', why: 'Use 0 to remove it at once.' },
+        { name: 'Disable Collisions On Death', to: 'On' },
+      ],
+    },
+  ]}
+/>
+
+**Only if you have a death animation**
+
+<UnityInspector
+  objectName="TargetDummy (the prefab)"
+  components={[
+    {
+      type: 'Health',
+      fields: [
+        { name: 'Delay Before Destruction', from: '0.2', to: 'the length of the animation' },
+        { name: 'Disable Model On Death', to: 'Off' },
+      ],
+    },
+  ]}
+/>
 
 <div class="tde-media-slot">
   <strong>Capture Slot (<code>assets/5.2/</code>):</strong> Add an Inspector capture of <code>Health</code> showing Damage, Knockback, and Death foldouts.
@@ -60,8 +94,8 @@ Once damage numbers flow reliably, `Health` gives you non-code controls for hit 
   moduleId="5.2"
   checks={[
     "One swing takes exactly 10 HP (the weapon's Invincibility Duration is 0.3).",
-    "Disable Collisions On Death is enabled so dying targets don't absorb extra hits.",
-    "TargetDummy cleans itself up after Delay Before Destruction."
+    "Disable Collisions On Death is on, so a dead dummy cannot be hit.",
+    "The dummy is removed after Delay Before Destruction."
   ]}
 />
 
@@ -70,9 +104,9 @@ Once damage numbers flow reliably, `Health` gives you non-code controls for hit 
 <Troubleshoot
   items={[
     {
-      symptom: "Player can't hit TargetDummy fast enough during rapid combos.",
-      cause: "The weapon's Invincibility Duration is longer than its Time Between Uses, so the dummy is still invincible when the next hit lands.",
-      fix: "On MeleeWeapon, set Invincibility Duration to 0.3: longer than Active Duration 0.2, shorter than Time Between Uses 0.4."
+      symptom: "Some fast hits do no damage.",
+      cause: "Invincibility Duration is longer than Time Between Uses, so the dummy is still protected at the next hit.",
+      fix: "On Melee Weapon, set Invincibility Duration to 0.3: longer than Active Duration 0.2, shorter than Time Between Uses 0.4."
     }
   ]}
 />
@@ -83,5 +117,5 @@ Once damage numbers flow reliably, `Health` gives you non-code controls for hit 
   id="5.3"
   title="Shortest Path Integration Check: 3-Hit Dummy Kill"
   href="/damage/first-hit-check/"
-  summary="Run the full shortest-path verification in Sandbox3D."
+  summary="Test the whole short path in your test scene."
 />

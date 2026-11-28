@@ -3,6 +3,7 @@ title: 0.2 Project Versions & Layers
 description: Record your Unity and TopDown Engine versions and configure the physics layers needed for 3D characters, weapons, and enemies.
 ---
 
+import Words from '../../../components/Words.astro';
 import Sources from '../../../components/Sources.astro';
 import { Steps } from '@astrojs/starlight/components';
 import ModuleHeader from '../../../components/ModuleHeader.astro';
@@ -12,7 +13,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="0.2"
-  goal="Lock down your project's Unity/TDE versions and create clean Layer & Collision Matrix rules before building characters and weapons."
+  goal="Write down your versions and make the layers, before you build characters and weapons."
   needs={[
     { id: '0.1', label: 'Minimal 3D Test Scene', href: '/start/test-scene/' },
   ]}
@@ -20,24 +21,33 @@ import NextModule from '../../../components/NextModule.astro';
   verifiedDate={null}
 />
 
+<Words use={['layer', 'collider', 'root', 'prefab', 'scene']} />
+
 ## The idea
 
-A **layer** is a label on each object that says what kind of thing it is. Weapons, walls and enemies are told apart by layer, not by name. Create the layers now, because a missing layer later looks like a broken weapon.
+A **layer** is a label on an object. It says what kind of thing the object is. The game tells walls, enemies and players apart by their layer, not by their name. Make the layers now. If a layer is missing later, it looks like your weapon is broken.
 
 ## Steps
 
 <Steps>
 
-1. Open **Edit → Project Settings → Tags and Layers** and confirm (or create) these layers:
-   - `Ground` (or `Platforms`) — walkable floor meshes
-   - `Obstacles` — walls, pillars, and solid props
-   - `Player` — player logic root
-   - `Enemies` — target dummies and enemy roots
-   - `Projectile` — player and enemy bullets (needed for 2.3, not for the melee path)
-2. Open **Edit → Project Settings → Physics** and inspect the **Layer Collision Matrix** at the bottom.
-3. Ensure `Player` and `Enemies` collide with `Ground` and `Obstacles`, while weapon trigger areas can overlap their target layers cleanly.
-4. Note your exact **Unity Editor version** (e.g. `6000.0.x`) and **TopDown Engine version** (from `Package Manager` or `Assets/TopDownEngine/Documentation`) in your project notes so every module you verify records the exact baseline.
-5. Keep all guide assets inside a dedicated folder such as `Assets/_Guide/` so you never modify TopDown Engine's built-in demo prefabs directly.
+1. Open **Edit → Project Settings → Tags and Layers**. Check that these layers exist. Type any that are missing into an empty **User Layer** box.
+
+   | Layer | Put it on |
+   | --- | --- |
+   | `Ground` (or `Platforms`) | The floor |
+   | `Obstacles` | Walls, pillars and other solid things |
+   | `Player` | The top object of your character |
+   | `Enemies` | Practice targets and enemies |
+   | `Projectile` | Bullets (module 2.3 only) |
+
+2. Open **Edit → Project Settings → Physics**. Find the **Layer Collision Matrix** at the bottom. It is a grid of boxes. A ticked box means those two layers can touch.
+
+3. Check that the boxes are ticked for `Player` and `Enemies` with `Ground` and `Obstacles`.
+
+4. Write down your **Unity version** (for example `6000.0.x`) and your **TopDown Engine version**. You can find the engine version in `Assets/TopDownEngine/Documentation`.
+
+5. Keep your own files in a folder such as `Assets/_Guide/`. Then you never change the engine’s own demo files.
 
 </Steps>
 
@@ -50,9 +60,9 @@ A **layer** is a label on each object that says what kind of thing it is. Weapon
 <Checkpoint
   moduleId="0.2"
   checks={[
-    "Unity Editor version and TopDown Engine package version are recorded.",
-    "Ground, Obstacles, Player, and Enemies layers exist in Tags and Layers.",
-    "Guide scenes and prefabs are isolated in an Assets/_Guide/ folder."
+    "You wrote down your Unity version and TopDown Engine version.",
+    "The layers Ground, Obstacles, Player and Enemies exist.",
+    "Your guide files are in their own folder, Assets/_Guide/."
   ]}
 />
 
@@ -61,14 +71,14 @@ A **layer** is a label on each object that says what kind of thing it is. Weapon
 <Troubleshoot
   items={[
     {
-      symptom: "TopDownController3D thinks the character is floating or stuck in mid-air.",
-      cause: "The floor GameObject is on a layer excluded from TopDownController3D's ground/obstacle layer masks.",
-      fix: "Verify your floor's Layer matches the ground/platform mask configured on TopDownController3D."
+      symptom: "The character floats or stays in the air.",
+      cause: "The floor’s layer is not ticked in the layer lists of TopDown Controller 3D.",
+      fix: "Check that the floor’s layer is ticked in TopDown Controller 3D."
     },
     {
-      symptom: "Demo scenes break after editing a shared prefab.",
-      cause: "You modified a TopDown Engine asset prefab directly instead of creating a new prefab in Assets/_Guide/.",
-      fix: "Always build fresh prefabs in your own folder or duplicate demo prefabs before editing."
+      symptom: "The engine’s demo scenes stop working.",
+      cause: "You changed one of the engine’s own prefabs.",
+      fix: "Make your own prefabs in your folder, or copy a demo prefab before you change it."
     }
   ]}
 />
@@ -79,5 +89,5 @@ A **layer** is a label on each object that says what kind of thing it is. Weapon
   id="1.1"
   title="Logic Root & Model Child"
   href="/character/root-and-model/"
-  summary="Create your 3D character prefab with clean a logic root and a Model child that rotates."
+  summary="Make the character prefab, with a top object and a child called Model that turns."
 />

@@ -1,0 +1,3958 @@
+{
+ "Character": {
+  "title": "Character",
+  "fields": [
+   {
+    "label": "Character Dimension",
+    "from": "Type 2 D",
+    "readOnly": true,
+    "options": [
+     "Type 2 D",
+     "Type 3 D"
+    ]
+   },
+   {
+    "label": "Character Type",
+    "from": "AI",
+    "options": [
+     "Player",
+     "AI"
+    ]
+   },
+   {
+    "label": "Player ID",
+    "from": ""
+   },
+   {
+    "label": "Character Animator",
+    "from": "None",
+    "section": "Animator"
+   },
+   {
+    "label": "Use Default Mecanim",
+    "from": "On",
+    "section": "Animator",
+    "checkbox": true
+   },
+   {
+    "label": "Run Animator Sanity Checks",
+    "from": "Off",
+    "section": "Animator",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Animator Logs",
+    "from": "On",
+    "section": "Animator",
+    "checkbox": true
+   },
+   {
+    "label": "Character Model",
+    "from": "None",
+    "section": "Bindings"
+   },
+   {
+    "label": "Character Health",
+    "from": "None",
+    "section": "Bindings"
+   },
+   {
+    "label": "Send State Change Events",
+    "from": "On",
+    "section": "Events",
+    "checkbox": true
+   },
+   {
+    "label": "Additional Ability Nodes",
+    "from": "(empty list)",
+    "section": "Abilities"
+   },
+   {
+    "label": "Character Brain",
+    "from": "None",
+    "section": "AI"
+   },
+   {
+    "label": "Optimize For Mobile",
+    "from": "On",
+    "section": "AI",
+    "checkbox": true
+   }
+  ]
+ },
+ "TopDownController3D": {
+  "title": "TopDown Controller 3D",
+  "fields": [
+   {
+    "label": "Gravity",
+    "from": "40",
+    "section": "Gravity"
+   },
+   {
+    "label": "Gravity Active",
+    "from": "On",
+    "section": "Gravity",
+    "checkbox": true
+   },
+   {
+    "label": "Crouched Raycast Length Multiplier",
+    "from": "1",
+    "section": "General Raycasts"
+   },
+   {
+    "label": "Perform Cardinal Obstacle Raycast Detection",
+    "from": "Off",
+    "section": "General Raycasts",
+    "checkbox": true
+   },
+   {
+    "label": "Speed",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Velocity",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Velocity Last Frame",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Acceleration",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Grounded",
+    "from": "Off",
+    "section": "General Raycasts",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Just Got Grounded",
+    "from": "Off",
+    "section": "General Raycasts",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Current Movement",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Current Direction",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Friction",
+    "from": "0",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Added Force",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Free Movement",
+    "from": "On",
+    "section": "General Raycasts",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Input Move Direction",
+    "from": "(0, 0, 0)",
+    "section": "General Raycasts",
+    "readOnly": true
+   },
+   {
+    "label": "Update Mode",
+    "from": "Fixed Update",
+    "section": "Settings",
+    "options": [
+     "Update",
+     "Fixed Update",
+     "Late Update"
+    ]
+   },
+   {
+    "label": "Velocity Transfer Method",
+    "from": "Floor Velocity",
+    "section": "Settings",
+    "options": [
+     "No Transfer",
+     "Initial Velocity",
+     "Floor Velocity",
+     "Relative"
+    ]
+   },
+   {
+    "label": "Obstacles Layer Mask",
+    "from": "(set by the engine)",
+    "section": "Raycasts"
+   },
+   {
+    "label": "Grounded Raycast Length",
+    "from": "5",
+    "section": "Raycasts"
+   },
+   {
+    "label": "Minimum Grounded Distance",
+    "from": "0.2",
+    "section": "Raycasts"
+   },
+   {
+    "label": "Grounded Computation Mode",
+    "from": "Advanced",
+    "section": "Raycasts",
+    "options": [
+     "Simple",
+     "Advanced"
+    ]
+   },
+   {
+    "label": "Ground Normal Height Threshold",
+    "from": "0.2",
+    "section": "Raycasts"
+   },
+   {
+    "label": "Impact Falloff",
+    "from": "5",
+    "section": "Raycasts"
+   },
+   {
+    "label": "Maximum Fall Speed",
+    "from": "20.0",
+    "section": "Movement"
+   },
+   {
+    "label": "Slope Speed Multiplier",
+    "from": "new AnimationCurve(new Keyframe(-90, 1), new Keyframe(0, 1), new Keyframe(90, 0))",
+    "section": "Movement"
+   },
+   {
+    "label": "Ground Normal",
+    "from": "(0, 0, 0)",
+    "section": "Steep Surfaces",
+    "readOnly": true
+   },
+   {
+    "label": "Slide On Steep Surfaces",
+    "from": "On",
+    "section": "Steep Surfaces",
+    "checkbox": true
+   },
+   {
+    "label": "Sliding Speed",
+    "from": "15",
+    "section": "Steep Surfaces"
+   },
+   {
+    "label": "Sliding Speed Control",
+    "from": "0.4",
+    "section": "Steep Surfaces"
+   },
+   {
+    "label": "Sliding Direction Control",
+    "from": "1",
+    "section": "Steep Surfaces"
+   },
+   {
+    "label": "Move With Platform Global Rotation",
+    "from": "> _moveWithPlatformGlobalRotation",
+    "section": "Steep Surfaces"
+   },
+   {
+    "label": "Move With Platform Rotation Diff",
+    "from": "> _moveWithPlatformRotationDiff",
+    "section": "Steep Surfaces"
+   }
+  ]
+ },
+ "CharacterMovement": {
+  "title": "Character Movement",
+  "fields": [
+   {
+    "label": "Ability Start Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability In Progress Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Start Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Permitted",
+    "from": "On",
+    "section": "Permission",
+    "checkbox": true
+   },
+   {
+    "label": "Blocking Movement States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Condition States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States Targets",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Start",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Stop",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "Movement",
+    "from": "Free",
+    "section": "Direction",
+    "options": [
+     "Free",
+     "Strict 2 Directions Horizontal",
+     "Strict 2 Directions Vertical",
+     "Strict 4 Directions",
+     "Strict 8 Directions"
+    ]
+   },
+   {
+    "label": "Input Authorized",
+    "from": "On",
+    "section": "Settings",
+    "checkbox": true
+   },
+   {
+    "label": "Analog Input",
+    "from": "Off",
+    "section": "Settings",
+    "checkbox": true
+   },
+   {
+    "label": "Script Driven Input",
+    "from": "Off",
+    "section": "Settings",
+    "checkbox": true
+   },
+   {
+    "label": "Walk Speed",
+    "from": "6",
+    "section": "Speed"
+   },
+   {
+    "label": "Should Set Movement",
+    "from": "On",
+    "section": "Speed",
+    "checkbox": true
+   },
+   {
+    "label": "Idle Threshold",
+    "from": "0.05",
+    "section": "Speed"
+   },
+   {
+    "label": "Acceleration",
+    "from": "10",
+    "section": "Acceleration"
+   },
+   {
+    "label": "Deceleration",
+    "from": "10",
+    "section": "Acceleration"
+   },
+   {
+    "label": "Interpolate Movement Speed",
+    "from": "Off",
+    "section": "Acceleration",
+    "checkbox": true
+   },
+   {
+    "label": "Walk Particles",
+    "from": "(empty list)",
+    "section": "Walk Feedback"
+   },
+   {
+    "label": "Touch The Ground Particles",
+    "from": "(empty list)",
+    "section": "Touch The Ground Feedback"
+   },
+   {
+    "label": "Touch The Ground Sfx",
+    "from": "(empty list)",
+    "section": "Touch The Ground Feedback"
+   }
+  ]
+ },
+ "CharacterOrientation3D": {
+  "title": "Character Orientation 3D",
+  "fields": [
+   {
+    "label": "Ability Start Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability In Progress Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Start Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Permitted",
+    "from": "On",
+    "section": "Permission",
+    "checkbox": true
+   },
+   {
+    "label": "Blocking Movement States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Condition States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States Targets",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Start",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Stop",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "Rotation Mode",
+    "from": "None",
+    "section": "Rotation Mode",
+    "options": [
+     "None",
+     "Movement Direction",
+     "Weapon Direction",
+     "Both"
+    ]
+   },
+   {
+    "label": "Character Rotation Authorized",
+    "from": "On",
+    "section": "Rotation Mode",
+    "checkbox": true
+   },
+   {
+    "label": "Should Rotate To Face Movement Direction",
+    "from": "On",
+    "section": "Movement Direction",
+    "checkbox": true
+   },
+   {
+    "label": "Movement Rotation Speed",
+    "from": "Instant",
+    "section": "Movement Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Movement Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "Instant",
+     "Smooth",
+     "Smooth Absolute"
+    ]
+   },
+   {
+    "label": "Movement Rotating Model",
+    "from": "None",
+    "section": "Movement Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Movement Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Rotate To Face Movement Direction Speed",
+    "from": "10",
+    "section": "Movement Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Movement Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Absolute Threshold Movement",
+    "from": "0.5",
+    "section": "Movement Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Movement Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Model Direction",
+    "from": "(0, 0, 0)",
+    "section": "Movement Direction",
+    "readOnly": true
+   },
+   {
+    "label": "Model Angles",
+    "from": "(0, 0, 0)",
+    "section": "Movement Direction",
+    "readOnly": true
+   },
+   {
+    "label": "Should Rotate To Face Weapon Direction",
+    "from": "On",
+    "section": "Weapon Direction",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Rotation Speed",
+    "from": "Instant",
+    "section": "Weapon Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Weapon Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "Instant",
+     "Smooth",
+     "Smooth Absolute"
+    ]
+   },
+   {
+    "label": "Weapon Rotating Model",
+    "from": "None",
+    "section": "Weapon Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Weapon Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Rotate To Face Weapon Direction Speed",
+    "from": "10",
+    "section": "Weapon Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Weapon Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Absolute Threshold Weapon",
+    "from": "0.5",
+    "section": "Weapon Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Weapon Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Lock Vertical Rotation",
+    "from": "On",
+    "section": "Weapon Direction",
+    "shownWhen": {
+     "field": "Should Rotate To Face Weapon Direction",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Rotation Speed Reset Speed",
+    "from": "2",
+    "section": "Animation"
+   },
+   {
+    "label": "Rotation Offset Smooth Speed",
+    "from": "1",
+    "section": "Animation"
+   },
+   {
+    "label": "Forced Rotation",
+    "from": "Off",
+    "section": "Forced Rotation",
+    "checkbox": true
+   },
+   {
+    "label": "Forced Rotation Direction",
+    "from": "(0, 0, 0)",
+    "section": "Forced Rotation",
+    "shownWhen": {
+     "field": "Forced Rotation",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   }
+  ]
+ },
+ "CharacterRun": {
+  "title": "Character Run",
+  "fields": [
+   {
+    "label": "Ability Start Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability In Progress Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Start Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Permitted",
+    "from": "On",
+    "section": "Permission",
+    "checkbox": true
+   },
+   {
+    "label": "Blocking Movement States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Condition States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States Targets",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Start",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Stop",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "Run Speed",
+    "from": "16",
+    "section": "Speed"
+   },
+   {
+    "label": "Auto Run",
+    "from": "Off",
+    "section": "AutoRun",
+    "checkbox": true
+   },
+   {
+    "label": "Auto Run Threshold",
+    "from": "0.6",
+    "section": "AutoRun"
+   }
+  ]
+ },
+ "CharacterDash3D": {
+  "title": "Character Dash 3D",
+  "fields": [
+   {
+    "label": "Ability Start Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability In Progress Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Start Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Permitted",
+    "from": "On",
+    "section": "Permission",
+    "checkbox": true
+   },
+   {
+    "label": "Blocking Movement States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Condition States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States Targets",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Start",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Stop",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "Dash Mode",
+    "from": "Main Movement",
+    "section": "Permission",
+    "options": [
+     "Fixed",
+     "Main Movement",
+     "Secondary Movement",
+     "Mouse Position",
+     "Script"
+    ]
+   },
+   {
+    "label": "Dash Space",
+    "from": "World",
+    "section": "Dash",
+    "options": [
+     "World",
+     "Local"
+    ]
+   },
+   {
+    "label": "Dash Direction",
+    "from": "(0, 0, 1)",
+    "section": "Dash"
+   },
+   {
+    "label": "Dash Distance",
+    "from": "10",
+    "section": "Dash"
+   },
+   {
+    "label": "Dash Duration",
+    "from": "0.5",
+    "section": "Dash"
+   },
+   {
+    "label": "Dash Curve",
+    "from": "new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(1f, 1f))",
+    "section": "Dash"
+   },
+   {
+    "label": "Allow Dash When Jumping",
+    "from": "Off",
+    "section": "Dash",
+    "checkbox": true
+   },
+   {
+    "label": "Cooldown",
+    "from": "None",
+    "section": "Cooldown"
+   },
+   {
+    "label": "Invincible While Dashing",
+    "from": "Off",
+    "section": "Damage",
+    "checkbox": true
+   },
+   {
+    "label": "Dash Feedback",
+    "from": "None",
+    "section": "Feedbacks"
+   }
+  ]
+ },
+ "CharacterHandleWeapon": {
+  "title": "Character Handle Weapon",
+  "fields": [
+   {
+    "label": "Ability Start Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability In Progress Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Start Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Permitted",
+    "from": "On",
+    "section": "Permission",
+    "checkbox": true
+   },
+   {
+    "label": "Blocking Movement States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Condition States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States Targets",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Start",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Stop",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "Initial Weapon",
+    "from": "None",
+    "section": "Weapon"
+   },
+   {
+    "label": "Can Pickup Weapons",
+    "from": "On",
+    "section": "Weapon",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Use Feedback",
+    "from": "None",
+    "section": "Feedbacks"
+   },
+   {
+    "label": "Weapon Attachment",
+    "from": "None",
+    "section": "Binding"
+   },
+   {
+    "label": "Projectile Spawn",
+    "from": "None",
+    "section": "Binding"
+   },
+   {
+    "label": "Automatically Bind Animator",
+    "from": "On",
+    "section": "Binding",
+    "checkbox": true
+   },
+   {
+    "label": "Ammo Display ID",
+    "from": "0",
+    "section": "Binding"
+   },
+   {
+    "label": "Auto IK",
+    "from": "On",
+    "section": "Binding",
+    "checkbox": true
+   },
+   {
+    "label": "Continuous Press",
+    "from": "Off",
+    "section": "Input",
+    "checkbox": true
+   },
+   {
+    "label": "Getting Hit Interrupts Attack",
+    "from": "Off",
+    "section": "Input",
+    "checkbox": true
+   },
+   {
+    "label": "Use Secondary Axis Threshold To Shoot",
+    "from": "Off",
+    "section": "Input",
+    "checkbox": true
+   },
+   {
+    "label": "Force Weapon Aim Control",
+    "from": "Off",
+    "section": "Input",
+    "checkbox": true
+   },
+   {
+    "label": "Forced Weapon Aim Control",
+    "from": "Primary Movement",
+    "section": "Input",
+    "shownWhen": {
+     "field": "Force Weapon Aim Control",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "Off",
+     "Primary Movement",
+     "Secondary Movement",
+     "Mouse",
+     "Script",
+     "Secondary Then Primary Movement",
+     "Primary Then Secondary Movement",
+     "Character Rotate Camera Direction"
+    ]
+   },
+   {
+    "label": "Force Always Shoot",
+    "from": "Off",
+    "section": "Input",
+    "checkbox": true
+   },
+   {
+    "label": "Buffer Input",
+    "from": "Off",
+    "section": "Buffering",
+    "checkbox": true
+   },
+   {
+    "label": "New Input Extends Buffer",
+    "from": "Off",
+    "section": "Buffering",
+    "shownWhen": {
+     "field": "Buffer Input",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Maximum Buffer Duration",
+    "from": "0.25",
+    "section": "Buffering",
+    "shownWhen": {
+     "field": "Buffer Input",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Requires Perfect Tile",
+    "from": "Off",
+    "section": "Buffering",
+    "shownWhen": {
+     "field": "Buffer Input",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Current Weapon",
+    "from": "None",
+    "section": "Debug",
+    "readOnly": true
+   }
+  ]
+ },
+ "CharacterInventory": {
+  "title": "Character Inventory",
+  "fields": [
+   {
+    "label": "Ability Start Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability In Progress Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Sfx",
+    "from": "None"
+   },
+   {
+    "label": "Ability Start Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Stop Feedbacks",
+    "from": "None"
+   },
+   {
+    "label": "Ability Permitted",
+    "from": "On",
+    "section": "Permission",
+    "checkbox": true
+   },
+   {
+    "label": "Blocking Movement States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Condition States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "Blocking Weapon States Targets",
+    "from": "(empty list)",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Start",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "On Ability Stop",
+    "from": "None",
+    "section": "Permission"
+   },
+   {
+    "label": "Player ID",
+    "from": "Player1",
+    "section": "Inventories"
+   },
+   {
+    "label": "Main Inventory Name",
+    "from": "(empty)",
+    "section": "Inventories"
+   },
+   {
+    "label": "Weapon Inventory Name",
+    "from": "(empty)",
+    "section": "Inventories"
+   },
+   {
+    "label": "Hotbar Inventory Name",
+    "from": "(empty)",
+    "section": "Inventories"
+   },
+   {
+    "label": "Inventory Transform",
+    "from": "None",
+    "section": "Inventories"
+   },
+   {
+    "label": "Weapon Rotation Mode",
+    "from": "Normal",
+    "section": "Weapon Rotation",
+    "options": [
+     "Normal",
+     "Add Empty Slot",
+     "Add Initial Weapon"
+    ]
+   },
+   {
+    "label": "Auto Pick Items",
+    "from": "(empty list)",
+    "section": "Auto Pick"
+   },
+   {
+    "label": "Auto Pick Only If Main Inventory Is Empty",
+    "from": "Off",
+    "section": "Auto Pick",
+    "checkbox": true
+   },
+   {
+    "label": "Auto Equip Weapon On Start",
+    "from": "None",
+    "section": "Auto Equip"
+   },
+   {
+    "label": "Auto Equip Only If Main Inventory Is Empty",
+    "from": "Off",
+    "section": "Auto Equip",
+    "checkbox": true
+   },
+   {
+    "label": "Auto Equip Only If Equipment Inventory Is Empty",
+    "from": "Off",
+    "section": "Auto Equip",
+    "checkbox": true
+   },
+   {
+    "label": "Auto Equip On Respawn",
+    "from": "On",
+    "section": "Auto Equip",
+    "checkbox": true
+   },
+   {
+    "label": "Character Handle Weapon",
+    "from": "None",
+    "section": "Auto Equip"
+   }
+  ]
+ },
+ "CharacterDisableIKOnReload": {
+  "title": "Character Disable IK On Reload",
+  "fields": [
+   {
+    "label": "Bound Weapon IK",
+    "from": "None",
+    "section": "IK"
+   },
+   {
+    "label": "Detach Left Hand",
+    "from": "On",
+    "section": "IK",
+    "checkbox": true
+   },
+   {
+    "label": "Detach Right Hand",
+    "from": "Off",
+    "section": "IK",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Aim Weapon Model At Target During Reload",
+    "from": "On",
+    "section": "Weapon Models",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Models",
+    "from": "(empty list)",
+    "section": "Weapon Models"
+   }
+  ]
+ },
+ "Health": {
+  "title": "Health",
+  "fields": [
+   {
+    "label": "Model",
+    "from": "None",
+    "group": "Bindings",
+    "colour": "aquamarine"
+   },
+   {
+    "label": "Current Health",
+    "from": "0",
+    "group": "Status",
+    "colour": "darkorange",
+    "readOnly": true
+   },
+   {
+    "label": "Invulnerable",
+    "from": "Off",
+    "group": "Status",
+    "colour": "darkorange",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Initial Health",
+    "from": "10",
+    "group": "Health",
+    "colour": "beige"
+   },
+   {
+    "label": "Maximum Health",
+    "from": "10",
+    "group": "Health",
+    "colour": "beige"
+   },
+   {
+    "label": "Reset Health On Enable",
+    "from": "On",
+    "group": "Health",
+    "colour": "beige",
+    "checkbox": true
+   },
+   {
+    "label": "On Heal Feedback",
+    "from": "None",
+    "group": "Health",
+    "colour": "beige"
+   },
+   {
+    "label": "Immune To Damage",
+    "from": "Off",
+    "group": "Damage",
+    "colour": "bisque",
+    "checkbox": true
+   },
+   {
+    "label": "Damage MM Feedbacks",
+    "from": "None",
+    "group": "Damage",
+    "colour": "bisque"
+   },
+   {
+    "label": "Play Damage Feedback Even If Immune",
+    "from": "Off",
+    "group": "Damage",
+    "colour": "bisque",
+    "shownWhen": {
+     "field": "Immune To Damage",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Feedback Is Proportional To Damage",
+    "from": "Off",
+    "group": "Damage",
+    "colour": "bisque",
+    "checkbox": true
+   },
+   {
+    "label": "Prevent Take Self Damage",
+    "from": "Off",
+    "group": "Damage",
+    "colour": "bisque",
+    "checkbox": true
+   },
+   {
+    "label": "Immune To Knockback",
+    "from": "Off",
+    "group": "Knockback",
+    "colour": "lightblue",
+    "checkbox": true
+   },
+   {
+    "label": "Immune To Knockback If Zero Damage",
+    "from": "Off",
+    "group": "Knockback",
+    "colour": "lightblue",
+    "checkbox": true
+   },
+   {
+    "label": "Knockback Force Multiplier",
+    "from": "1",
+    "group": "Knockback",
+    "colour": "lightblue"
+   },
+   {
+    "label": "Destroy On Death",
+    "from": "On",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Delay Before Destruction",
+    "from": "0",
+    "group": "Death",
+    "colour": "honeydew"
+   },
+   {
+    "label": "Points When Destroyed",
+    "from": "0",
+    "group": "Death",
+    "colour": "honeydew"
+   },
+   {
+    "label": "Respawn At Initial Location",
+    "from": "Off",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Controller On Death",
+    "from": "On",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Model On Death",
+    "from": "On",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Collisions On Death",
+    "from": "On",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Child Collisions On Death",
+    "from": "Off",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Change Layer On Death",
+    "from": "Off",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Change Layers Recursively On Death",
+    "from": "Off",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Layer On Death",
+    "from": "None",
+    "group": "Death",
+    "colour": "honeydew"
+   },
+   {
+    "label": "Death MM Feedbacks",
+    "from": "None",
+    "group": "Death",
+    "colour": "honeydew"
+   },
+   {
+    "label": "Reset Color On Revive",
+    "from": "On",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Color Material Property Name",
+    "from": "_Color",
+    "group": "Death",
+    "colour": "honeydew",
+    "shownWhen": {
+     "field": "Reset Color On Revive",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Use Material Property Blocks",
+    "from": "Off",
+    "group": "Death",
+    "colour": "honeydew",
+    "checkbox": true
+   },
+   {
+    "label": "Master Health",
+    "from": "None",
+    "group": "Shared Health and Damage Resistance",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Target Damage Resistance Processor",
+    "from": "None",
+    "group": "Shared Health and Damage Resistance",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Target Animator",
+    "from": "None",
+    "group": "Animator",
+    "colour": "chartreuse"
+   },
+   {
+    "label": "Disable Animator Logs",
+    "from": "On",
+    "group": "Animator",
+    "colour": "chartreuse",
+    "checkbox": true
+   }
+  ]
+ },
+ "LevelManager": {
+  "title": "Level Manager",
+  "fields": [
+   {
+    "label": "Auto Attribute Player I Ds",
+    "from": "On",
+    "section": "Instantiate Characters",
+    "checkbox": true
+   },
+   {
+    "label": "Player Prefabs",
+    "from": "(empty list)",
+    "section": "Instantiate Characters"
+   },
+   {
+    "label": "Scene Characters",
+    "from": "(empty list)",
+    "section": "Characters already in the scene"
+   },
+   {
+    "label": "Initial Spawn Point",
+    "from": "None",
+    "section": "Checkpoints"
+   },
+   {
+    "label": "Current Checkpoint",
+    "from": "None",
+    "section": "Checkpoints"
+   },
+   {
+    "label": "Points Of Entry",
+    "from": "(empty list)",
+    "section": "Points of Entry"
+   },
+   {
+    "label": "Intro Fade Duration",
+    "from": "1",
+    "section": "Intro and Outro durations"
+   },
+   {
+    "label": "Spawn Delay",
+    "from": "0",
+    "section": "Intro and Outro durations"
+   },
+   {
+    "label": "Outro Fade Duration",
+    "from": "1",
+    "section": "Intro and Outro durations"
+   },
+   {
+    "label": "Fader ID",
+    "from": "0",
+    "section": "Intro and Outro durations"
+   },
+   {
+    "label": "Fade Curve",
+    "from": "new MMTweenType(MMTween.MMTweenCurve.EaseInOutCubic)",
+    "section": "Intro and Outro durations"
+   },
+   {
+    "label": "Respawn Delay",
+    "from": "2",
+    "section": "Intro and Outro durations"
+   },
+   {
+    "label": "Delay Before Death Screen",
+    "from": "1",
+    "section": "Respawn Loop"
+   },
+   {
+    "label": "Use Level Bounds",
+    "from": "On",
+    "section": "Bounds",
+    "checkbox": true
+   },
+   {
+    "label": "Loading Scene Mode",
+    "from": "MM Scene Loading Manager",
+    "section": "Scene Loading",
+    "options": [
+     "Regular",
+     "Additive"
+    ]
+   },
+   {
+    "label": "Loading Scene Name",
+    "from": "LoadingScreen",
+    "section": "Scene Loading",
+    "shownWhen": {
+     "field": "Loading Scene Mode",
+     "is": [
+      "MM Scene Loading Manager"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Additive Loading Settings",
+    "from": "None",
+    "section": "Scene Loading",
+    "shownWhen": {
+     "field": "Loading Scene Mode",
+     "is": [
+      "MM Additive Scene Loading Manager"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Set Player As Feedback Range Center",
+    "from": "Off",
+    "section": "Feedbacks",
+    "checkbox": true
+   }
+  ]
+ },
+ "CheckPoint": {
+  "title": "Checkpoint",
+  "fields": [
+   {
+    "label": "Facing Direction",
+    "from": "East",
+    "section": "Spawn",
+    "options": [
+     "West",
+     "East",
+     "North",
+     "South"
+    ]
+   },
+   {
+    "label": "Force Assignation",
+    "from": "Off",
+    "section": "Spawn",
+    "checkbox": true
+   },
+   {
+    "label": "Check Point Order",
+    "from": "0",
+    "section": "Spawn"
+   }
+  ]
+ },
+ "MeleeWeapon": {
+  "title": "Melee Weapon",
+  "fields": [
+   {
+    "label": "Weapon Name",
+    "from": "(empty)",
+    "group": "ID",
+    "colour": "black"
+   },
+   {
+    "label": "Weapon Currently Active",
+    "from": "On",
+    "group": "ID",
+    "colour": "black",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Input Authorized",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Trigger Mode",
+    "from": "Auto",
+    "group": "Use",
+    "colour": "blueviolet",
+    "options": [
+     "Semi Auto",
+     "Auto"
+    ]
+   },
+   {
+    "label": "Delay Before Use",
+    "from": "0",
+    "group": "Use",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Delay Before Use Release Interruption",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Time Between Uses",
+    "from": "1",
+    "group": "Use",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Time Between Uses Release Interruption",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Use Burst Mode",
+    "from": "Off",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode",
+    "checkbox": true
+   },
+   {
+    "label": "Burst Length",
+    "from": "3",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode"
+   },
+   {
+    "label": "Burst Time Between Shots",
+    "from": "0.1",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode"
+   },
+   {
+    "label": "Magazine Based",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Magazine Size",
+    "from": "30",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Auto Reload",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "No Input Reload",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Reload Time",
+    "from": "2",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Ammo Consumed Per Shot",
+    "from": "1",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Auto Destroy When Empty",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Auto Destroy When Empty Delay",
+    "from": "1",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Prevent Reload If Ammo Empty",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Current Ammo Loaded",
+    "from": "0",
+    "group": "Magazine",
+    "colour": "brown",
+    "readOnly": true
+   },
+   {
+    "label": "Weapon Attachment Offset",
+    "from": "(0, 0, 0)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Flip Weapon On Character Flip",
+    "from": "On",
+    "group": "Position",
+    "colour": "burlywood",
+    "checkbox": true
+   },
+   {
+    "label": "Right Facing Flip Value",
+    "from": "(1, 1, 1)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Left Facing Flip Value",
+    "from": "(-1, 1, 1)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Weapon Use Transform",
+    "from": "None",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Weapon Should Flip",
+    "from": "On",
+    "group": "Position",
+    "colour": "burlywood",
+    "checkbox": true
+   },
+   {
+    "label": "Left Hand Handle",
+    "from": "None",
+    "group": "IK",
+    "colour": "cadetblue"
+   },
+   {
+    "label": "Right Hand Handle",
+    "from": "None",
+    "group": "IK",
+    "colour": "cadetblue"
+   },
+   {
+    "label": "Modify Movement While Attacking",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Movement Multiplier",
+    "from": "0",
+    "group": "Movement",
+    "colour": "chartreuse"
+   },
+   {
+    "label": "Prevent All Movement While In Use",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Prevent All Aim While In Use",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Recoil Force",
+    "from": "0",
+    "group": "Recoil",
+    "colour": "chocolate"
+   },
+   {
+    "label": "Animators",
+    "from": "(empty list)",
+    "group": "Animation",
+    "colour": "coral"
+   },
+   {
+    "label": "Perform Animator Sanity Checks",
+    "from": "Off",
+    "group": "Animation",
+    "colour": "coral",
+    "checkbox": true
+   },
+   {
+    "label": "Mirror Character Animator Parameters",
+    "from": "Off",
+    "group": "Animation",
+    "colour": "coral",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Animation ID",
+    "from": "0",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Idle Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Start Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Delay Before Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Single Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Delay Between Uses Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Stop Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Start Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Stop Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Angle Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Angle Relative Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Equipped Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Interrupted Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Start MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Used MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Used MM Feedback Alt",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Stop MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload Needed MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload Impossible MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Initialize On Start",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "checkbox": true
+   },
+   {
+    "label": "Interruptable",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "checkbox": true
+   },
+   {
+    "label": "Flipped",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Melee Damage Area Mode",
+    "from": "Generated",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "options": [
+     "Generated",
+     "Existing"
+    ]
+   },
+   {
+    "label": "Damage Area Shape",
+    "from": "Rectangle",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "shownWhen": {
+     "field": "Melee Damage Area Mode",
+     "is": [
+      "Generated"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "Rectangle",
+     "Circle",
+     "Box",
+     "Sphere"
+    ]
+   },
+   {
+    "label": "Area Offset",
+    "from": "(1, 0, 0)",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "shownWhen": {
+     "field": "Melee Damage Area Mode",
+     "is": [
+      "Generated"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Area Size",
+    "from": "(1, 1, 0)",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "shownWhen": {
+     "field": "Melee Damage Area Mode",
+     "is": [
+      "Generated"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Trigger Filter",
+    "from": "Allowed Trigger Callbacks",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "shownWhen": {
+     "field": "Melee Damage Area Mode",
+     "is": [
+      "Generated"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "Ignore All",
+     "On Trigger Enter",
+     "On Trigger Stay",
+     "On Trigger Enter 2 D",
+     "On Trigger Stay 2 D",
+     "All_3 D",
+     "All_2 D",
+     "All"
+    ]
+   },
+   {
+    "label": "Hit Damageable Feedback",
+    "from": "None",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "shownWhen": {
+     "field": "Melee Damage Area Mode",
+     "is": [
+      "Generated"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Hit Non Damageable Feedback",
+    "from": "None",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "shownWhen": {
+     "field": "Melee Damage Area Mode",
+     "is": [
+      "Generated"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Existing Damage Area",
+    "from": "None",
+    "group": "Damage Area",
+    "colour": "darkcyan",
+    "shownWhen": {
+     "field": "Melee Damage Area Mode",
+     "is": [
+      "Existing"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Initial Delay",
+    "from": "0",
+    "group": "Damage Area Timing",
+    "colour": "darkgoldenrod"
+   },
+   {
+    "label": "Active Duration",
+    "from": "1",
+    "group": "Damage Area Timing",
+    "colour": "darkgoldenrod"
+   },
+   {
+    "label": "Target Layer Mask",
+    "from": "Nothing",
+    "group": "Damage Caused",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Min Damage Caused",
+    "from": "10",
+    "group": "Damage Caused",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Max Damage Caused",
+    "from": "10",
+    "group": "Damage Caused",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Knockback",
+    "from": "No Knockback",
+    "group": "Damage Caused",
+    "colour": "darkgray",
+    "options": [
+     "No Knockback",
+     "Add Force"
+    ]
+   },
+   {
+    "label": "Knockback Force",
+    "from": "(10, 2, 0)",
+    "group": "Damage Caused",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Knockback Direction",
+    "from": "Based On Owner Position",
+    "group": "Damage Caused",
+    "colour": "darkgray",
+    "options": [
+     "Based On Owner Position",
+     "Based On Speed",
+     "Based On Direction",
+     "Based On Script Direction"
+    ]
+   },
+   {
+    "label": "Invincibility Duration",
+    "from": "0.5",
+    "group": "Damage Caused",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Can Damage Owner",
+    "from": "Off",
+    "group": "Damage Caused",
+    "colour": "darkgray",
+    "checkbox": true
+   }
+  ]
+ },
+ "ProjectileWeapon": {
+  "title": "Projectile Weapon",
+  "fields": [
+   {
+    "label": "Weapon Name",
+    "from": "(empty)",
+    "group": "ID",
+    "colour": "black"
+   },
+   {
+    "label": "Weapon Currently Active",
+    "from": "On",
+    "group": "ID",
+    "colour": "black",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Input Authorized",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Trigger Mode",
+    "from": "Auto",
+    "group": "Use",
+    "colour": "blueviolet",
+    "options": [
+     "Semi Auto",
+     "Auto"
+    ]
+   },
+   {
+    "label": "Delay Before Use",
+    "from": "0",
+    "group": "Use",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Delay Before Use Release Interruption",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Time Between Uses",
+    "from": "1",
+    "group": "Use",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Time Between Uses Release Interruption",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Use Burst Mode",
+    "from": "Off",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode",
+    "checkbox": true
+   },
+   {
+    "label": "Burst Length",
+    "from": "3",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode"
+   },
+   {
+    "label": "Burst Time Between Shots",
+    "from": "0.1",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode"
+   },
+   {
+    "label": "Magazine Based",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Magazine Size",
+    "from": "30",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Auto Reload",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "No Input Reload",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Reload Time",
+    "from": "2",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Ammo Consumed Per Shot",
+    "from": "1",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Auto Destroy When Empty",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Auto Destroy When Empty Delay",
+    "from": "1",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Prevent Reload If Ammo Empty",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Current Ammo Loaded",
+    "from": "0",
+    "group": "Magazine",
+    "colour": "brown",
+    "readOnly": true
+   },
+   {
+    "label": "Weapon Attachment Offset",
+    "from": "(0, 0, 0)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Flip Weapon On Character Flip",
+    "from": "On",
+    "group": "Position",
+    "colour": "burlywood",
+    "checkbox": true
+   },
+   {
+    "label": "Right Facing Flip Value",
+    "from": "(1, 1, 1)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Left Facing Flip Value",
+    "from": "(-1, 1, 1)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Weapon Use Transform",
+    "from": "None",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Weapon Should Flip",
+    "from": "On",
+    "group": "Position",
+    "colour": "burlywood",
+    "checkbox": true
+   },
+   {
+    "label": "Left Hand Handle",
+    "from": "None",
+    "group": "IK",
+    "colour": "cadetblue"
+   },
+   {
+    "label": "Right Hand Handle",
+    "from": "None",
+    "group": "IK",
+    "colour": "cadetblue"
+   },
+   {
+    "label": "Modify Movement While Attacking",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Movement Multiplier",
+    "from": "0",
+    "group": "Movement",
+    "colour": "chartreuse"
+   },
+   {
+    "label": "Prevent All Movement While In Use",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Prevent All Aim While In Use",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Recoil Force",
+    "from": "0",
+    "group": "Recoil",
+    "colour": "chocolate"
+   },
+   {
+    "label": "Animators",
+    "from": "(empty list)",
+    "group": "Animation",
+    "colour": "coral"
+   },
+   {
+    "label": "Perform Animator Sanity Checks",
+    "from": "Off",
+    "group": "Animation",
+    "colour": "coral",
+    "checkbox": true
+   },
+   {
+    "label": "Mirror Character Animator Parameters",
+    "from": "Off",
+    "group": "Animation",
+    "colour": "coral",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Animation ID",
+    "from": "0",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Idle Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Start Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Delay Before Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Single Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Delay Between Uses Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Stop Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Start Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Stop Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Angle Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Angle Relative Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Equipped Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Interrupted Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Start MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Used MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Used MM Feedback Alt",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Stop MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload Needed MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload Impossible MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Initialize On Start",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "checkbox": true
+   },
+   {
+    "label": "Interruptable",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "checkbox": true
+   },
+   {
+    "label": "Flipped",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Projectile Spawn Offset",
+    "from": "(0, 0, 0)",
+    "group": "Projectiles",
+    "colour": "darkcyan"
+   },
+   {
+    "label": "Default Projectile Direction",
+    "from": "(0, 0, 1)",
+    "group": "Projectiles",
+    "colour": "darkcyan"
+   },
+   {
+    "label": "Projectiles Per Shot",
+    "from": "1",
+    "group": "Projectiles",
+    "colour": "darkcyan"
+   },
+   {
+    "label": "Spawn Transforms",
+    "from": "(empty list)",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spawn Transforms"
+   },
+   {
+    "label": "Spawn Transforms Mode",
+    "from": "Sequential",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spawn Transforms",
+    "options": [
+     "Random",
+     "Sequential"
+    ]
+   },
+   {
+    "label": "Spread",
+    "from": "(0, 0, 0)",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spread"
+   },
+   {
+    "label": "Rotate Weapon On Spread",
+    "from": "Off",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spread",
+    "checkbox": true
+   },
+   {
+    "label": "Random Spread",
+    "from": "On",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spread",
+    "checkbox": true
+   },
+   {
+    "label": "Spawn Position",
+    "from": "(0, 0, 0)",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spread",
+    "readOnly": true
+   },
+   {
+    "label": "Object Pooler",
+    "from": "None",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spread"
+   },
+   {
+    "label": "Spawn Feedbacks",
+    "from": "(empty list)",
+    "group": "Projectiles",
+    "colour": "darkcyan",
+    "section": "Spawn Feedbacks"
+   }
+  ]
+ },
+ "WeaponAim3D": {
+  "title": "Weapon Aim 3D",
+  "fields": [
+   {
+    "label": "Aim Control",
+    "from": "Secondary Movement",
+    "group": "Control Mode",
+    "colour": "beige",
+    "options": [
+     "Off",
+     "Primary Movement",
+     "Secondary Movement",
+     "Mouse",
+     "Script",
+     "Secondary Then Primary Movement",
+     "Primary Then Secondary Movement",
+     "Character Rotate Camera Direction"
+    ]
+   },
+   {
+    "label": "Aim Control Active",
+    "from": "On",
+    "group": "Control Mode",
+    "colour": "beige",
+    "checkbox": true
+   },
+   {
+    "label": "Rotation Mode",
+    "from": "Free",
+    "group": "Weapon Rotation",
+    "colour": "blueviolet",
+    "options": [
+     "None",
+     "Movement Direction",
+     "Weapon Direction",
+     "Both"
+    ]
+   },
+   {
+    "label": "Weapon Rotation Speed",
+    "from": "1",
+    "group": "Weapon Rotation",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Clamp Angle",
+    "from": "Off",
+    "group": "Weapon Rotation",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Minimum Angle",
+    "from": "-180",
+    "group": "Weapon Rotation",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Maximum Angle",
+    "from": "180",
+    "group": "Weapon Rotation",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Minimum Magnitude",
+    "from": "0.2",
+    "group": "Weapon Rotation",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Reticle Type",
+    "from": "None",
+    "group": "Reticle",
+    "colour": "brown",
+    "options": [
+     "None",
+     "Scene",
+     "UI"
+    ]
+   },
+   {
+    "label": "Reticle",
+    "from": "None",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Reticle Distance",
+    "from": "0",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Reticle Height",
+    "from": "0",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Reticle At Mouse Position",
+    "from": "Off",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Rotate Reticle",
+    "from": "Off",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Replace Mouse Pointer",
+    "from": "On",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Mouse Dead Zone Radius",
+    "from": "0.5",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Display Reticle",
+    "from": "On",
+    "group": "Reticle",
+    "colour": "brown",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Move Camera Target Towards Reticle",
+    "from": "Off",
+    "group": "Camera Target",
+    "colour": "burlywood",
+    "checkbox": true
+   },
+   {
+    "label": "Camera Target Offset",
+    "from": "0.3",
+    "group": "Camera Target",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Camera Target Max Distance",
+    "from": "10",
+    "group": "Camera Target",
+    "colour": "burlywood",
+    "shownWhen": {
+     "field": "Move Camera Target Towards Reticle",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Camera Target Speed",
+    "from": "5",
+    "group": "Camera Target",
+    "colour": "burlywood",
+    "shownWhen": {
+     "field": "Move Camera Target Towards Reticle",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Unrestricted 3 D Aim",
+    "from": "Off",
+    "group": "3D",
+    "colour": "aquamarine",
+    "checkbox": true
+   },
+   {
+    "label": "Aim Center",
+    "from": "Owner",
+    "group": "3D",
+    "colour": "aquamarine",
+    "options": [
+     "Owner",
+     "Weapon"
+    ]
+   },
+   {
+    "label": "Reticle Moves With Slopes",
+    "from": "Off",
+    "group": "Reticle and slopes",
+    "colour": "azure",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Screen Point To Ray",
+    "from": "Off",
+    "group": "Reticle and slopes",
+    "colour": "azure",
+    "shownWhen": {
+     "field": "Reticle Moves With Slopes",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Reticle Obstacle Mask",
+    "from": "(set by the engine)",
+    "group": "Reticle and slopes",
+    "colour": "azure",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Maximum Slope Elevation",
+    "from": "50",
+    "group": "Reticle and slopes",
+    "colour": "azure",
+    "shownWhen": {
+     "field": "Reticle Type",
+     "is": [
+      "Scene",
+      "UI"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Avoid Null Aim",
+    "from": "On",
+    "group": "Reticle and slopes",
+    "colour": "azure",
+    "checkbox": true
+   }
+  ]
+ },
+ "Projectile": {
+  "title": "Projectile",
+  "fields": [
+   {
+    "label": "Bounds Based On",
+    "from": "Collider",
+    "section": "Bounds",
+    "options": [
+     "Collider",
+     "Collider 2 D",
+     "Renderer",
+     "Undefined"
+    ]
+   },
+   {
+    "label": "Execute On Enable",
+    "from": "None",
+    "section": "Events"
+   },
+   {
+    "label": "Execute On Disable",
+    "from": "None",
+    "section": "Events"
+   },
+   {
+    "label": "Life Time",
+    "from": "0",
+    "section": "Poolable Object"
+   },
+   {
+    "label": "Face Direction",
+    "from": "On",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Face Movement",
+    "from": "Off",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Movement Vector",
+    "from": "Forward",
+    "section": "Movement",
+    "shownWhen": {
+     "field": "Face Movement",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "Forward",
+     "Right",
+     "Up"
+    ]
+   },
+   {
+    "label": "Speed",
+    "from": "0",
+    "section": "Movement"
+   },
+   {
+    "label": "Acceleration",
+    "from": "0",
+    "section": "Movement"
+   },
+   {
+    "label": "Direction",
+    "from": "(-1, 0, 0)",
+    "section": "Movement"
+   },
+   {
+    "label": "Direction Can Be Changed By Spawner",
+    "from": "On",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Flip Value",
+    "from": "(-1, 1, 1)",
+    "section": "Movement"
+   },
+   {
+    "label": "Projectile Is Facing Right",
+    "from": "On",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Initial Invulnerability Duration",
+    "from": "0",
+    "section": "Spawn"
+   },
+   {
+    "label": "Damage Owner",
+    "from": "Off",
+    "section": "Spawn",
+    "checkbox": true
+   }
+  ]
+ },
+ "DamageOnTouch": {
+  "title": "Damage On Touch",
+  "fields": [
+   {
+    "label": "Target Layer Mask",
+    "from": "Nothing",
+    "group": "Targets",
+    "colour": "aquamarine"
+   },
+   {
+    "label": "Owner",
+    "from": "None",
+    "group": "Targets",
+    "colour": "aquamarine",
+    "readOnly": true
+   },
+   {
+    "label": "Trigger Filter",
+    "from": "Allowed Trigger Callbacks",
+    "group": "Targets",
+    "colour": "aquamarine",
+    "options": [
+     "Ignore All",
+     "On Trigger Enter",
+     "On Trigger Stay",
+     "On Trigger Enter 2 D",
+     "On Trigger Stay 2 D",
+     "All_3 D",
+     "All_2 D",
+     "All"
+    ]
+   },
+   {
+    "label": "Min Damage Caused",
+    "from": "10",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond"
+   },
+   {
+    "label": "Max Damage Caused",
+    "from": "10",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond"
+   },
+   {
+    "label": "Typed Damages",
+    "from": "(empty list)",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond"
+   },
+   {
+    "label": "Damage Direction Mode",
+    "from": "Based On Velocity",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "options": [
+     "Based On Owner Position",
+     "Based On Velocity",
+     "Based On Script Direction"
+    ]
+   },
+   {
+    "label": "Damage Caused Knockback Type",
+    "from": "Add Force",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Knockback",
+    "options": [
+     "No Knockback",
+     "Add Force"
+    ]
+   },
+   {
+    "label": "Damage Caused Knockback Direction",
+    "from": "Based On Owner Position",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Knockback",
+    "options": [
+     "Based On Owner Position",
+     "Based On Speed",
+     "Based On Direction",
+     "Based On Script Direction"
+    ]
+   },
+   {
+    "label": "Damage Caused Knockback Force",
+    "from": "(10, 10, 10)",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Knockback"
+   },
+   {
+    "label": "Invincibility Duration",
+    "from": "0.5",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Invincibility"
+   },
+   {
+    "label": "Repeat Damage Over Time",
+    "from": "Off",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Damage over time",
+    "checkbox": true
+   },
+   {
+    "label": "Only Repeat Typed Damage",
+    "from": "Off",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Damage over time",
+    "checkbox": true
+   },
+   {
+    "label": "Amount Of Repeats",
+    "from": "3",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Damage over time",
+    "shownWhen": {
+     "field": "Repeat Damage Over Time",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Duration Between Repeats",
+    "from": "1",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Damage over time",
+    "shownWhen": {
+     "field": "Repeat Damage Over Time",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Damage Over Time Interruptible",
+    "from": "On",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Damage over time",
+    "shownWhen": {
+     "field": "Repeat Damage Over Time",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Repeated Damage Type",
+    "from": "None",
+    "group": "Damage Caused",
+    "colour": "blanchedalmond",
+    "section": "Damage over time",
+    "shownWhen": {
+     "field": "Repeat Damage Over Time",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Damage Taken Health",
+    "from": "None",
+    "group": "Damage Taken",
+    "colour": "lightpink"
+   },
+   {
+    "label": "Damage Taken Every Time",
+    "from": "0",
+    "group": "Damage Taken",
+    "colour": "lightpink"
+   },
+   {
+    "label": "Damage Taken Damageable",
+    "from": "0",
+    "group": "Damage Taken",
+    "colour": "lightpink"
+   },
+   {
+    "label": "Damage Taken Non Damageable",
+    "from": "0",
+    "group": "Damage Taken",
+    "colour": "lightpink"
+   },
+   {
+    "label": "Damage Taken Knockback Type",
+    "from": "No Knockback",
+    "group": "Damage Taken",
+    "colour": "lightpink",
+    "options": [
+     "No Knockback",
+     "Add Force"
+    ]
+   },
+   {
+    "label": "Damage Taken Knockback Force",
+    "from": "(0, 0, 0)",
+    "group": "Damage Taken",
+    "colour": "lightpink"
+   },
+   {
+    "label": "Damage Taken Invincibility Duration",
+    "from": "0.5",
+    "group": "Damage Taken",
+    "colour": "lightpink"
+   },
+   {
+    "label": "Hit Damageable Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Hit Non Damageable Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Hit Anything Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Hit Damageable Event",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Hit Non Damageable Event",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Hit Anything Event",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   }
+  ]
+ },
+ "MMSimpleObjectPooler": {
+  "title": "MM Simple Object Pooler",
+  "fields": [
+   {
+    "label": "Mutualize Waiting Pools",
+    "from": "Off",
+    "checkbox": true
+   },
+   {
+    "label": "Nest Waiting Pool",
+    "from": "On",
+    "checkbox": true
+   },
+   {
+    "label": "Nest Under This",
+    "from": "Off",
+    "shownWhen": {
+     "field": "Nest Waiting Pool",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Game Object To Pool",
+    "from": "None"
+   },
+   {
+    "label": "Pool Size",
+    "from": "20"
+   },
+   {
+    "label": "Pool Can Expand",
+    "from": "On",
+    "checkbox": true
+   }
+  ]
+ },
+ "WeaponIK": {
+  "title": "Weapon IK",
+  "fields": [
+   {
+    "label": "Left Hand Target",
+    "from": "None",
+    "section": "Bindings"
+   },
+   {
+    "label": "Right Hand Target",
+    "from": "None",
+    "section": "Bindings"
+   },
+   {
+    "label": "Attach Left Hand",
+    "from": "On",
+    "section": "Attachments",
+    "checkbox": true
+   },
+   {
+    "label": "Attach Right Hand",
+    "from": "On",
+    "section": "Attachments",
+    "checkbox": true
+   },
+   {
+    "label": "Head Weights",
+    "from": "(0, 1)",
+    "section": "Head"
+   }
+  ]
+ },
+ "WeaponModel": {
+  "title": "Weapon Model",
+  "fields": [
+   {
+    "label": "Weapon ID",
+    "from": "WeaponID",
+    "section": "Model"
+   },
+   {
+    "label": "Target Model",
+    "from": "None",
+    "section": "Model"
+   },
+   {
+    "label": "Aim Weapon Model At Target",
+    "from": "On",
+    "section": "Aim",
+    "checkbox": true
+   },
+   {
+    "label": "Lock Vertical Rotation",
+    "from": "On",
+    "section": "Aim",
+    "checkbox": true
+   },
+   {
+    "label": "Add Animator",
+    "from": "Off",
+    "section": "Animator",
+    "checkbox": true
+   },
+   {
+    "label": "Target Animator",
+    "from": "None",
+    "section": "Animator"
+   },
+   {
+    "label": "Override Weapon Use Transform",
+    "from": "Off",
+    "section": "SpawnTransform",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Use Transform",
+    "from": "None",
+    "section": "SpawnTransform"
+   },
+   {
+    "label": "Use IK",
+    "from": "Off",
+    "section": "IK",
+    "checkbox": true
+   },
+   {
+    "label": "Left Hand Handle",
+    "from": "None",
+    "section": "IK"
+   },
+   {
+    "label": "Right Hand Handle",
+    "from": "None",
+    "section": "IK"
+   },
+   {
+    "label": "Bind Feedbacks",
+    "from": "On",
+    "section": "Feedbacks",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Start MM Feedback",
+    "from": "None",
+    "section": "Feedbacks"
+   },
+   {
+    "label": "Weapon Used MM Feedback",
+    "from": "None",
+    "section": "Feedbacks"
+   },
+   {
+    "label": "Weapon Stop MM Feedback",
+    "from": "None",
+    "section": "Feedbacks"
+   },
+   {
+    "label": "Weapon Reload MM Feedback",
+    "from": "None",
+    "section": "Feedbacks"
+   },
+   {
+    "label": "Weapon Reload Needed MM Feedback",
+    "from": "None",
+    "section": "Feedbacks"
+   }
+  ]
+ },
+ "InventoryWeapon": {
+  "title": "Inventory Weapon",
+  "fields": [
+   {
+    "label": "Item ID",
+    "from": "(empty)",
+    "section": "ID and Target"
+   },
+   {
+    "label": "Target Inventory Name",
+    "from": "MainInventory",
+    "section": "ID and Target"
+   },
+   {
+    "label": "Force Slot Index",
+    "from": "Off",
+    "section": "ID and Target",
+    "checkbox": true
+   },
+   {
+    "label": "Target Index",
+    "from": "0",
+    "section": "ID and Target",
+    "shownWhen": {
+     "field": "Force Slot Index",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Usable",
+    "from": "Off",
+    "section": "Permissions",
+    "checkbox": true
+   },
+   {
+    "label": "Consumable",
+    "from": "On",
+    "section": "Permissions",
+    "shownWhen": {
+     "field": "Usable",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Consume Quantity",
+    "from": "1",
+    "section": "Permissions",
+    "shownWhen": {
+     "field": "Consumable",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Equippable",
+    "from": "Off",
+    "section": "Permissions",
+    "checkbox": true
+   },
+   {
+    "label": "Equippable If Inventory Is Full",
+    "from": "On",
+    "section": "Permissions",
+    "shownWhen": {
+     "field": "Equippable",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Move When Equipped",
+    "from": "On",
+    "section": "Permissions",
+    "shownWhen": {
+     "field": "Equippable",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "checkbox": true
+   },
+   {
+    "label": "Droppable",
+    "from": "On",
+    "section": "Permissions",
+    "checkbox": true
+   },
+   {
+    "label": "Can Move Object",
+    "from": "On",
+    "section": "Permissions",
+    "checkbox": true
+   },
+   {
+    "label": "Can Swap Object",
+    "from": "On",
+    "section": "Permissions",
+    "checkbox": true
+   },
+   {
+    "label": "Display Properties",
+    "from": "None",
+    "section": "Permissions"
+   },
+   {
+    "label": "Item Name",
+    "from": "(empty)",
+    "section": "Basic info"
+   },
+   {
+    "label": "Short Description",
+    "from": "(empty)",
+    "section": "Basic info"
+   },
+   {
+    "label": "Description",
+    "from": "(empty)",
+    "section": "Basic info"
+   },
+   {
+    "label": "Icon",
+    "from": "None",
+    "section": "Image"
+   },
+   {
+    "label": "Prefab",
+    "from": "None",
+    "section": "Prefab Drop"
+   },
+   {
+    "label": "Force Prefab Drop Quantity",
+    "from": "Off",
+    "section": "Prefab Drop",
+    "checkbox": true
+   },
+   {
+    "label": "Prefab Drop Quantity",
+    "from": "1",
+    "section": "Prefab Drop",
+    "shownWhen": {
+     "field": "Force Prefab Drop Quantity",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Drop Properties",
+    "from": "None",
+    "section": "Prefab Drop"
+   },
+   {
+    "label": "Maximum Stack",
+    "from": "1",
+    "section": "Inventory Properties"
+   },
+   {
+    "label": "Maximum Quantity",
+    "from": "999999999",
+    "section": "Inventory Properties"
+   },
+   {
+    "label": "Item Class",
+    "from": "Neutral",
+    "section": "Inventory Properties",
+    "options": [
+     "Neutral",
+     "Armor",
+     "Weapon",
+     "Ammo",
+     "Health Bonus"
+    ]
+   },
+   {
+    "label": "Target Equipment Inventory Name",
+    "from": "(empty)",
+    "section": "Equippable",
+    "shownWhen": {
+     "field": "Equippable",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Equipped Sound",
+    "from": "None",
+    "section": "Equippable",
+    "shownWhen": {
+     "field": "Equippable",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Used Sound",
+    "from": "None",
+    "section": "Usable"
+   },
+   {
+    "label": "Moved Sound",
+    "from": "None",
+    "section": "Sounds"
+   },
+   {
+    "label": "Dropped Sound",
+    "from": "None",
+    "section": "Sounds"
+   },
+   {
+    "label": "Use Default Sounds If Null",
+    "from": "On",
+    "section": "Sounds",
+    "checkbox": true
+   },
+   {
+    "label": "Equippable Weapon",
+    "from": "None",
+    "section": "Weapon"
+   },
+   {
+    "label": "Auto Equip Mode",
+    "from": "No Auto Equip",
+    "section": "Weapon",
+    "options": [
+     "No Auto Equip",
+     "Auto Equip",
+     "Auto Equip If Empty Handed"
+    ]
+   },
+   {
+    "label": "Handle Weapon ID",
+    "from": "1",
+    "section": "Weapon"
+   }
+  ]
+ },
+ "ItemPicker": {
+  "title": "Item Picker",
+  "fields": [
+   {
+    "label": "Item",
+    "from": "None",
+    "section": "Item to pick"
+   },
+   {
+    "label": "Quantity",
+    "from": "1",
+    "section": "Pick Quantity"
+   },
+   {
+    "label": "Remaining Quantity",
+    "from": "1",
+    "section": "Pick Quantity",
+    "readOnly": true
+   },
+   {
+    "label": "Pickable If Inventory Is Full",
+    "from": "Off",
+    "section": "Conditions",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Object When Depleted",
+    "from": "Off",
+    "section": "Conditions",
+    "checkbox": true
+   },
+   {
+    "label": "Require Player Tag",
+    "from": "On",
+    "section": "Conditions",
+    "checkbox": true
+   }
+  ]
+ },
+ "PickableWeapon": {
+  "title": "Pickable Weapon",
+  "fields": [
+   {
+    "label": "Picked MM Feedbacks",
+    "from": "None",
+    "section": "Pickable Item"
+   },
+   {
+    "label": "Disable Collider On Pick",
+    "from": "Off",
+    "section": "Pickable Item",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Object On Pick",
+    "from": "On",
+    "section": "Pickable Item",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Delay",
+    "from": "0",
+    "section": "Pickable Item",
+    "shownWhen": {
+     "field": "Disable Object On Pick",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Disable Model On Pick",
+    "from": "Off",
+    "section": "Pickable Item",
+    "checkbox": true
+   },
+   {
+    "label": "Disable Target Object On Pick",
+    "from": "Off",
+    "section": "Pickable Item",
+    "checkbox": true
+   },
+   {
+    "label": "Target Object To Disable",
+    "from": "None",
+    "section": "Pickable Item",
+    "shownWhen": {
+     "field": "Disable Target Object On Pick",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Target Object Disable Delay",
+    "from": "1",
+    "section": "Pickable Item",
+    "shownWhen": {
+     "field": "Disable Target Object On Pick",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Model",
+    "from": "None",
+    "section": "Pickable Item",
+    "shownWhen": {
+     "field": "Disable Model On Pick",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Require Character Component",
+    "from": "On",
+    "section": "Pick Conditions",
+    "checkbox": true
+   },
+   {
+    "label": "Require Player Type",
+    "from": "On",
+    "section": "Pick Conditions",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon To Give",
+    "from": "None",
+    "section": "Pickable Weapon"
+   },
+   {
+    "label": "Handle Weapon ID",
+    "from": "1",
+    "section": "Pickable Weapon"
+   }
+  ]
+ }
+}

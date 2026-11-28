@@ -1,80 +1,100 @@
 ---
-// Stageshow-inspired restrained Unity Inspector snapshot for TDE component reference
-export interface InspectorField {
-  name: string;
-  value: string;
-  tone?: 'default' | 'lit' | 'amber' | 'green' | 'red' | 'blue';
-  note?: string;
-}
-
-export interface InspectorComponent {
-  name: string;
-  fields: InspectorField[];
-}
+// "What to change" snapshot: where each field sits in the Inspector, and its value before and after.
+import { resolve, type ComponentChanges } from '../data/inspectorLookup';
 
 export interface Props {
+  /** The GameObject, prefab or asset the reader must select. */
   objectName: string;
   layer?: string;
   tag?: string;
   caption?: string;
-  components: InspectorComponent[];
+  components: ComponentChanges[];
 }
 
-const {
-  objectName,
-  layer = 'Default',
-  tag = 'Untagged',
-  caption,
-  components,
-} = Astro.props;
+const { objectName, layer, tag, caption, components } = Astro.props;
+const resolved = components.map(resolve);
+const hasStart = resolved.some((c) => c.blocks.some((b) => b.rows.some((r) => r.isDefault && r.from !== r.to)));
 ---
 
-<figure class="tde-ui-stage not-content" aria-label={`Unity Inspector snapshot for ${objectName}`}>
+<figure class="tde-ui not-content" aria-label={`Values to change on ${objectName}`}>
   <div class="tde-ui-window">
-    <div class="tde-ui-chrome">
-      <div class="tde-ui-tab">
-        <span class="tde-ui-cube" aria-hidden="true"></span>
-        <span>Inspector</span>
-      </div>
-      <div class="tde-ui-meta">
-        <span class="tde-ui-pill">Tag: <strong>{tag}</strong></span>
-        <span class="tde-ui-pill">Layer: <strong>{layer}</strong></span>
-      </div>
+    <div class="tde-ui-select">
+      <span class="tde-ui-step">Select</span>
+      <strong class="tde-ui-object">{objectName}</strong>
+      {layer && <span class="tde-ui-pill">Layer: {layer}</span>}
+      {tag && <span class="tde-ui-pill">Tag: {tag}</span>}
     </div>
 
-    <div class="tde-ui-obj-row">
-      <span class="tde-ui-check" aria-hidden="true">
-        <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2l2.4 2.3 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-      </span>
-      <span class="tde-ui-obj-name">{objectName}</span>
-    </div>
+    {resolved.map((component) => (
+      <div class="tde-ui-comp">
+        <div class="tde-ui-comp-head">
+          <span class="tde-ui-kind">Component</span>
+          <strong>{component.title}</strong>
+        </div>
 
-    <div class="tde-ui-comps">
-      {components.map((comp) => (
-        <div class="tde-ui-comp">
-          <div class="tde-ui-comp-head">
-            <svg class="tde-ui-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4l3.5 4 3.5-4z" fill="currentColor" /></svg>
-            <span class="tde-ui-comp-title">{comp.name}</span>
-          </div>
-          <div class="tde-ui-fields">
-            {comp.fields.map((field) => (
-              <div class:list={['tde-ui-field', field.tone && `tone-${field.tone}`]}>
-                <span class="tde-ui-fname">{field.name}</span>
-                <span class="tde-ui-fval">{field.value}</span>
-                {field.note && <span class="tde-ui-fnote">{field.note}</span>}
+        {component.blocks.map((block) => (
+          <div class="tde-ui-block" style={block.colour ? `--bar: ${block.colour}` : undefined}>
+            {(block.group || block.section) && (
+              <div class="tde-ui-where">
+                {block.group && (
+                  <span class="tde-ui-group">
+                    <span class="tde-ui-kind">Group</span> ▼ {block.group}
+                  </span>
+                )}
+                {block.section && (
+                  <span class="tde-ui-section">
+                    <span class="tde-ui-kind">{block.group ? 'Section' : 'Heading'}</span> {block.section}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {block.rows.map((row) => (
+              <div class="tde-ui-row">
+                <span class="tde-ui-name">{row.name}</span>
+                <span class="tde-ui-values">
+                  {row.from === row.to ? (
+                    <>
+                      <span class:list={['tde-ui-val', 'is-keep', row.checkbox && `box-${row.to}`]}>{row.to}</span>
+                      <span class="tde-ui-tag">already set: only check it</span>
+                    </>
+                  ) : (
+                    <>
+                      <span class:list={['tde-ui-val', 'is-from', row.checkbox && `box-${row.from}`]}>
+                        <span class="tde-sr">from </span>{row.from}
+                      </span>
+                      {row.isDefault && <span class="tde-ui-tag">(start)</span>}
+                      <span class="tde-ui-arrow" aria-hidden="true">→</span>
+                      <span class:list={['tde-ui-val', 'is-to', row.checkbox && `box-${row.to}`]}>
+                        <span class="tde-sr">change to </span>{row.to}
+                      </span>
+                    </>
+                  )}
+                </span>
+                {row.unlock && (
+                  <span class="tde-ui-note">
+                    {row.unlock.hidden ? 'Hidden' : 'Grey'} until <b>{row.unlock.field}</b> is {row.unlock.value}.
+                  </span>
+                )}
+                {row.why && <span class="tde-ui-note">{row.why}</span>}
               </div>
             ))}
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    ))}
   </div>
-  {caption && <figcaption class="tde-ui-caption">{caption}</figcaption>}
+  {(caption || hasStart) && (
+    <figcaption class="tde-ui-caption">
+      {caption}
+      {hasStart && <span class="tde-ui-key">(start) = the value a new component has.</span>}
+    </figcaption>
+  )}
 </figure>
 
 <style>
-  .tde-ui-stage {
-    margin: 1.25rem 0 1.5rem 0;
+  .tde-ui {
+    margin: 1.25rem 0 1.5rem;
   }
 
   .tde-ui-window {
@@ -82,200 +102,183 @@ const {
     border: 1px solid var(--tde-border-strong);
     border-radius: 0.65rem;
     overflow: hidden;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
+    color: var(--tde-text);
   }
 
-  .tde-ui-chrome {
+  .tde-ui-select,
+  .tde-ui-comp-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.45rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .tde-ui-select {
     background: var(--tde-card-bg-alt);
     border-bottom: 1px solid var(--tde-border);
   }
 
-  .tde-ui-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--sl-font-mono);
+  .tde-ui-step {
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--tde-text);
-  }
-
-  .tde-ui-cube {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    background: var(--tde-blue-bg);
-    border: 1.5px solid var(--tde-blue-border);
-  }
-
-  .tde-ui-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .tde-ui-pill {
-    font-family: var(--sl-font-mono);
-    font-size: 0.75rem;
-    padding: 0.1rem 0.45rem;
+    padding: 0.05rem 0.45rem;
     border-radius: 0.3rem;
-    background: var(--tde-card-bg);
-    border: 1px solid var(--tde-border);
-    color: var(--tde-text-muted);
-  }
-
-  .tde-ui-pill strong {
-    color: var(--tde-text);
-  }
-
-  .tde-ui-obj-row {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid var(--tde-border);
-    font-weight: 700;
-    color: var(--tde-text);
-  }
-
-  .tde-ui-check {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-    font-size: 0.75rem;
     background: var(--tde-blue-bg);
     border: 1px solid var(--tde-blue-border);
     color: var(--tde-blue-text);
   }
 
-  .tde-ui-obj-name {
+  .tde-ui-object,
+  .tde-ui-name,
+  .tde-ui-val {
     font-family: var(--sl-font-mono);
-    font-size: 0.84rem;
+    overflow-wrap: anywhere;
   }
 
-  .tde-ui-comps {
-    display: flex;
-    flex-direction: column;
+  .tde-ui-pill {
+    font-size: 0.75rem;
+    color: var(--tde-text-muted);
+    border: 1px solid var(--tde-border);
+    border-radius: 0.3rem;
+    padding: 0.05rem 0.45rem;
   }
 
   .tde-ui-comp + .tde-ui-comp {
-    border-top: 1px solid var(--tde-border);
+    border-top: 2px solid var(--tde-border-strong);
   }
 
   .tde-ui-comp-head {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.42rem 0.75rem;
-    background: var(--tde-card-bg-alt);
-    font-family: var(--sl-font-mono);
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--tde-text);
+    border-bottom: 1px solid var(--tde-border);
   }
 
-  .tde-ui-caret {
-    color: var(--tde-text-muted);
+  .tde-ui-kind {
+    font-family: var(--sl-font);
     font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--tde-text-muted);
   }
 
-  .tde-ui-fields {
+  /* the coloured bar matches the group's bar in Unity's Inspector */
+  .tde-ui-block {
+    position: relative;
+    padding-inline-start: 6px;
+  }
+
+  /* an outline keeps very pale and very dark group colours visible in both themes */
+  .tde-ui-block::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 6px;
+    background: var(--bar, transparent);
+  }
+
+  .tde-ui-block[style]::before {
+    box-shadow: inset 0 0 0 1px var(--tde-border-strong);
+  }
+
+  .tde-ui-block + .tde-ui-block {
+    border-top: 1px solid var(--tde-border);
+  }
+
+  .tde-ui-where {
     display: flex;
-    flex-direction: column;
-    padding: 0.3rem 0;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0.4rem 0.75rem 0.1rem;
+    font-weight: 700;
+    font-size: 0.8rem;
   }
 
-  .tde-ui-field {
+  .tde-ui-row {
     display: grid;
-    grid-template-columns: minmax(150px, 1.1fr) minmax(130px, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.28rem 0.75rem 0.28rem 1.35rem;
-    font-size: 0.78rem;
+    gap: 0.2rem 0.75rem;
+    padding: 0.4rem 0.75rem 0.4rem 1.25rem;
   }
 
-  @media (max-width: 600px) {
-    .tde-ui-field {
-      grid-template-columns: 1fr;
-      gap: 0.15rem;
-      padding: 0.35rem 0.75rem;
-    }
+  .tde-ui-name {
+    font-size: 0.8rem;
   }
 
-  .tde-ui-fname {
-    color: var(--tde-text-muted);
-    font-family: var(--sl-font-mono);
-    font-size: 0.75rem;
+  .tde-ui-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
   }
 
-  .tde-ui-fval {
-    font-family: var(--sl-font-mono);
-    font-size: 0.75rem;
+  .tde-ui-val {
+    font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
-    padding: 0.14rem 0.45rem;
+    padding: 0.1rem 0.5rem;
     border-radius: 0.28rem;
-    background: var(--tde-card-bg-alt);
     border: 1px solid var(--tde-border);
-    color: var(--tde-text);
+    background: var(--tde-card-bg-alt);
   }
 
-  .tde-ui-fnote {
+  .tde-ui-val.is-from {
+    color: var(--tde-text-muted);
+    border-style: dashed;
+  }
+
+  .tde-ui-val.is-to {
+    background: var(--tde-green-bg);
+    border-color: var(--tde-green-border);
+    color: var(--tde-green-text);
+    font-weight: 700;
+  }
+
+  .tde-ui-val.box-On::before {
+    content: '☑ ';
+  }
+
+  .tde-ui-val.box-Off::before {
+    content: '☐ ';
+  }
+
+  .tde-ui-arrow {
+    font-weight: 700;
+  }
+
+  .tde-ui-tag {
     font-size: 0.75rem;
     color: var(--tde-text-muted);
   }
 
-  .tde-ui-field.tone-lit {
-    background: var(--tde-blue-bg);
-  }
-  .tde-ui-field.tone-lit .tde-ui-fname,
-  .tde-ui-field.tone-lit .tde-ui-fval {
-    color: var(--tde-blue-text);
-    border-color: var(--tde-blue-border);
-    font-weight: 700;
+  .tde-ui-note {
+    grid-column: 1 / -1;
+    font-size: 0.8rem;
+    color: var(--tde-text-muted);
   }
 
-  .tde-ui-field.tone-green {
-    background: var(--tde-green-bg);
-  }
-  .tde-ui-field.tone-green .tde-ui-fname,
-  .tde-ui-field.tone-green .tde-ui-fval {
-    color: var(--tde-green-text);
-    border-color: var(--tde-green-border);
-    font-weight: 700;
-  }
-
-  .tde-ui-field.tone-amber {
-    background: var(--tde-amber-bg);
-  }
-  .tde-ui-field.tone-amber .tde-ui-fname,
-  .tde-ui-field.tone-amber .tde-ui-fval {
-    color: var(--tde-amber-text);
-    border-color: var(--tde-amber-border);
-    font-weight: 700;
+  .tde-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  .tde-ui-field.tone-red {
-    background: var(--tde-red-bg);
-  }
-  .tde-ui-field.tone-red .tde-ui-fname,
-  .tde-ui-field.tone-red .tde-ui-fval {
-    color: var(--tde-red-text);
-    border-color: var(--tde-red-border);
-    font-weight: 700;
+  .tde-ui-key {
+    display: block;
+    font-size: 0.8rem;
   }
 
   .tde-ui-caption {
     margin-top: 0.5rem;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     color: var(--tde-text-muted);
+  }
+
+  @media (max-width: 34rem) {
+    .tde-ui-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

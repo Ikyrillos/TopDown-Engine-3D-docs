@@ -3,6 +3,8 @@ title: 6.2 Item Pickers & Auto-Equip
 description: Add world ItemPickers, prefilled AutoPick starting items, and weapon cycling to complete the Version 1 loop.
 ---
 
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
 import Sources from '../../../components/Sources.astro';
 import { Steps } from '@astrojs/starlight/components';
 import ModuleHeader from '../../../components/ModuleHeader.astro';
@@ -12,7 +14,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 <ModuleHeader
   id="6.2"
-  goal="Pick up a weapon in the world using ItemPicker, or prefill and auto-equip starter weapons via CharacterInventory."
+  goal="Pick up a weapon in the level, or start the game with weapons."
   needs={[
     { id: '6.1', label: 'Inventory Engine & Item Assets', href: '/inventory/inventory-setup/' },
   ]}
@@ -20,36 +22,70 @@ import NextModule from '../../../components/NextModule.astro';
   verifiedDate={null}
 />
 
+<Words use={['picker', 'item', 'inventory', 'equip', 'trigger', 'collider', 'spawn']} />
+
 ## The idea
 
-There are two ways to get an item to a player: lay it in the world as an **item picker** to walk into, or give it to the character at the start. Both end in the same inventory.
+There are two ways to give the player an item. Put it in the level as a **picker**, an object you walk into. Or give it to the character when the game starts. Both put it in the same inventory.
 
-## Two Ways to Grant Weapons via Inventory
+## Two ways to get a weapon
 
-1. **World Pickup (`ItemPicker`)**: A trigger object lying on the floor that adds `SwordItem` (or `BlasterItem`) when `PlayerCharacter` walks over it.
-2. **Prefilled Loadout (`CharacterInventory`)**: Populates `AutoPickItems` and `AutoEquipWeaponOnStart` so the player spawns already carrying and cycling weapons.
+1. **Pick it up**: an object on the floor gives you the item when you walk over it (**Item Picker**).
+2. **Start with it**: **Character Inventory** gives you items and equips one when the game starts.
 
 ## Steps
 
 <Steps>
 
-1. **Create a World `ItemPicker`**:
-   - Place an empty GameObject `SwordPickup` in `Sandbox3D` at `(2, 0.5, 2)` with a small visual child mesh.
-   - Add a `BoxCollider` with **Is Trigger** checked. The picker only reacts to objects tagged `Player` (AutoBuild sets that tag).
-   - Add `ItemPicker`, set **Item** to `SwordItem`, and **Quantity** to `1`.
-2. **Configure Prefilled / Auto-Equip (Alternative or Combo)**:
-   - On `PlayerCharacter` → `CharacterInventory`:
-     - Add entries to **Auto Pick Items** (e.g. `SwordItem` x1, plus a `BlasterItem` made the same way with `BasicBlasterWeapon`).
-     - Drag `SwordItem` into **Auto Equip Weapon On Start**.
-3. **Test Weapon Cycling**:
-   - Press **Play** in `Sandbox3D`.
-   - Walk over `SwordPickup` (or spawn with `AutoPickItems`) and confirm `BasicSwordWeapon` equips into `WeaponAttachment`.
-   - Press the **Switch Weapon** input (`T` by default) to cycle between the weapons you carry, then attack `TargetDummy`.
+1. **Make a pickup.**
+   - In `Sandbox3D`, make an empty GameObject named `SwordPickup` near your spawn point. Add a small shape as a child, so you can see it.
+   - Add a **Box Collider** and tick **Is Trigger**.
+   - Add the **Item Picker** component. It reacts only to objects with the `Player` tag.
+
+2. **Or start with items.** First make a second item, `BlasterItem`, the same way as `SwordItem` (module 6.1), with `BasicBlasterWeapon` as its weapon. Then fill **Character Inventory** on `PlayerCharacter`.
+
+3. **Test the change of weapon.**
+   - Press **Play**.
+   - Walk over `SwordPickup`, or start with items. The sword should appear in your hand.
+   - Press the **Switch Weapon** key (`T` at first) to change between the weapons you carry. Then attack the dummy.
 
 </Steps>
 
+**Values for the pickup**
+
+<UnityInspector
+  objectName="SwordPickup"
+  components={[
+    { builtIn: 'Transform', fields: [{ name: 'Position', from: 'anywhere', to: '(2, 0.5, 2)' }] },
+    { builtIn: 'Box Collider', fields: [{ name: 'Is Trigger', from: 'Off', to: 'On' }] },
+    {
+      type: 'ItemPicker',
+      fields: [
+        { name: 'Item', to: 'SwordItem' },
+        { name: 'Quantity', to: '1' },
+        { name: 'Require Player Tag', to: 'On' },
+      ],
+    },
+  ]}
+/>
+
+**Values to start with items**
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[
+    {
+      type: 'CharacterInventory',
+      fields: [
+        { name: 'Auto Pick Items', to: 'SwordItem × 1, BlasterItem × 1' },
+        { name: 'Auto Equip Weapon On Start', to: 'SwordItem' },
+      ],
+    },
+  ]}
+/>
+
 <div class="tde-media-slot">
-  <strong>Capture Slot (<code>assets/6.2/</code>):</strong> Add a short clip of walking over an <code>ItemPicker</code>, seeing the weapon equip in <code>WeaponAttachment</code>, and hitting <code>TargetDummy</code>.
+  <strong>Capture Slot (<code>assets/6.2/</code>):</strong> Add a short clip of walking over an <code>Item Picker</code>, seeing the weapon equip in <code>WeaponAttachment</code>, and hitting <code>TargetDummy</code>.
 </div>
 
 ## Verification Check
@@ -57,10 +93,10 @@ There are two ways to get an item to a player: lay it in the world as an **item 
 <Checkpoint
   moduleId="6.2"
   checks={[
-    "Walking into SwordPickup adds SwordItem to the matching inventory.",
-    "AutoEquipWeaponOnStart (or equipping from inventory) instantiates the weapon into WeaponAttachment.",
-    "Pressing Switch Weapon cycles cleanly between the weapons you carry.",
-    "Equipped weapon still deals 10 damage per hit to TargetDummy."
+    "Walking into SwordPickup puts SwordItem in your inventory.",
+    "Auto Equip Weapon On Start, or Equip in the inventory, puts the weapon in the hand socket.",
+    "The Switch Weapon key changes between your weapons.",
+    "The weapon still does 10 damage to the dummy."
   ]}
 />
 
@@ -69,14 +105,14 @@ There are two ways to get an item to a player: lay it in the world as an **item 
 <Troubleshoot
   items={[
     {
-      symptom: "Player walks straight through ItemPicker without picking up the item.",
-      cause: "ItemPicker collider is not marked Is Trigger, or the player/picker layers cannot trigger each other.",
-      fix: "Check Is Trigger on the picker's Collider and that PlayerCharacter is tagged Player. Item Picker ignores other tags while Require Player Tag is on."
+      symptom: "You walk through the pickup and get nothing.",
+      cause: "Is Trigger is off on the pickup, or the two layers cannot touch.",
+      fix: "Turn Is Trigger on. Check that PlayerCharacter has the Player tag. With Require Player Tag on, other tags are ignored."
     },
     {
       symptom: "Pressing the Switch Weapon key does nothing.",
-      cause: "You carry only one weapon item, a weapon item's Item Class is not Weapon, or the SwitchWeapon action has no binding.",
-      fix: "Carry two InventoryWeapon items with different IDs and Item Class Weapon, and check SwitchWeapon in TopDownEngineInputActions."
+      cause: "You have only one weapon, an item’s Item Class is not Weapon, or the SwitchWeapon action has no key.",
+      fix: "Carry two weapon items with different Item IDs and Item Class Weapon. Check SwitchWeapon in TopDownEngineInputActions."
     }
   ]}
 />
@@ -87,5 +123,5 @@ There are two ways to get an item to a player: lay it in the world as an **item 
   id="Overview"
   title="Back to Guide Overview & Learning Map"
   href="/"
-  summary="Review your saved progress across all modules and track which modules have been verified in Unity."
+  summary="See your saved progress."
 />

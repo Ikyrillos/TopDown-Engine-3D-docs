@@ -18,7 +18,7 @@ assert.equal(byId.rifle.animationId, byId.shotgun.animationId, 'shotgun reuses t
 assert.notEqual(byId.rifle.animationId, byId.pistol.animationId);
 const page = readFileSync(new URL('../src/content/docs/animation/aimed-movement.mdx', import.meta.url), 'utf8');
 assert.ok(page.includes(`**Weapon Animation ID**: \`${byId.rifle.animationId}\``), '3.4 uses another rifle ID');
-assert.ok(page.includes(`\`Weapon Animation ID\` \`${byId.pistol.animationId}\``), '3.4 uses another pistol ID');
+assert.ok(page.includes(`**Weapon Animation ID** \`${byId.pistol.animationId}\``), '3.4 uses another pistol ID');
 
 // the blend positions on the page follow the engine's default speeds
 assert.equal(6 / 16, 0.375);

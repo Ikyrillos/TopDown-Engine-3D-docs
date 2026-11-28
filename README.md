@@ -63,7 +63,7 @@ tests/                     Run with npm test
 
 ## Writing a module
 
-Each page follows the same order: `ModuleHeader`, recall questions (where used), **The idea**, diagram, steps, spot the mistake (where used), verification check, common failures, your turn (where used), official source, next module. Put each Inspector panel directly under the step it describes. Copy an existing page such as `src/content/docs/weapons/melee-weapon.mdx`.
+Each page follows the same order: `ModuleHeader`, recall questions (where used), **The idea**, diagram, steps, spot the mistake (where used), verification check, common failures, your turn (where used), official source, next module. After each block of steps, add a value snapshot of what that block changed. Copy an existing page such as `src/content/docs/weapons/melee-weapon.mdx`.
 
 When you add or renumber a module, update the places that list modules:
 
@@ -75,6 +75,19 @@ When you add or renumber a module, update the places that list modules:
 - `src/components/ShortestPath.astro` and `shortestIds` in the learning map, if it is on the first-hit path
 
 If you change a value readers type into Unity, also update `src/content/docs/reference/values.mdx` and any quiz question or prediction that mentions it.
+
+### Value snapshots
+
+`<UnityInspector>` shows the object to select, the component, its group and section, and each value before and after.
+
+- Give `type` (the engine class name), the field's on-screen `name`, and `to`. The group, section and starting value come from `src/data/inspector.json`, which was read from the TopDown Engine 5.1 scripts.
+- Add `from` only when an earlier step, a copied prefab or AutoBuild already changed the value.
+- For Unity's own components and windows, use `builtIn` and give `from` yourself.
+- The build fails on an unknown field, a dropdown value that does not exist, or a checkbox value other than `On` or `Off`.
+
+### Plain English
+
+Many readers are still learning English. Use short sentences, one action in each, and no idioms. Explain a hard word in `src/data/words.ts` and list it in the page's `<Words>` box; the glossary shows the same list. In text, use the names Unity shows (**Melee Weapon**, not `MeleeWeapon`).
 
 ### Wording
 

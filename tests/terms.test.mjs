@@ -11,7 +11,7 @@ const banned = [...glossary.matchAll(/\*Not: ([^*]+?)\.\*/g)].flatMap((m) => m[1
 assert.ok(banned.length >= 8, 'no banned words found in the glossary');
 
 // Names from Unity or Mixamo that happen to contain a banned word
-const allowed = ['**Cooldown**', '**Skin** `With Skin`', '**Skin** `Without Skin`'];
+const allowed = ['**Cooldown**', '**Skin** `With Skin`', '**Skin** `Without Skin`', "name: 'Skin'", "'With Skin'", "'Without Skin'", "{ name: 'Cooldown'"];
 
 const files = readdirSync(src, { recursive: true })
   .map(String)
