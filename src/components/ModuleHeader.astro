@@ -11,6 +11,7 @@ export interface Props {
   needs?: PrerequisiteLink[];
   engineVersion?: string;
   verifiedDate?: string | null;
+  verifiedNote?: string;
   shortestPath?: boolean;
 }
 
@@ -20,6 +21,7 @@ const {
   needs = [],
   engineVersion = 'Unverified (target: TDE 5.1 / Unity 6)',
   verifiedDate = null,
+  verifiedNote,
   shortestPath = false,
 } = Astro.props;
 
@@ -50,6 +52,8 @@ const isVerified = Boolean(verifiedDate && verifiedDate.trim().length > 0);
       <strong>Engine:</strong> {engineVersion}
     </span>
   </div>
+
+  {isVerified && verifiedNote && <p class="tde-mh-note">{verifiedNote}</p>}
 
   <div class="tde-mh-needs">
     <span class="tde-mh-needs-label">Needs:</span>
@@ -117,6 +121,12 @@ const isVerified = Boolean(verifiedDate && verifiedDate.trim().length > 0);
     background: var(--tde-green-bg);
     border-color: var(--tde-green-border);
     color: var(--tde-green-text);
+  }
+
+  .tde-mh-note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--tde-text-muted);
   }
 
   .tde-badge-unverified {
