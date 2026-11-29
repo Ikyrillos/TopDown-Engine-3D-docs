@@ -24,7 +24,7 @@ Then open the address printed in the terminal.
 | `npm run dev` | Starts the local development server |
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site |
-| `npm test` | Checks the quiz rules, the firing-range timing model, the wording, the mistake examples, and the weapon animation sets |
+| `npm test` | Checks the quiz rules, the firing-range timing model, the wording, the mistake examples, the weapon animation sets, the value snapshots and the gun numbers |
 
 The output in `dist/` is a static site that needs no backend. Set `site` in `astro.config.mjs` before deploying if you want a sitemap.
 
@@ -34,7 +34,7 @@ The output in `dist/` is a static site that needs no backend. Set `site` in `ast
 | --- | --- |
 | 0 · Start here | Test scene, project versions and layers |
 | 1 · Character | Logic root and Model, spawning, abilities, target dummy |
-| 2 · Weapons | Weapon anatomy, melee weapon, projectile weapons |
+| 2 · Weapons | Weapon anatomy, melee weapon, projectile weapons, pistol, assault rifle, SMG, LMG, shotgun, sniper rifle, rocket launcher, grenade launcher |
 | 3 · Animation | Animation basics, Animator parameters, attack timing, choosing Mixamo animations, aimed movement and layers |
 | 4 · Equip and grip | Hand socket, weapon switching, two-hand IK for long guns |
 | 5 · Damage | Damage and layers, health reactions, first hit check |

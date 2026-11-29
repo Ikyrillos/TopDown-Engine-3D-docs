@@ -1,6 +1,6 @@
 ---
 title: Values sheet
-description: Every number used on the way to a first melee hit and a first shot, on one printable page.
+description: Every number used on the way to a first melee hit, a first shot and eight weapons, on one printable page.
 tableOfContents: false
 ---
 
@@ -48,7 +48,31 @@ Keep this beside Unity, or print it. These are this guide's test values, not eng
 | Projectile Weapon | Projectile Spawn Offset | (0, 0, 0.7) | [2.3](/weapons/projectile-weapon/) |
 | MM Simple Object Pooler | Pool Size | 20 | [2.3](/weapons/projectile-weapon/) |
 
+## All guns side by side
+
+Starting values for the 30 health dummy. They have **not** been run in Unity yet. Range of a bullet is Speed ÷ 10 × Life Time.
+
+| Weapon | Trigger Mode | Time Between Uses | Damage | Range | Magazine / Reload Time | Special | Module |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Pistol | Semi Auto | 0.3 | 10 | 15 | 12 / 1.2 | One shot per click | [2.4](/weapons/pistol/) |
+| Assault Rifle | Auto | 0.12 | 8 | 24 | 30 / 2 | Spread 2 | [2.5](/weapons/assault-rifle/) |
+| SMG | Auto | 0.07 | 5 | 12 | 40 / 1.6 | Spread 7 | [2.6](/weapons/smg/) |
+| LMG | Auto | 0.1 | 8 | 24 | 100 / 4 | Spread 5, half walking speed | [2.7](/weapons/lmg/) |
+| Shotgun | Semi Auto | 0.8 | 8 × 5 | 7.5 | 6 / 2.5 | Spread 12 | [2.8](/weapons/shotgun/) |
+| Sniper Rifle | Semi Auto | 1.5 | 40 | 60 | 5 / 3 | Hitscan, no bullet | [2.9](/weapons/sniper-rifle/) |
+| Rocket Launcher | Semi Auto | 0.5 | 40 blast | 45 | 1 / 2 | Blast radius 3 | [2.10](/weapons/rocket-launcher/) |
+| Grenade Launcher | Semi Auto | 0.8 | 40 blast | thrown | 6 / 3 | Fuse 1.5 seconds | [2.11](/weapons/grenade-launcher/) |
+
+| Bullet | Speed | Life Time | Min and Max Damage Caused | Invincibility Duration |
+| --- | --- | --- | --- | --- |
+| PistolBullet | 300 | 0.5 | 10 | 0.1 |
+| RifleBullet | 300 | 0.8 | 8 | 0.05 |
+| SMGBullet | 300 | 0.4 | 5 | 0.03 |
+| LMGBullet | 300 | 0.8 | 8 | 0.05 |
+| ShotgunPellet | 300 | 0.25 | 5 | 0 |
+| Rocket | 150 | 3 | 0 (the blast does the damage) | 0 |
+
 ## Two rules worth memorising
 
-1. **Invincibility Duration** must be shorter than **Time Between Uses**, or hits get wasted.
+1. **Invincibility Duration** must be shorter than **Time Between Uses**, or hits get wasted. For shotgun pellets it must be `0`.
 2. For melee, it must also be longer than **Active Duration**, or one swing hits twice.

@@ -3954,5 +3954,791 @@
     "section": "Pickable Weapon"
    }
   ]
+ },
+ "HitscanWeapon": {
+  "title": "Hitscan Weapon",
+  "fields": [
+   {
+    "label": "Weapon Name",
+    "from": "(empty)",
+    "group": "ID",
+    "colour": "black"
+   },
+   {
+    "label": "Weapon Currently Active",
+    "from": "On",
+    "group": "ID",
+    "colour": "black",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Input Authorized",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Trigger Mode",
+    "from": "Auto",
+    "group": "Use",
+    "colour": "blueviolet",
+    "options": [
+     "Semi Auto",
+     "Auto"
+    ]
+   },
+   {
+    "label": "Delay Before Use",
+    "from": "0",
+    "group": "Use",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Delay Before Use Release Interruption",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Time Between Uses",
+    "from": "1",
+    "group": "Use",
+    "colour": "blueviolet"
+   },
+   {
+    "label": "Time Between Uses Release Interruption",
+    "from": "On",
+    "group": "Use",
+    "colour": "blueviolet",
+    "checkbox": true
+   },
+   {
+    "label": "Use Burst Mode",
+    "from": "Off",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode",
+    "checkbox": true
+   },
+   {
+    "label": "Burst Length",
+    "from": "3",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode"
+   },
+   {
+    "label": "Burst Time Between Shots",
+    "from": "0.1",
+    "group": "Use",
+    "colour": "blueviolet",
+    "section": "Burst Mode"
+   },
+   {
+    "label": "Magazine Based",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Magazine Size",
+    "from": "30",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Auto Reload",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "No Input Reload",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Reload Time",
+    "from": "2",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Ammo Consumed Per Shot",
+    "from": "1",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Auto Destroy When Empty",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Auto Destroy When Empty Delay",
+    "from": "1",
+    "group": "Magazine",
+    "colour": "brown"
+   },
+   {
+    "label": "Prevent Reload If Ammo Empty",
+    "from": "Off",
+    "group": "Magazine",
+    "colour": "brown",
+    "checkbox": true
+   },
+   {
+    "label": "Current Ammo Loaded",
+    "from": "0",
+    "group": "Magazine",
+    "colour": "brown",
+    "readOnly": true
+   },
+   {
+    "label": "Weapon Attachment Offset",
+    "from": "(0, 0, 0)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Flip Weapon On Character Flip",
+    "from": "On",
+    "group": "Position",
+    "colour": "burlywood",
+    "checkbox": true
+   },
+   {
+    "label": "Right Facing Flip Value",
+    "from": "(1, 1, 1)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Left Facing Flip Value",
+    "from": "(-1, 1, 1)",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Weapon Use Transform",
+    "from": "None",
+    "group": "Position",
+    "colour": "burlywood"
+   },
+   {
+    "label": "Weapon Should Flip",
+    "from": "On",
+    "group": "Position",
+    "colour": "burlywood",
+    "checkbox": true
+   },
+   {
+    "label": "Left Hand Handle",
+    "from": "None",
+    "group": "IK",
+    "colour": "cadetblue"
+   },
+   {
+    "label": "Right Hand Handle",
+    "from": "None",
+    "group": "IK",
+    "colour": "cadetblue"
+   },
+   {
+    "label": "Modify Movement While Attacking",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Movement Multiplier",
+    "from": "0",
+    "group": "Movement",
+    "colour": "chartreuse"
+   },
+   {
+    "label": "Prevent All Movement While In Use",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Prevent All Aim While In Use",
+    "from": "Off",
+    "group": "Movement",
+    "colour": "chartreuse",
+    "checkbox": true
+   },
+   {
+    "label": "Recoil Force",
+    "from": "0",
+    "group": "Recoil",
+    "colour": "chocolate"
+   },
+   {
+    "label": "Animators",
+    "from": "(empty list)",
+    "group": "Animation",
+    "colour": "coral"
+   },
+   {
+    "label": "Perform Animator Sanity Checks",
+    "from": "Off",
+    "group": "Animation",
+    "colour": "coral",
+    "checkbox": true
+   },
+   {
+    "label": "Mirror Character Animator Parameters",
+    "from": "Off",
+    "group": "Animation",
+    "colour": "coral",
+    "checkbox": true
+   },
+   {
+    "label": "Weapon Animation ID",
+    "from": "0",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Idle Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Start Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Delay Before Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Single Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Use Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Delay Between Uses Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Stop Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Start Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Reload Stop Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Angle Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Angle Relative Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Equipped Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Interrupted Animation Parameter",
+    "from": "(empty)",
+    "group": "Animation Parameters Names",
+    "colour": "cornflowerblue"
+   },
+   {
+    "label": "Weapon Start MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Used MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Used MM Feedback Alt",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Stop MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload Needed MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Weapon Reload Impossible MM Feedback",
+    "from": "None",
+    "group": "Feedbacks",
+    "colour": "cornsilk"
+   },
+   {
+    "label": "Initialize On Start",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "checkbox": true
+   },
+   {
+    "label": "Interruptable",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "checkbox": true
+   },
+   {
+    "label": "Flipped",
+    "from": "Off",
+    "group": "Settings",
+    "colour": "crimson",
+    "readOnly": true,
+    "checkbox": true
+   },
+   {
+    "label": "Projectile Spawn Offset",
+    "from": "(0, 0, 0)",
+    "group": "Hitscan Spawn",
+    "colour": "darkgoldenrod"
+   },
+   {
+    "label": "Spread",
+    "from": "(0, 0, 0)",
+    "group": "Hitscan Spawn",
+    "colour": "darkgoldenrod"
+   },
+   {
+    "label": "Rotate Weapon On Spread",
+    "from": "Off",
+    "group": "Hitscan Spawn",
+    "colour": "darkgoldenrod",
+    "checkbox": true
+   },
+   {
+    "label": "Random Spread",
+    "from": "On",
+    "group": "Hitscan Spawn",
+    "colour": "darkgoldenrod",
+    "checkbox": true
+   },
+   {
+    "label": "Spawn Position",
+    "from": "(0, 0, 0)",
+    "group": "Hitscan Spawn",
+    "colour": "darkgoldenrod",
+    "readOnly": true
+   },
+   {
+    "label": "Mode",
+    "from": "Three D",
+    "group": "Hitscan",
+    "colour": "darkgray",
+    "options": [
+     "Two D",
+     "Three D"
+    ]
+   },
+   {
+    "label": "Hitscan Target Layers",
+    "from": "Nothing",
+    "group": "Hitscan",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Hitscan Max Distance",
+    "from": "100",
+    "group": "Hitscan",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Min Damage Caused",
+    "from": "5",
+    "group": "Hitscan",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Max Damage Caused",
+    "from": "5",
+    "group": "Hitscan",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Damage Caused Invincibility Duration",
+    "from": "0.2",
+    "group": "Hitscan",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Typed Damages",
+    "from": "(empty list)",
+    "group": "Hitscan",
+    "colour": "darkgray"
+   },
+   {
+    "label": "Damage Caused Knockback Type",
+    "from": "No Knockback",
+    "group": "Knockback",
+    "colour": "darkorange",
+    "options": [
+     "No Knockback",
+     "Add Force"
+    ]
+   },
+   {
+    "label": "Damage Caused Knockback Force",
+    "from": "(10, 10, 10)",
+    "group": "Knockback",
+    "colour": "darkorange"
+   },
+   {
+    "label": "Hit Damageable",
+    "from": "None",
+    "group": "Hit Damageable",
+    "colour": "darkgreen"
+   },
+   {
+    "label": "Damageable Impact Particles",
+    "from": "None",
+    "group": "Hit Damageable",
+    "colour": "darkgreen"
+   },
+   {
+    "label": "Hit Non Damageable",
+    "from": "None",
+    "group": "Hit Non Damageable",
+    "colour": "darkkhaki"
+   },
+   {
+    "label": "Non Damageable Impact Particles",
+    "from": "None",
+    "group": "Hit Non Damageable",
+    "colour": "darkkhaki"
+   }
+  ]
+ },
+ "PhysicsProjectile": {
+  "title": "Physics Projectile",
+  "fields": [
+   {
+    "label": "Bounds Based On",
+    "from": "Collider",
+    "section": "Bounds",
+    "options": [
+     "Collider",
+     "Collider 2 D",
+     "Renderer",
+     "Undefined"
+    ]
+   },
+   {
+    "label": "Execute On Enable",
+    "from": "None",
+    "section": "Events"
+   },
+   {
+    "label": "Execute On Disable",
+    "from": "None",
+    "section": "Events"
+   },
+   {
+    "label": "Life Time",
+    "from": "0",
+    "section": "Poolable Object"
+   },
+   {
+    "label": "Face Direction",
+    "from": "On",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Face Movement",
+    "from": "Off",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Movement Vector",
+    "from": "Forward",
+    "section": "Movement",
+    "shownWhen": {
+     "field": "Face Movement",
+     "is": [
+      "On"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "Forward",
+     "Right",
+     "Up"
+    ]
+   },
+   {
+    "label": "Speed",
+    "from": "0",
+    "section": "Movement"
+   },
+   {
+    "label": "Acceleration",
+    "from": "0",
+    "section": "Movement"
+   },
+   {
+    "label": "Direction",
+    "from": "(-1, 0, 0)",
+    "section": "Movement"
+   },
+   {
+    "label": "Direction Can Be Changed By Spawner",
+    "from": "On",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Flip Value",
+    "from": "(-1, 1, 1)",
+    "section": "Movement"
+   },
+   {
+    "label": "Projectile Is Facing Right",
+    "from": "On",
+    "section": "Movement",
+    "checkbox": true
+   },
+   {
+    "label": "Initial Invulnerability Duration",
+    "from": "0",
+    "section": "Spawn"
+   },
+   {
+    "label": "Damage Owner",
+    "from": "Off",
+    "section": "Spawn",
+    "checkbox": true
+   },
+   {
+    "label": "Initial Force",
+    "from": "10",
+    "section": "Physics"
+   },
+   {
+    "label": "Initial Rotation",
+    "from": "(0, 0, 0)",
+    "section": "Physics"
+   },
+   {
+    "label": "Initial Force Mode",
+    "from": "Impulse",
+    "section": "Physics"
+   },
+   {
+    "label": "Initial Force Mode 2 D",
+    "from": "Impulse",
+    "section": "Physics"
+   }
+  ]
+ },
+ "MMTimedActivation": {
+  "title": "MM Timed Activation",
+  "fields": [
+   {
+    "label": "Activation Mode",
+    "from": "Start",
+    "section": "Trigger Mode",
+    "options": [
+     "Awake",
+     "Start",
+     "On Enable",
+     "On Trigger Enter",
+     "On Trigger Exit",
+     "On Trigger Enter 2 D",
+     "On Trigger Exit 2 D",
+     "Script"
+    ]
+   },
+   {
+    "label": "Trigger Mode",
+    "from": "None",
+    "section": "Trigger Mode",
+    "shownWhen": {
+     "field": "Activation Mode",
+     "is": [
+      "On Trigger Enter",
+      "On Trigger Exit"
+     ],
+     "hidden": true
+    },
+    "options": [
+     "None",
+     "Tag",
+     "Layer"
+    ]
+   },
+   {
+    "label": "Target Trigger Layer",
+    "from": "Nothing",
+    "section": "Trigger Mode",
+    "shownWhen": {
+     "field": "Trigger Mode",
+     "is": [
+      "Layer"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Target Trigger Tag",
+    "from": "(empty)",
+    "section": "Trigger Mode",
+    "shownWhen": {
+     "field": "Trigger Mode",
+     "is": [
+      "Tag"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Delay Mode",
+    "from": "Time",
+    "section": "Delay",
+    "options": [
+     "Time",
+     "Frames"
+    ]
+   },
+   {
+    "label": "Time Before State Change",
+    "from": "2",
+    "section": "Delay",
+    "shownWhen": {
+     "field": "Delay Mode",
+     "is": [
+      "Time"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Frame Count",
+    "from": "1",
+    "section": "Delay",
+    "shownWhen": {
+     "field": "Delay Mode",
+     "is": [
+      "Frames"
+     ],
+     "hidden": true
+    }
+   },
+   {
+    "label": "Target Game Objects",
+    "from": "(empty list)",
+    "section": "Timed Activation"
+   },
+   {
+    "label": "Target Behaviours",
+    "from": "(empty list)",
+    "section": "Timed Activation"
+   },
+   {
+    "label": "Time Destruction Mode",
+    "from": "Disable",
+    "section": "Timed Activation",
+    "options": [
+     "Enable",
+     "Disable",
+     "Destroy"
+    ]
+   },
+   {
+    "label": "Timed Actions",
+    "from": "None",
+    "section": "Actions"
+   }
+  ]
+ },
+ "MMTimedDestruction": {
+  "title": "MM Timed Destruction",
+  "fields": [
+   {
+    "label": "Time Destruction Mode",
+    "from": "Destroy",
+    "options": [
+     "Destroy",
+     "Disable"
+    ]
+   },
+   {
+    "label": "Time Before Destruction",
+    "from": "2"
+   }
+  ]
  }
 }

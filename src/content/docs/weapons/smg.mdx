@@ -1,0 +1,256 @@
+---
+title: 2.6 Submachine Gun (SMG)
+description: Build a fast submachine gun in TopDown Engine with small damage, wide spread and a short range.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
+import Predict from '../../../components/Predict.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import Sources from '../../../components/Sources.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="2.6"
+  goal="Make a very fast gun that is strong close up and weak far away."
+  needs={[
+    { id: "2.3", label: "Projectile Weapons (Parts 1 to 3)", href: "/weapons/projectile-weapon/" },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Field names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+<Words use={["prefab", "magazine", "reload", "barrel", "spread", "fireRate", "range"]} />
+
+## The idea
+
+A submachine gun sprays many weak bullets. Three numbers make it different from the rifle: it fires **faster**, it **spreads** more, and its bullets live a **shorter** time, so it cannot reach far.
+
+| This weapon | |
+| --- | --- |
+| Fires | Again and again while you hold the button |
+| Damage for each hit | 5 |
+| Hits to destroy the 30 health dummy | 6 |
+| Fire rate | Up to 14 shots each second (a little fewer in the game) |
+| Range | 12 units |
+| Magazine / reload | 40 shots / 1.6 seconds |
+
+:::note[Where you start]
+You need `BasicBlasterWeapon` and `BasicBullet` from [module 2.3](/weapons/projectile-weapon/), Parts 1 to 3. This page works on **copies**, so the blaster stays as it is. The numbers are this guide’s starting values. Change them later to suit your game. To compare all the guns, see the [values sheet](/reference/values/#all-guns-side-by-side).
+:::
+
+## Part 1: The bullet
+
+<Steps>
+
+1. In the **Project** window, click `BasicBullet.prefab` and press **Ctrl+D**. Rename the copy `SMGBullet`.
+
+2. Double-click `SMGBullet` to open it. Select the top object and change the values below.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="SMGBullet (the top object)"
+  layer="Projectile"
+  components={[
+    {
+      type: "Projectile",
+      fields: [
+        { name: "Life Time", from: "2", to: "0.4", why: "Seconds the bullet lives." },
+        { name: "Speed", from: "300", to: "300" },
+      ],
+    },
+    {
+      type: "DamageOnTouch",
+      fields: [
+        { name: "Min Damage Caused", from: "10", to: "5" },
+        { name: "Max Damage Caused", from: "10", to: "5" },
+        { name: "Invincibility Duration", from: "0.1", to: "0.03", why: "Shorter than the gun’s Time Between Uses, so every shot counts." },
+      ],
+    },
+  ]}
+/>
+
+## Part 2: The gun
+
+<Steps>
+
+1. In the **Project** window, click `BasicBlasterWeapon.prefab` and press **Ctrl+D**. Rename the copy `SMG`.
+
+2. Double-click `SMG` to open it. Select the child `WeaponModel` and change its size and position.
+
+3. Select the top object. In **Projectile Weapon**, change the values. Click ▼ to open the **Use**, **Projectiles** and **Magazine** groups.
+
+4. On the same object, find **MM Simple Object Pooler**. Put `SMGBullet` in **Game Object To Pool**. A copied gun still fires `BasicBullet` until you do this.
+
+5. Check that the small white wire ball is just in front of the barrel. Shots start there.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="WeaponModel (the child cube)"
+  components={[
+    {
+      builtIn: "Transform",
+      fields: [
+        { name: "Position", from: "(0, 0, 0.3)", to: "(0, 0, 0.25)" },
+        { name: "Scale", from: "(0.15, 0.15, 0.6)", to: "(0.12, 0.15, 0.5)" },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="SMG (the top object)"
+  caption="If you tried the extras in module 2.3, your old values may differ. Type the new value anyway."
+  components={[
+    {
+      type: "ProjectileWeapon",
+      fields: [
+        { name: "Trigger Mode", from: "Auto", to: "Auto" },
+        { name: "Time Between Uses", from: "0.25", to: "0.07", why: "Seconds from one shot to the next." },
+        { name: "Time Between Uses Release Interruption", from: "Off", to: "Off", why: "A click that comes too early does nothing." },
+        { name: "Projectile Spawn Offset", from: "(0, 0, 0.7)", to: "(0, 0, 0.6)", why: "Just past the end of the new barrel." },
+        { name: "Projectiles Per Shot", from: "1", to: "1" },
+        { name: "Spread", from: "(0, 0, 0)", to: "(0, 7, 0)", why: "Type 7 in the Y box only. Bullets can turn up to 7 degrees left or right." },
+        { name: "Random Spread", from: "On", to: "On", why: "Each shot gets a different angle." },
+        { name: "Magazine Based", from: "Off", to: "On" },
+        { name: "Magazine Size", from: "30", to: "40", why: "Shots before you must reload." },
+        { name: "Auto Reload", from: "Off", to: "On", why: "When the gun is empty, pressing fire starts the reload." },
+        { name: "Reload Time", from: "2", to: "1.6", why: "Seconds." },
+      ],
+    },
+    {
+      type: "MMSimpleObjectPooler",
+      fields: [
+        { name: "Game Object To Pool", from: "BasicBullet", to: "SMGBullet", why: "Do not miss this. It decides what comes out." },
+      ],
+    },
+  ]}
+/>
+
+## Part 3: Test it
+
+<Steps>
+
+1. Select `PlayerCharacter`. In **Character Handle Weapon**, put `SMG` in **Initial Weapon**.
+
+2. Press **Play**. Stand so that the **barrel** points at `TargetDummy`.
+
+3. Stand close and **hold** the attack button. Then try again from far away.
+
+   <Predict ask="the range is 12 units. What happens if the dummy is 20 units away?">
+   Nothing hits. The bullets switch off before they get there.
+   </Predict>
+
+4. Stop Play mode. Put `BasicSwordWeapon` back in **Initial Weapon**.
+
+</Steps>
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  caption="When the test is done, change it back to BasicSwordWeapon."
+  components={[
+    {
+      type: "CharacterHandleWeapon",
+      fields: [
+        { name: "Initial Weapon", from: "BasicSwordWeapon", to: "SMG", why: "Only for this test." },
+      ],
+    },
+  ]}
+/>
+
+## Animation (optional)
+
+A long gun uses the **rifle** set: see [3.3 Choosing Mixamo animations](/animation/mixamo-animations/). To hold it with two hands, follow [4.3 Two-hand IK](/equip/two-hand-ik/).
+
+<UnityInspector
+  objectName="SMG"
+  components={[
+    {
+      type: "ProjectileWeapon",
+      fields: [
+        { name: "Weapon Animation ID", to: "1", why: "Nothing changes until your Animator reads it (module 3.4)." },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/2.6/</code>):</strong> A short clip of the spread when you fire at a wall.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="2.6"
+  checks={[
+    "SMG has your new size, and its pooler makes SMGBullet.",
+    "Six hits destroy a close dummy, and a dummy farther than 12 units is not hit.",
+    "After the magazine is empty, the weapon reloads and fires again.",
+    "BasicBlasterWeapon still works as before.",
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The weapon does 10 damage, not the damage on this page.",
+      cause: "The pooler still makes BasicBullet. A copied weapon keeps the old setting.",
+      fix: "On the weapon, set MM Simple Object Pooler, Game Object To Pool to SMGBullet."
+    },
+    {
+      symptom: "Nothing happens when you fire after some shots.",
+      cause: "The magazine of 40 is empty.",
+      fix: "Press fire again, or your Reload key, and wait for the Reload Time."
+    },
+    {
+      symptom: "Shots do not hit anything.",
+      cause: "The shot goes where the barrel points, and the barrel is on the character’s right side.",
+      fix: "Point the barrel at the dummy, not the middle of your body. For mouse aim, see the extras in module 2.3."
+    },
+    {
+      symptom: "Many shots hit but only some do damage.",
+      cause: "The bullet’s Invincibility Duration is longer than Time Between Uses, 0.07.",
+      fix: "Set Invincibility Duration to 0.03 on SMGBullet."
+    },
+    {
+      symptom: "Bullets go up or into the floor.",
+      cause: "The spread number is in the X or Z box.",
+      fix: "Set Spread to (0, 7, 0)."
+    },
+  ]}
+/>
+
+## Your turn
+
+Make a **quiet, careful** SMG: less spread, but slower. First decide which values must change, **without looking back at the steps**.
+
+<details>
+<summary>Compare with one answer</summary>
+
+- **Spread** `(0, 3, 0)`.
+- **Time Between Uses** `0.1`.
+- You can leave the bullet as it is, because 0.03 is still shorter than 0.1.
+
+</details>
+
+<Sources id="2.6" />
+
+<NextModule
+  id="2.7"
+  title="Light Machine Gun (LMG)"
+  href="/weapons/lmg/"
+  summary="A big magazine that slows you down."
+/>

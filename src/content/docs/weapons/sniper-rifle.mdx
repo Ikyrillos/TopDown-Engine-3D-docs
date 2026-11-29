@@ -1,0 +1,219 @@
+---
+title: 2.9 Sniper Rifle
+description: Build a sniper rifle in TopDown Engine with Hitscan Weapon, instant hits, long range, slow fire and a 5 round magazine.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
+import Predict from '../../../components/Predict.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import Sources from '../../../components/Sources.astro';
+import NextModule from '../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="2.9"
+  goal="Make a sniper rifle that destroys the dummy with one instant shot from far away."
+  needs={[
+    { id: "1.4", label: "Target Dummy with Health", href: "/character/dummy/" },
+    { id: "4.1", label: "Hand Socket & Grip Offset", href: "/equip/hand-socket/" },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Field names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+<Words use={["prefab", "hitscan", "magazine", "reload", "barrel", "range", "layerMask"]} />
+
+## The idea
+
+A sniper rifle fires **slowly**, hits **very hard**, and reaches **far**. The shot should feel instant.
+
+| This weapon | |
+| --- | --- |
+| Fires | One instant shot for each click |
+| Damage for each hit | 40 |
+| Shots to destroy the 30 health dummy | 1 |
+| Fastest fire rate | 1 shot every 1.5 seconds |
+| Range | 60 units |
+| Magazine / reload | 5 shots / 3 seconds |
+
+:::note[Where you start]
+You need `TargetDummy` from [module 1.4](/character/dummy/) and a character that can hold a weapon. This gun is made from a new object, not from a copy. The numbers are this guide’s starting values. To compare all the guns, see the [values sheet](/reference/values/#all-guns-side-by-side).
+:::
+
+## Why this gun has no bullet
+
+A very fast bullet moves a long way in one step of the game’s physics. It can jump past a thin target without touching it. So the sniper rifle uses **Hitscan Weapon**: at the moment you fire, the engine checks a straight line and damages the first thing on it. You need **no bullet prefab and no pooler**.
+
+## Part 1: The gun
+
+<Steps>
+
+1. Make an empty GameObject named `SniperRifle` at `(0, 0, 0)`. Make a new one: do not copy the blaster.
+
+2. Add a child **Cube** named `WeaponModel` and **remove its collider**. Change its size and position.
+
+3. Select the top object and add **Hitscan Weapon**.
+
+4. Change the values. Look in the **Use**, **Magazine**, **Hitscan Spawn** and **Hitscan** groups.
+
+5. Save it as `Assets/_Guide/Prefabs/SniperRifle.prefab`. Then delete the copy in the scene.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="WeaponModel (the child cube)"
+  components={[
+    {
+      builtIn: "Transform",
+      fields: [
+        { name: "Position", from: "(0, 0, 0)", to: "(0, 0, 0.6)" },
+        { name: "Scale", from: "(1, 1, 1)", to: "(0.1, 0.12, 1.2)" },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="SniperRifle (the top object)"
+  components={[
+    {
+      type: "HitscanWeapon",
+      fields: [
+        { name: "Trigger Mode", to: "Semi Auto" },
+        { name: "Time Between Uses", to: "1.5", why: "A slow, heavy shot." },
+        { name: "Time Between Uses Release Interruption", to: "Off", why: "A click that comes too early does nothing." },
+        { name: "Magazine Based", to: "On" },
+        { name: "Magazine Size", to: "5" },
+        { name: "Auto Reload", to: "On", why: "When the gun is empty, pressing fire starts the reload." },
+        { name: "Reload Time", to: "3" },
+        { name: "Projectile Spawn Offset", to: "(0, 0, 1.3)", why: "The check line starts here." },
+        { name: "Hitscan Target Layers", to: "Enemies, Obstacles", why: "It starts as Nothing. Then the gun can never hit." },
+        { name: "Hitscan Max Distance", to: "60", why: "The range, in units." },
+        { name: "Min Damage Caused", to: "40" },
+        { name: "Max Damage Caused", to: "40" },
+      ],
+    },
+  ]}
+/>
+
+## Part 2: Test it
+
+You will not see a bullet. Watch the dummy.
+
+<Steps>
+
+1. Select `PlayerCharacter`. In **Character Handle Weapon**, put `SniperRifle` in **Initial Weapon**.
+
+2. Press **Play**. Stand so that the **barrel** points at `TargetDummy`.
+
+3. Click the attack button once.
+
+   <Predict ask="the shot does 40 damage and the dummy has 30 health. What happens?">
+   The dummy is destroyed by one shot.
+   </Predict>
+
+4. Run again from the other side of the room. The shot still arrives at once, up to 60 units.
+
+5. Stop Play mode. Put `BasicSwordWeapon` back in **Initial Weapon**.
+
+</Steps>
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  caption="When the test is done, change it back to BasicSwordWeapon."
+  components={[
+    {
+      type: "CharacterHandleWeapon",
+      fields: [
+        { name: "Initial Weapon", from: "BasicSwordWeapon", to: "SniperRifle", why: "Only for this test." },
+      ],
+    },
+  ]}
+/>
+
+## Animation (optional)
+
+A long gun uses the **rifle** set: see [3.3 Choosing Mixamo animations](/animation/mixamo-animations/). To hold it with two hands, follow [4.3 Two-hand IK](/equip/two-hand-ik/).
+
+<UnityInspector
+  objectName="SniperRifle"
+  components={[
+    {
+      type: "HitscanWeapon",
+      fields: [
+        { name: "Weapon Animation ID", to: "1", why: "Nothing changes until your Animator reads it (module 3.4)." },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/2.9/</code>):</strong> A short clip of one shot destroying a far dummy.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="2.9"
+  checks={[
+    "SniperRifle has Hitscan Weapon, and no Projectile Weapon.",
+    "Hitscan Target Layers includes Enemies and Obstacles.",
+    "One shot destroys the dummy, also from far away.",
+    "After 5 shots the weapon reloads and fires again.",
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The shot never hits.",
+      cause: "Hitscan Target Layers is Nothing, or the dummy’s layer is not ticked.",
+      fix: "Tick Enemies and Obstacles in Hitscan Weapon."
+    },
+    {
+      symptom: "You see no bullet and no flash.",
+      cause: "A hitscan weapon has no flying object. This is normal.",
+      fix: "Check the dummy. Effects can be added later in the weapon’s Feedbacks group."
+    },
+    {
+      symptom: "A shot from very close misses.",
+      cause: "The line starts 1.3 units in front of the weapon. If that point is already inside or past the target, the line cannot hit it.",
+      fix: "Step back a little."
+    },
+    {
+      symptom: "Nothing happens when you fire after some shots.",
+      cause: "The magazine of 5 is empty.",
+      fix: "Press fire again, or your Reload key, and wait 3 seconds."
+    },
+  ]}
+/>
+
+## Your turn
+
+Make a **hunting rifle**: two shots to destroy the dummy, and faster fire. First decide which values must change, **without looking back at the steps**.
+
+<details>
+<summary>Compare with one answer</summary>
+
+- **Min** and **Max Damage Caused** `20`.
+- **Time Between Uses** `0.8`. It is longer than **Damage Caused Invincibility Duration** (`0.2`), so both shots count.
+
+</details>
+
+<Sources id="2.9" />
+
+<NextModule
+  id="2.10"
+  title="Rocket Launcher"
+  href="/weapons/rocket-launcher/"
+  summary="Fire a rocket that explodes."
+/>
