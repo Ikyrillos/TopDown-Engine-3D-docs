@@ -1,0 +1,362 @@
+[
+ {
+  "name": "MM Spring Animator Speed",
+  "what": "Makes the animator speed bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Audio Source Pitch",
+  "what": "Makes the audio source pitch bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Audio Source Volume",
+  "what": "Makes the audio source volume bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Bloom Intensity",
+  "what": "Makes the bloom intensity bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Bloom Intensity HDRP",
+  "what": "Makes the bloom intensity bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Bloom Intensity URP",
+  "what": "Makes the bloom intensity bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Camera Field Of View",
+  "what": "Makes the camera field of view bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Camera Orthographic Size",
+  "what": "Makes the camera orthographic size bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Chromatic Aberration Intensity",
+  "what": "Makes the chromatic aberration intensity bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Chromatic Aberration Intensity HDRP",
+  "what": "Makes the chromatic aberration intensity bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Chromatic Aberration Intensity URP",
+  "what": "Makes the chromatic aberration intensity bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Adjustments Contrast HDRP",
+  "what": "Makes the color adjustments contrast bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Adjustments Contrast URP",
+  "what": "Makes the color adjustments contrast bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Adjustments Hue Shift HDRP",
+  "what": "Makes the color adjustments hue shift bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Adjustments Hue Shift URP",
+  "what": "Makes the color adjustments hue shift bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Adjustments Saturation HDRP",
+  "what": "Makes the color adjustments saturation bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Adjustments Saturation URP",
+  "what": "Makes the color adjustments saturation bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Grading Contrast",
+  "what": "Makes the color grading contrast bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Grading Hue Shift",
+  "what": "Makes the color grading hue shift bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Grading Saturation",
+  "what": "Makes the color grading saturation bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Grading Temperature",
+  "what": "Makes the color grading temperature bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Color Grading Tint",
+  "what": "Makes the color grading tint bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Depth Of Field Focal Length URP",
+  "what": "Makes the depth of field focal length bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Depth Of Field Focus Distance",
+  "what": "Makes the depth of field focus distance bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Depth Of Field Focus Distance HDRP",
+  "what": "Makes the depth of field focus distance bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Image Alpha",
+  "what": "Makes the image alpha bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Image Color",
+  "what": "Makes the image color bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Color feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Image Fill Amount",
+  "what": "Makes the image fill amount bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Lens Distortion Intensity",
+  "what": "Makes the lens distortion intensity bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Lens Distortion Intensity HDRP",
+  "what": "Makes the lens distortion intensity bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Lens Distortion Intensity URP",
+  "what": "Makes the lens distortion intensity bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Light Color",
+  "what": "Makes the light color bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Color feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Light Intensity",
+  "what": "Makes the light intensity bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Light Range",
+  "what": "Makes the light range bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring MMTimeScale",
+  "what": "Makes the mmtimescale bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Motion Blur Intensity HDRP",
+  "what": "Makes the motion blur intensity bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Motion Blur Intensity URP",
+  "what": "Makes the motion blur intensity bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Motion Blur Shutter Angle",
+  "what": "Makes the motion blur shutter angle bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Panini Projection Distance HDRP",
+  "what": "Makes the panini projection distance bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Panini Projection Distance URP",
+  "what": "Makes the panini projection distance bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Position",
+  "what": "Makes the position bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector3 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Rect Transform Position",
+  "what": "Makes the rect transform position bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector3 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Rect Transform Size Delta",
+  "what": "Makes the rect transform size delta bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector2 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Rotation",
+  "what": "Makes the rotation bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector3 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Rotation Around",
+  "what": "Makes the rotation around bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Scale",
+  "what": "Makes the scale bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector3 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Shader Controller",
+  "what": "Makes the shader controller bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Sprite Color",
+  "what": "Makes the sprite color bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Color feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Squash And Stretch",
+  "what": "Makes the squash and stretch bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Alpha",
+  "what": "Makes the tmp alpha bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Character Spacing",
+  "what": "Makes the tmp character spacing bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Dilate",
+  "what": "Makes the tmp dilate bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Font Size",
+  "what": "Makes the tmp font size bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Line Spacing",
+  "what": "Makes the tmp line spacing bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Softness",
+  "what": "Makes the tmp softness bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Text Color",
+  "what": "Makes the tmp text color bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Color feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring TMP Word Spacing",
+  "what": "Makes the tmp word spacing bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Texture Offset",
+  "what": "Makes the texture offset bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector2 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Texture Scale",
+  "what": "Makes the texture scale bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector2 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Center",
+  "what": "Makes the vignette center bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Vector2 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Center HDRP",
+  "what": "Makes the vignette center bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Vector2 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Center URP",
+  "what": "Makes the vignette center bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Vector2 feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Color",
+  "what": "Makes the vignette color bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Color feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Color HDRP",
+  "what": "Makes the vignette color bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Color feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Color URP",
+  "what": "Makes the vignette color bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Color feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Intensity",
+  "what": "Makes the vignette intensity bounce to a new value.",
+  "how": "Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Intensity HDRP",
+  "what": "Makes the vignette intensity bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring Vignette Intensity URP",
+  "what": "Makes the vignette intensity bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring White Balance Temperature HDRP",
+  "what": "Makes the white balance temperature bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring White Balance Temperature URP",
+  "what": "Makes the white balance temperature bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring White Balance Tint HDRP",
+  "what": "Makes the white balance tint bounce to a new value.",
+  "how": "Needs the High Definition Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ },
+ {
+  "name": "MM Spring White Balance Tint URP",
+  "what": "Makes the white balance tint bounce to a new value.",
+  "how": "Needs the Universal Render Pipeline package. Add it, choose its target, and push it with the Spring Float feedback on the same Channel."
+ }
+]

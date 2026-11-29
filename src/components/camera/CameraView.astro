@@ -1,0 +1,100 @@
+---
+// Pictures of the practice yard, drawn from the camera numbers (see lib/camera.ts).
+import { FRAME, renderScene, type CameraSettings } from '../../lib/camera';
+
+export interface Props {
+  views: { title: string; note?: string; settings: CameraSettings }[];
+  caption?: string;
+}
+
+const { views, caption } = Astro.props;
+---
+
+<figure class="tde-cam not-content">
+  <div class:list={['tde-cam-grid', views.length === 1 && 'is-single']}>
+    {views.map((view) => (
+      <div class="tde-cam-view">
+        <svg viewBox={`0 0 ${FRAME.width} ${FRAME.height}`} role="img" aria-label={`${view.title}. ${view.note ?? ''}`}>
+          {/* an svg clips to its viewBox by itself */}
+          <g>
+            <rect class="sky" width={FRAME.width} height={FRAME.height} />
+            {renderScene(view.settings).map((shape) =>
+              shape.kind === 'line' ? (
+                <polyline class="line" points={shape.points} />
+              ) : (
+                <polygon class={`${shape.kind} f${shape.face}`} points={shape.points} />
+              ),
+            )}
+          </g>
+        </svg>
+        <p class="tde-cam-title">{view.title}</p>
+        {view.note && <p class="tde-cam-note">{view.note}</p>}
+      </div>
+    ))}
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  .tde-cam {
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .tde-cam-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .tde-cam-grid.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tde-cam svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.5rem;
+  }
+
+  /* the picture keeps the same colours in both themes, like a screenshot would */
+  .tde-cam .sky { fill: #1b2533; }
+  .tde-cam .floor { fill: #4b5a6d; }
+  .tde-cam .line { fill: none; stroke: #6b7c92; stroke-width: 1; }
+  .tde-cam polygon.player { fill: #4f9cf9; }
+  .tde-cam polygon.player.f1 { fill: #2f74c8; }
+  .tde-cam polygon.player.f2 { fill: #245a9c; }
+  .tde-cam polygon.enemy { fill: #f26d6d; }
+  .tde-cam polygon.enemy.f1 { fill: #c14444; }
+  .tde-cam polygon.enemy.f2 { fill: #993434; }
+  .tde-cam polygon.wall { fill: #c9d3df; }
+  .tde-cam polygon.wall.f1 { fill: #96a3b4; }
+  .tde-cam polygon.wall.f2 { fill: #7c8899; }
+  .tde-cam polygon.crate { fill: #e0a458; }
+  .tde-cam polygon.crate.f1 { fill: #b07b35; }
+  .tde-cam polygon.crate.f2 { fill: #8c6129; }
+
+  .tde-cam-title {
+    margin: 0.35rem 0 0;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .tde-cam-note,
+  .tde-cam figcaption {
+    margin: 0.1rem 0 0;
+    font-size: 0.83rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-cam figcaption {
+    margin-top: 0.6rem;
+  }
+
+  @media (max-width: 34rem) {
+    .tde-cam-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

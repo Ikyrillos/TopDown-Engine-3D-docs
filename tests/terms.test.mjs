@@ -11,11 +11,11 @@ const banned = [...glossary.matchAll(/\*Not: ([^*]+?)\.\*/g)].flatMap((m) => m[1
 assert.ok(banned.length >= 8, 'no banned words found in the glossary');
 
 // Names from Unity or Mixamo that happen to contain a banned word
-const allowed = ['**Cooldown**', '**Skin** `With Skin`', '**Skin** `Without Skin`', "name: 'Skin'", "'With Skin'", "'Without Skin'", "{ name: 'Cooldown'"];
+const allowed = ['MM Cinemachine Priority Brain Listener', 'Cinemachine Brain Controller', 'Cinemachine Brain', '**Cooldown**', '**Skin** `With Skin`', '**Skin** `Without Skin`', "name: 'Skin'", "'With Skin'", "'Without Skin'", "{ name: 'Cooldown'"];
 
 const files = readdirSync(src, { recursive: true })
   .map(String)
-  .filter((f) => (/\.(mdx|md|astro)$/.test(f) || /^data[\\/].*\.ts$/.test(f)) && !f.endsWith('glossary.mdx'));
+  .filter((f) => (/\.(mdx|md|astro)$/.test(f) || /^data[\\/](.*\.ts|feedback.*\.json)$/.test(f)) && !f.endsWith('glossary.mdx'));
 
 const found = [];
 for (const file of files) {

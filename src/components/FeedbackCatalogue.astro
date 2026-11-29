@@ -1,0 +1,51 @@
+---
+// Module 7.1: the most used feedbacks first, then every feedback by menu category.
+import ScriptList from './ScriptList.astro';
+import feedbacks from '../data/feedbackList.json';
+import helpers from '../data/feedbackHelpers.json';
+import springs from '../data/feedbackSprings.json';
+
+export interface Props {
+  /** "common" shows the short table; "all" the folded categories and the helper components. */
+  part: 'common' | 'all';
+}
+
+const common = [
+  'Transform/Squash and Stretch',
+  'Renderer/Flicker',
+  'Time/Freeze Frame',
+  'Camera/Camera Shake',
+  'Audio/MMSoundManager Sound',
+  'GameObject/Instantiate Object',
+  'Particles/Particles Play',
+  'Transform/Scale',
+  'GameObject/Set Active',
+  'UI/TopDown Engine Floating Text',
+  'Camera/Flash',
+  'Events/Unity Events',
+  'Events/MMGameEvent',
+  'Pause/Pause',
+];
+
+const toRow = (f: (typeof feedbacks)[number]) => ({ name: f.name, what: f.what, how: f.how });
+
+const commonRows = common.map((path) => {
+  const found = feedbacks.find((f) => `${f.category}/${f.name}` === path);
+  if (!found) throw new Error(`Unknown feedback "${path}"`);
+  return { ...toRow(found), how: `Menu ${found.category}. ${found.how}` };
+});
+
+const categories = [...new Set(feedbacks.map((f) => f.category))];
+---
+
+{Astro.props.part === 'common' ? (
+  <ScriptList rows={commonRows} />
+) : (
+  <>
+    {categories.map((category) => (
+      <ScriptList title={category} rows={feedbacks.filter((f) => f.category === category).map(toRow)} />
+    ))}
+    <ScriptList title="Listeners and helper components" rows={helpers} />
+    <ScriptList title="Spring components" rows={springs} />
+  </>
+)}

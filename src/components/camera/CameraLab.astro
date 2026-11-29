@@ -1,0 +1,135 @@
+---
+// Move the sliders and see what the camera sees. The same numbers go into Unity.
+import CameraView from './CameraView.astro';
+
+const start = { tilt: 55, turn: 0, distance: 18, fov: 40, orthographic: false, orthoSize: 8 };
+const sliders = [
+  { key: 'tilt', label: 'Tilt (Rotation X)', min: 15, max: 90, step: 1 },
+  { key: 'turn', label: 'Turn (Rotation Y)', min: -90, max: 90, step: 5 },
+  { key: 'distance', label: 'Camera Distance', min: 6, max: 40, step: 1 },
+  { key: 'fov', label: 'Vertical FOV', min: 15, max: 75, step: 1 },
+  { key: 'orthoSize', label: 'Orthographic Size', min: 4, max: 16, step: 0.5 },
+] as const;
+---
+
+<section class="tde-lab not-content" data-tde-lab aria-label="Camera lab">
+  <CameraView views={[{ title: 'What the camera sees', settings: start }]} />
+  <p class="tde-lab-readout" data-readout aria-live="polite"></p>
+  <div class="tde-lab-controls">
+    {sliders.map((s) => (
+      <label>
+        <span>
+          {s.label} <output data-out={s.key}>{start[s.key]}</output>
+        </span>
+        <input type="range" data-key={s.key} min={s.min} max={s.max} step={s.step} value={start[s.key]} />
+      </label>
+    ))}
+    <label class="tde-lab-check">
+      <input type="checkbox" data-key="orthographic" /> Orthographic (no perspective)
+    </label>
+  </div>
+</section>
+
+<script>
+  import { cameraPose, renderScene, visibleSize, type CameraSettings } from '../../lib/camera';
+
+  const NS = 'http://www.w3.org/2000/svg';
+
+  document.querySelectorAll<HTMLElement>('[data-tde-lab]').forEach((lab) => {
+    const group = lab.querySelector('svg g')!;
+    const readout = lab.querySelector<HTMLElement>('[data-readout]')!;
+    const inputs = Array.from(lab.querySelectorAll<HTMLInputElement>('input[data-key]'));
+
+    function draw() {
+      const s: Record<string, number | boolean> = {};
+      for (const input of inputs) {
+        s[input.dataset.key!] = input.type === 'checkbox' ? input.checked : Number(input.value);
+      }
+      const settings = s as unknown as CameraSettings;
+      for (const input of inputs) {
+        const out = lab.querySelector(`[data-out="${input.dataset.key}"]`);
+        if (out) out.textContent = input.value;
+        const unused =
+          (settings.orthographic && (input.dataset.key === 'fov' || input.dataset.key === 'distance')) ||
+          (!settings.orthographic && input.dataset.key === 'orthoSize');
+        if (input.type === 'range') input.disabled = unused;
+      }
+
+      const sky = group.querySelector('.sky')!;
+      group.replaceChildren(
+        sky,
+        ...renderScene(settings).map((shape) => {
+          const el = document.createElementNS(NS, shape.kind === 'line' ? 'polyline' : 'polygon');
+          el.setAttribute('class', shape.kind === 'line' ? 'line' : `${shape.kind} f${shape.face}`);
+          el.setAttribute('points', shape.points);
+          return el;
+        }),
+      );
+
+      const view = visibleSize(settings);
+      const { position, target } = cameraPose(settings);
+      const height = (position[1] - target[1]).toFixed(1);
+      const behind = Math.hypot(position[0] - target[0], position[2] - target[2]).toFixed(1);
+      readout.textContent = settings.orthographic
+        ? `You see ${view.height.toFixed(1)} units from top to bottom, whatever the distance.`
+        : `You see about ${view.height.toFixed(1)} units from top to bottom around your character. The camera is ${height} units above the followed point and ${behind} units back.`;
+    }
+
+    inputs.forEach((input) => input.addEventListener('input', draw));
+    draw();
+  });
+</script>
+
+<style>
+  .tde-lab {
+    margin: 1.25rem 0 1.5rem;
+    padding: 0.9rem;
+    border: 1px solid var(--tde-border);
+    border-radius: 0.75rem;
+    background: var(--tde-card-bg);
+  }
+
+  .tde-lab-readout {
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+    min-height: 2.6em;
+  }
+
+  .tde-lab-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .tde-lab label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .tde-lab input[type='range'] {
+    width: 100%;
+  }
+
+  .tde-lab input:disabled {
+    opacity: 0.35;
+  }
+
+  .tde-lab output {
+    font-family: var(--sl-font-mono);
+    font-weight: 700;
+  }
+
+  .tde-lab .tde-lab-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 34rem) {
+    .tde-lab-controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

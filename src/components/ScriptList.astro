@@ -1,0 +1,107 @@
+---
+// A list of scripts: name, what it is for, how to use it. Stacks on narrow screens.
+import type { ScriptRow } from '../data/scriptRow';
+
+export interface Props {
+  rows: ScriptRow[];
+  /** When given, the list is folded away under this title. */
+  title?: string;
+}
+
+const { rows, title } = Astro.props;
+const Wrap = title ? 'details' : 'div';
+---
+
+<Wrap class="tde-sl not-content">
+  {title && (
+    <summary>
+      {title} <span class="tde-sl-count">({rows.length})</span>
+    </summary>
+  )}
+  <ul>
+    {rows.map((row) => (
+      <li>
+        <span class="tde-sl-name">{row.name}</span>
+        <span class="tde-sl-what">{row.what}</span>
+        <span class="tde-sl-how">
+          <span class="tde-sl-label">Use:</span> {row.how}
+        </span>
+      </li>
+    ))}
+  </ul>
+</Wrap>
+
+<style>
+  .tde-sl {
+    margin: 0.75rem 0;
+    border: 1px solid var(--tde-border);
+    border-radius: 0.65rem;
+    background: var(--tde-card-bg);
+    color: var(--tde-text);
+    font-size: 0.85rem;
+  }
+
+  .tde-sl summary {
+    padding: 0.55rem 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tde-sl[open] summary {
+    border-bottom: 1px solid var(--tde-border);
+  }
+
+  .tde-sl-count {
+    font-weight: 400;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-sl ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tde-sl li {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    gap: 0.1rem 0.75rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .tde-sl li + li {
+    border-top: 1px solid var(--tde-border);
+  }
+
+  .tde-sl-name {
+    grid-row: span 2;
+    font-family: var(--sl-font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .tde-sl-what,
+  .tde-sl-how {
+    overflow-wrap: anywhere;
+  }
+
+  .tde-sl-how {
+    color: var(--tde-text-muted);
+  }
+
+  .tde-sl-label {
+    font-weight: 700;
+  }
+
+  @media (max-width: 34rem) {
+    .tde-sl li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tde-sl-name {
+      grid-row: auto;
+    }
+  }
+</style>

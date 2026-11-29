@@ -1,0 +1,220 @@
+---
+// The camera ideas as drawings: how the parts connect, the camera seen from the side, the screen
+// zones, the confiner box, and the aim look-ahead. Positions come from the same numbers as the text.
+export interface Props {
+  kind: 'rig' | 'side' | 'framing' | 'confiner' | 'aim';
+}
+
+const { kind } = Astro.props;
+const rad = (deg: number) => (deg * Math.PI) / 180;
+
+// side view: 55 degrees and 18 units, drawn at 11 pixels per unit
+const tilt = 55;
+const distance = 18;
+const px = 11;
+const player = { x: 300, floor: 236 };
+const aimAt = { x: player.x, y: player.floor - 1 * px };
+const camera = { x: aimAt.x - distance * Math.cos(rad(tilt)) * px, y: aimAt.y - distance * Math.sin(rad(tilt)) * px };
+const height = (distance * Math.sin(rad(tilt)) + 1).toFixed(0);
+const behind = (distance * Math.cos(rad(tilt))).toFixed(0);
+
+const labels: Record<Props['kind'], string> = {
+  rig: 'Cinemachine cameras describe shots; the Cinemachine Brain on the Main Camera shows the one with the highest priority.',
+  side: 'Seen from the side, the camera sits Camera Distance away from the followed point, tilted down.',
+  framing: 'On screen, the Dead Zone is the area where your character can move without moving the camera.',
+  confiner: 'The confiner box holds the camera itself, so it must be tall enough to contain the camera.',
+  aim: 'With no reticle, the followed point sits a fixed distance from your character, on the side you aim.',
+};
+---
+
+<figure class="tde-camd not-content" aria-label={labels[kind]}>
+  {kind === 'rig' && (
+    <div class="rig">
+      <div class="col">
+        <div class="box">
+          <b>Your character</b>
+          <span>carries <code>CameraTarget</code>, a point the engine creates</span>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="col">
+        <div class="box on">
+          <b>FollowCamera</b>
+          <span>Cinemachine Camera · priority 0</span>
+        </div>
+        <div class="box">
+          <b>ArenaCamera</b>
+          <span>Cinemachine Camera · priority 10 while you stand in its zone</span>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="col">
+        <div class="box director">
+          <b>Main Camera</b>
+          <span>has the Cinemachine Brain, which copies the winning shot and blends between shots</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  {kind === 'side' && (
+    <svg viewBox="0 0 420 270" role="img" aria-label={labels.side}>
+      <line class="floor" x1="20" y1={player.floor} x2="400" y2={player.floor} />
+      <rect class="you" x={player.x - 6} y={player.floor - 2 * px} width="12" height={2 * px} />
+      <line class="ray" x1={camera.x} y1={camera.y} x2={aimAt.x} y2={aimAt.y} />
+      <line class="guide" x1={camera.x} y1={camera.y} x2={camera.x} y2={player.floor} />
+      <line class="guide" x1={camera.x} y1={camera.y} x2={camera.x + 90} y2={camera.y} />
+      <path class="angle" d={`M ${camera.x + 38} ${camera.y} A 38 38 0 0 1 ${camera.x + 38 * Math.cos(rad(tilt))} ${camera.y + 38 * Math.sin(rad(tilt))}`} />
+      <rect class="cam" x={camera.x - 12} y={camera.y - 8} width="24" height="16" rx="3" />
+      <circle class="point" cx={aimAt.x} cy={aimAt.y} r="4" />
+      <text x={camera.x + 46} y={camera.y + 20}>tilt {tilt}°</text>
+      <text x={(camera.x + aimAt.x) / 2 + 14} y={(camera.y + aimAt.y) / 2}>Camera Distance {distance}</text>
+      <text x={camera.x - 6} y={(camera.y + player.floor) / 2} text-anchor="end">≈ {height} up</text>
+      <text x={(camera.x + player.x) / 2} y={player.floor + 18} text-anchor="middle">≈ {behind} units behind</text>
+      <text x={player.x + 14} y={aimAt.y - 24}>followed point</text>
+      <text x={player.x + 14} y={aimAt.y - 8} class="muted">Target Offset Y 1</text>
+    </svg>
+  )}
+
+  {kind === 'framing' && (
+    <svg viewBox="0 0 420 250" role="img" aria-label={labels.framing}>
+      <rect class="screen" x="10" y="10" width="400" height="230" rx="8" />
+      <rect class="limit" x="50" y="33" width="320" height="184" />
+      <rect class="dead" x="170" y="102" width="80" height="46" />
+      <circle class="you" cx="210" cy="125" r="9" />
+      <text x="20" y="28" class="muted">the screen</text>
+      <text x="58" y="52">Hard Limits: you can never leave this box</text>
+      <text x="210" y="96" text-anchor="middle">Dead Zone: camera stays still</text>
+      <text x="210" y="168" text-anchor="middle" class="muted">between the boxes it follows,</text>
+      <text x="210" y="185" text-anchor="middle" class="muted">smoothly, as set by Damping</text>
+    </svg>
+  )}
+
+  {kind === 'confiner' && (
+    <svg viewBox="0 0 420 260" role="img" aria-label={labels.confiner}>
+      <line class="floor" x1="10" y1="225" x2="410" y2="225" />
+      <rect class="good" x="40" y="40" width="250" height="185" />
+      <rect class="bad" x="150" y="193" width="250" height="32" />
+      <rect class="you" x="296" y="203" width="12" height="22" />
+      <rect class="cam" x="168" y="62" width="24" height="16" rx="3" />
+      <rect class="cam ghost" x="168" y="196" width="24" height="16" rx="3" />
+      <line class="ray" x1="180" y1="70" x2="300" y2="212" />
+      <path class="drop" d="M 160 88 L 160 188" />
+      <text x="48" y="32">Good: a tall box that holds the camera</text>
+      <text x="200" y="74">camera</text>
+      <text x="405" y="164" text-anchor="end" class="warn">Bad: a flat box</text>
+      <text x="405" y="180" text-anchor="end" class="warn">over the floor</text>
+      <text x="152" y="140" text-anchor="end" class="warn">pulled down</text>
+      <text x="302" y="246" text-anchor="middle">you</text>
+    </svg>
+  )}
+
+  {kind === 'aim' && (
+    <svg viewBox="0 0 420 220" role="img" aria-label={labels.aim}>
+      <line class="ray" x1="70" y1="150" x2="370" y2="60" />
+      <circle class="you" cx="70" cy="150" r="11" />
+      <circle class="point" cx="160" cy="123" r="7" />
+      <circle class="aimdot" cx="370" cy="60" r="9" />
+      <text x="70" y="178" text-anchor="middle">you</text>
+      <text x="170" y="145">camera follows this point</text>
+      <text x="170" y="162" class="muted">Offset 0.3 × Max Distance 6 ≈ 1.8 units</text>
+      <text x="370" y="40" text-anchor="middle">your aim</text>
+      <text x="370" y="92" text-anchor="middle" class="muted">only the</text>
+      <text x="370" y="108" text-anchor="middle" class="muted">direction counts</text>
+    </svg>
+  )}
+  <figcaption>{labels[kind]}</figcaption>
+</figure>
+
+<style>
+  .tde-camd {
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .tde-camd svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 34rem;
+    border: 1px solid var(--tde-border);
+    border-radius: 0.6rem;
+    background: var(--tde-card-bg);
+  }
+
+  .tde-camd text {
+    fill: var(--tde-text);
+    font-family: var(--sl-font);
+    font-size: 13px;
+  }
+
+  .tde-camd text.muted { fill: var(--tde-text-muted); }
+  .tde-camd text.warn { fill: var(--tde-red-text); }
+
+  .floor { stroke: var(--tde-border-strong); stroke-width: 3; }
+  .you { fill: var(--tde-blue-text); }
+  .cam { fill: var(--tde-amber-text); }
+  .cam.ghost { opacity: 0.4; }
+  .point { fill: var(--tde-green-text); }
+  .aimdot { fill: none; stroke: var(--tde-red-text); stroke-width: 3; }
+  .ray { stroke: var(--tde-amber-text); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  .guide { stroke: var(--tde-text-muted); stroke-width: 1; stroke-dasharray: 2 4; }
+  .angle { stroke: var(--tde-text); stroke-width: 1.5; fill: none; }
+  .screen { fill: var(--tde-card-bg-alt); stroke: var(--tde-border-strong); }
+  .limit { fill: none; stroke: var(--tde-red-text); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .dead { fill: var(--tde-green-bg); stroke: var(--tde-green-border); stroke-width: 1.5; }
+  .good { fill: var(--tde-green-bg); stroke: var(--tde-green-border); stroke-width: 1.5; }
+  .bad { fill: var(--tde-red-bg); stroke: var(--tde-red-border); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .drop { stroke: var(--tde-red-text); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
+
+  .rig {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .rig .col {
+    display: flex;
+    flex: 1 1 10rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .rig .box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.55rem;
+    background: var(--tde-card-bg);
+    font-size: 0.85rem;
+  }
+
+  .rig .box.on { border-color: var(--tde-green-border); background: var(--tde-green-bg); }
+  .rig .box.director { border-color: var(--tde-blue-border); background: var(--tde-blue-bg); }
+  .rig .box span { color: var(--tde-text-muted); }
+  .rig .arrow { font-size: 1.3rem; font-weight: 700; }
+
+  .tde-camd figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--tde-text-muted);
+  }
+
+  @media (max-width: 34rem) {
+    .rig {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .rig .arrow {
+      text-align: center;
+      transform: rotate(90deg);
+    }
+
+    .rig .col {
+      flex-basis: auto;
+    }
+  }
+</style>

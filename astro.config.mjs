@@ -97,6 +97,22 @@ export default defineConfig({
           ],
         },
         {
+          label: '7 · Feel, Saving & Skills',
+          items: [
+            { label: '7.1 Feedbacks (Feel)', slug: 'systems/feedbacks' },
+            { label: '7.2 Save & Load', slug: 'systems/save-and-load' },
+            { label: '7.3 Build Your Own Skill', slug: 'systems/custom-skill' },
+          ],
+        },
+        {
+          label: '8 · Camera & Cinemachine',
+          items: [
+            { label: '8.1 Camera Concepts & Follow', slug: 'camera/concepts-and-follow' },
+            { label: '8.2 Framing & Feel', slug: 'camera/framing-and-feel' },
+            { label: '8.3 Zones, Confiner & Turned Camera', slug: 'camera/zones-and-isometric' },
+          ],
+        },
+        {
           label: 'Reference',
           items: [
             { label: 'Glossary', slug: 'reference/glossary' },

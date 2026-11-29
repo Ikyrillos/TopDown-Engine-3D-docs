@@ -1,0 +1,1244 @@
+[
+ {
+  "category": "Animation",
+  "name": "Animation Crossfade",
+  "what": "Blends an Animator smoothly into a state you name.",
+  "how": "Set Bound Animator."
+ },
+ {
+  "category": "Animation",
+  "name": "Animation Parameter",
+  "what": "Sets a bool, number or trigger on an Animator.",
+  "how": "Set Bound Animator."
+ },
+ {
+  "category": "Animation",
+  "name": "Animator Play State",
+  "what": "Starts a named Animator state.",
+  "how": "Set Bound Animator."
+ },
+ {
+  "category": "Animation",
+  "name": "Animator Speed",
+  "what": "Makes an Animator play faster or slower for a while.",
+  "how": "Set Bound Animator."
+ },
+ {
+  "category": "Animation",
+  "name": "Sprite Sheet Animation",
+  "what": "Shows a list of sprites one after another.",
+  "how": "Set the sprite renderer or image, and the list of sprites."
+ },
+ {
+  "category": "Audio",
+  "name": "Audio Filter Distortion",
+  "what": "Changes how distorted the sound is.",
+  "how": "Needs MM Audio Filter Distortion Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "Audio Filter Echo",
+  "what": "Changes how strong an echo is.",
+  "how": "Needs MM Audio Filter Echo Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "Audio Filter High Pass",
+  "what": "Cuts away low sounds.",
+  "how": "Needs MM Audio Filter High Pass Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "Audio Filter Low Pass",
+  "what": "Cuts away high sounds, for a muffled effect.",
+  "how": "Needs MM Audio Filter Low Pass Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "Audio Filter Reverb",
+  "what": "Changes how much a sound rings, as in a big room.",
+  "how": "Needs MM Audio Filter Reverb Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "AudioMixer Snapshot Transition",
+  "what": "Moves the sound mixer to a saved setup.",
+  "how": "Set Target Snapshot, Original Snapshot."
+ },
+ {
+  "category": "Audio",
+  "name": "AudioSource",
+  "what": "Plays or stops an Audio Source you already have.",
+  "how": "Set Target Audio Source."
+ },
+ {
+  "category": "Audio",
+  "name": "AudioSource Pitch",
+  "what": "Makes a sound higher or lower over time.",
+  "how": "Needs MM Audio Source Pitch Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "AudioSource Stereo Pan",
+  "what": "Moves a sound between left and right.",
+  "how": "Needs MM Audio Source Stereo Pan Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "AudioSource Volume",
+  "what": "Makes a sound louder or quieter over time.",
+  "how": "Needs MM Audio Source Volume Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Audio",
+  "name": "MMPlaylist",
+  "what": "Controls a music playlist: play, pause, next.",
+  "how": "Needs an MM Playlist in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager All Sounds Control",
+  "what": "Pauses, resumes or stops every sound.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager Save and Load",
+  "what": "Saves, loads or resets the sound settings.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager Sound",
+  "what": "Plays a sound through the Sound Manager.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager Sound Control",
+  "what": "Pauses or stops one sound you gave an ID.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager Sound Fade",
+  "what": "Fades one sound in or out.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager Track Control",
+  "what": "Controls a whole track, such as all music.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager Track Fade",
+  "what": "Fades a whole track.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "MMSoundManager Track Pitch Fade",
+  "what": "Slides the pitch of a whole track.",
+  "how": "Needs MM Sound Manager in the scene."
+ },
+ {
+  "category": "Audio",
+  "name": "Sound",
+  "what": "Plays a sound clip.",
+  "how": "Put a sound file in the clip slot."
+ },
+ {
+  "category": "Camera",
+  "name": "Camera Shake",
+  "what": "Shakes the camera.",
+  "how": "Needs MM Camera Shaker on the camera, on the same Channel (Part 3)."
+ },
+ {
+  "category": "Camera",
+  "name": "Camera Zoom",
+  "what": "Zooms the camera in or out for a while.",
+  "how": "Needs MM Camera Zoom on the camera, on the same Channel."
+ },
+ {
+  "category": "Camera",
+  "name": "Cinemachine Dutch",
+  "what": "Tilts a Cinemachine camera sideways.",
+  "how": "Appears after you install the Cinemachine package. Nothing else needed in the scene."
+ },
+ {
+  "category": "Camera",
+  "name": "Cinemachine Impulse",
+  "what": "Sends a Cinemachine shake signal.",
+  "how": "Appears after you install the Cinemachine package. Needs a Cinemachine Impulse Listener on the camera."
+ },
+ {
+  "category": "Camera",
+  "name": "Cinemachine Impulse Clear",
+  "what": "Stops all Cinemachine shake signals.",
+  "how": "Appears after you install the Cinemachine package. Nothing to set."
+ },
+ {
+  "category": "Camera",
+  "name": "Cinemachine Impulse Source",
+  "what": "Fires a shake from an Impulse Source you set.",
+  "how": "Appears after you install the Cinemachine package. Set Impulse Source."
+ },
+ {
+  "category": "Camera",
+  "name": "Cinemachine Transition",
+  "what": "Switches between Cinemachine cameras.",
+  "how": "Appears after you install the Cinemachine package. Needs MM Cinemachine Priority Listener on your cameras and MM Cinemachine Priority Brain Listener on the main camera."
+ },
+ {
+  "category": "Camera",
+  "name": "Clipping Planes",
+  "what": "Changes how near and far the camera can see.",
+  "how": "Needs MM Camera Clipping Planes Shaker on the camera."
+ },
+ {
+  "category": "Camera",
+  "name": "Fade",
+  "what": "Fades the screen out or in.",
+  "how": "Needs the Unity UI package (most projects have it). Needs a UI object with an MM Fader component."
+ },
+ {
+  "category": "Camera",
+  "name": "Field of View",
+  "what": "Widens or narrows the camera view.",
+  "how": "Needs MM Camera Field Of View Shaker on the camera."
+ },
+ {
+  "category": "Camera",
+  "name": "Flash",
+  "what": "Flashes a colour over the screen.",
+  "how": "Needs the Unity UI package (most projects have it). Needs a full-screen UI Image with the MM Flash component."
+ },
+ {
+  "category": "Camera",
+  "name": "Orthographic Size",
+  "what": "Zooms a flat (orthographic) camera.",
+  "how": "Needs MM Camera Orthographic Size Shaker on the camera."
+ },
+ {
+  "category": "Debug",
+  "name": "Break",
+  "what": "Pauses the Unity Editor, to inspect a moment.",
+  "how": "Nothing else needed in the scene."
+ },
+ {
+  "category": "Debug",
+  "name": "Comment",
+  "what": "Does nothing; a place to write a note in the list.",
+  "how": "Nothing else needed in the scene."
+ },
+ {
+  "category": "Debug",
+  "name": "Log",
+  "what": "Writes a message in the Console.",
+  "how": "Nothing else needed in the scene."
+ },
+ {
+  "category": "Events",
+  "name": "MMGameEvent",
+  "what": "Sends a named message, such as Save.",
+  "how": "Type the name in MM Game Event Name."
+ },
+ {
+  "category": "Events",
+  "name": "Random Unity Events",
+  "what": "Runs one event picked at random from a list.",
+  "how": "Add events to the list, with a weight for each."
+ },
+ {
+  "category": "Events",
+  "name": "TopDown Engine Events",
+  "what": "Sends one of the engine’s level events.",
+  "how": "Choose which event to send."
+ },
+ {
+  "category": "Events",
+  "name": "Unity Events",
+  "what": "Calls any method you choose in the Inspector.",
+  "how": "Add the methods to call."
+ },
+ {
+  "category": "Feedbacks",
+  "name": "Feedbacks Player",
+  "what": "Plays another feedback list.",
+  "how": "Set a target MMF Player, or add MM Feedbacks Shaker to players on the same Channel."
+ },
+ {
+  "category": "Feedbacks",
+  "name": "MMF Player Chain",
+  "what": "Plays several players one after another.",
+  "how": "Add the players to the list, in order."
+ },
+ {
+  "category": "Feedbacks",
+  "name": "MMF Player Control",
+  "what": "Plays, stops or controls other players.",
+  "how": "Add the players to control and choose the action."
+ },
+ {
+  "category": "Feedbacks",
+  "name": "MMF Reference Holder",
+  "what": "Holds a target that other lines can reuse; plays nothing.",
+  "how": "Set the target that other lines should reuse."
+ },
+ {
+  "category": "GameObject",
+  "name": "Broadcast",
+  "what": "Sends a number to listeners of the engine’s radio system.",
+  "how": "Choose the Channel your radio receivers use."
+ },
+ {
+  "category": "GameObject",
+  "name": "Collider",
+  "what": "Switches a collider on or off, or makes it a trigger.",
+  "how": "Set Target Collider."
+ },
+ {
+  "category": "GameObject",
+  "name": "Collider2D",
+  "what": "The same for a 2D collider.",
+  "how": "Appears after you install Unity’s 2D physics. Set Target Collider 2 D."
+ },
+ {
+  "category": "GameObject",
+  "name": "Destroy",
+  "what": "Destroys or switches off an object.",
+  "how": "Set Target Game Object."
+ },
+ {
+  "category": "GameObject",
+  "name": "Enable Behaviour",
+  "what": "Switches one component on or off.",
+  "how": "Set Target Behaviour."
+ },
+ {
+  "category": "GameObject",
+  "name": "FloatController",
+  "what": "Starts a one-time change on a Float Controller.",
+  "how": "Set Target Float Controller."
+ },
+ {
+  "category": "GameObject",
+  "name": "Instantiate Object",
+  "what": "Creates a copy of a prefab at this spot.",
+  "how": "Set Game Object To Instantiate."
+ },
+ {
+  "category": "GameObject",
+  "name": "Layer",
+  "what": "Moves an object to another layer.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Game Object."
+ },
+ {
+  "category": "GameObject",
+  "name": "MMRadioSignal",
+  "what": "Starts a radio signal that others follow.",
+  "how": "Set Target Signal."
+ },
+ {
+  "category": "GameObject",
+  "name": "Property",
+  "what": "Changes almost any value on any object.",
+  "how": "Set Target."
+ },
+ {
+  "category": "GameObject",
+  "name": "Set Active",
+  "what": "Switches an object on or off.",
+  "how": "Set Target Game Object."
+ },
+ {
+  "category": "Haptics",
+  "name": "Haptic Clip",
+  "what": "Plays a saved vibration file.",
+  "how": "Appears after you install Nice Vibrations. Set Clip."
+ },
+ {
+  "category": "Haptics",
+  "name": "Haptic Continuous",
+  "what": "Vibrates for a set time.",
+  "how": "Appears after you install Nice Vibrations. Nothing else needed in the scene."
+ },
+ {
+  "category": "Haptics",
+  "name": "Haptic Control",
+  "what": "Stops or switches vibration for the whole game.",
+  "how": "Appears after you install Nice Vibrations. Nothing else needed in the scene."
+ },
+ {
+  "category": "Haptics",
+  "name": "Haptic Emphasis",
+  "what": "One short, sharp vibration.",
+  "how": "Appears after you install Nice Vibrations. Nothing else needed in the scene."
+ },
+ {
+  "category": "Haptics",
+  "name": "Haptic Preset",
+  "what": "A ready-made vibration pattern.",
+  "how": "Appears after you install Nice Vibrations. Nothing else needed in the scene."
+ },
+ {
+  "category": "Haptics",
+  "name": "Haptics DEPRECATED!",
+  "what": "Old feedback kept for older projects.",
+  "how": "Do not use it. Pick one of the other haptic feedbacks."
+ },
+ {
+  "category": "Lights",
+  "name": "Light",
+  "what": "Changes a light’s colour and strength.",
+  "how": "Set Bound Light."
+ },
+ {
+  "category": "Lights",
+  "name": "Light2D_URP",
+  "what": "Changes a 2D light.",
+  "how": "Appears after you install the Universal Render Pipeline package. Set Bound Light."
+ },
+ {
+  "category": "Loop",
+  "name": "Looper",
+  "what": "Jumps back up the list to repeat lines.",
+  "how": "Put it below the lines to repeat."
+ },
+ {
+  "category": "Loop",
+  "name": "Looper Start",
+  "what": "Marks where a repeat starts.",
+  "how": "Put it above the lines to repeat."
+ },
+ {
+  "category": "Particles",
+  "name": "Particles Instantiation",
+  "what": "Creates a particle effect at a spot.",
+  "how": "Set Particles Prefab."
+ },
+ {
+  "category": "Particles",
+  "name": "Particles Play",
+  "what": "Plays a particle effect already in the scene.",
+  "how": "Set Bound Particle System."
+ },
+ {
+  "category": "Particles",
+  "name": "VisualEffect",
+  "what": "Starts or stops a Visual Effect Graph effect.",
+  "how": "Appears after you install the Visual Effect Graph package. Nothing else needed in the scene."
+ },
+ {
+  "category": "Particles",
+  "name": "VisualEffectSetProperty",
+  "what": "Sets a value on a Visual Effect Graph effect.",
+  "how": "Appears after you install the Visual Effect Graph package. Nothing else needed in the scene."
+ },
+ {
+  "category": "Pause",
+  "name": "Holding Pause",
+  "what": "Waits for the lines above to finish, then waits more.",
+  "how": "Put it below the lines to wait for."
+ },
+ {
+  "category": "Pause",
+  "name": "Pause",
+  "what": "Waits before the lines below run.",
+  "how": "Put it above the lines that should wait."
+ },
+ {
+  "category": "Physics",
+  "name": "Explosion Force",
+  "what": "Pushes Rigidbodies away from a point.",
+  "how": "Set Target Rigidbody, Extra Target Rigidbodies."
+ },
+ {
+  "category": "Physics",
+  "name": "Explosion Force 2D",
+  "what": "The same in 2D.",
+  "how": "Appears after you install Unity’s 2D physics. Set Target Rigidbody 2 D, Extra Target Rigidbodies 2 D."
+ },
+ {
+  "category": "Physics",
+  "name": "Gravity",
+  "what": "Changes gravity for the whole game.",
+  "how": "Nothing else needed in the scene."
+ },
+ {
+  "category": "Physics",
+  "name": "Rigidbody",
+  "what": "Pushes or spins a Rigidbody.",
+  "how": "Set Target Rigidbody."
+ },
+ {
+  "category": "Physics",
+  "name": "Rigidbody2D",
+  "what": "The same in 2D.",
+  "how": "Appears after you install Unity’s 2D physics. Set Target Rigidbody 2 D."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Bloom",
+  "what": "Makes bright areas glow.",
+  "how": "Appears after you install the Post Processing package. Needs MM Bloom Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Bloom HDRP",
+  "what": "Makes bright areas glow.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Bloom Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Bloom URP",
+  "what": "Makes bright areas glow.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Bloom Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Channel Mixer HDRP",
+  "what": "Remixes the red, green and blue of the picture.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Channel Mixer Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Channel Mixer URP",
+  "what": "Remixes the red, green and blue of the picture.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Channel Mixer Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Chromatic Aberration",
+  "what": "Adds colour fringes at the edges.",
+  "how": "Appears after you install the Post Processing package. Needs MM Chromatic Aberration Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Chromatic Aberration HDRP",
+  "what": "Adds colour fringes at the edges.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Chromatic Aberration Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Chromatic Aberration URP",
+  "what": "Adds colour fringes at the edges.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Chromatic Aberration Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Color Adjustments HDRP",
+  "what": "Changes brightness, colour and contrast.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Color Adjustments Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Color Adjustments URP",
+  "what": "Changes brightness, colour and contrast.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Color Adjustments Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Color Grading",
+  "what": "Changes brightness, colour and contrast.",
+  "how": "Appears after you install the Post Processing package. Needs MM Color Grading Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Depth Of Field",
+  "what": "Blurs what is out of focus.",
+  "how": "Appears after you install the Post Processing package. Needs MM Depth Of Field Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Depth Of Field URP",
+  "what": "Blurs what is out of focus.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Depth Of Field Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Depth of Field HDRP",
+  "what": "Blurs what is out of focus.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Depth Of Field Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Exposure HDRP",
+  "what": "Makes the picture brighter or darker.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Exposure Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Film Grain HDRP",
+  "what": "Adds film noise.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Film Grain Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Film Grain URP",
+  "what": "Adds film noise.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Film Grain Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Global PP Volume Auto Blend",
+  "what": "Fades a whole post-processing volume in or out.",
+  "how": "Appears after you install the Post Processing package. Needs MM Global Post Processing Volume Auto Blend on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Global PP Volume Auto Blend URP",
+  "what": "Fades a whole post-processing volume in or out.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Global Post Processing Volume Auto Blend URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Lens Distortion",
+  "what": "Bends the picture like a lens.",
+  "how": "Appears after you install the Post Processing package. Needs MM Lens Distortion Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Lens Distortion HDRP",
+  "what": "Bends the picture like a lens.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Lens Distortion Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Lens Distortion URP",
+  "what": "Bends the picture like a lens.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Lens Distortion Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Motion Blur HDRP",
+  "what": "Blurs fast movement.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Motion Blur Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Motion Blur URP",
+  "what": "Blurs fast movement.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Motion Blur Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "PPMovingFilter",
+  "what": "Slides a post-processing filter into or out of view.",
+  "how": "Needs MM Post Processing Moving Filter on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Panini Projection HDRP",
+  "what": "Reduces stretching at the sides of a wide view.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Panini Projection Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Panini Projection URP",
+  "what": "Reduces stretching at the sides of a wide view.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Panini Projection Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Vignette",
+  "what": "Darkens the corners.",
+  "how": "Appears after you install the Post Processing package. Needs MM Vignette Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Vignette HDRP",
+  "what": "Darkens the corners.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM Vignette Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "Vignette URP",
+  "what": "Darkens the corners.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM Vignette Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "White Balance HDRP",
+  "what": "Makes colours warmer or colder.",
+  "how": "Appears after you install the High Definition Render Pipeline package. Needs MM White Balance Shaker HDRP on the object to change, on the same Channel."
+ },
+ {
+  "category": "PostProcess",
+  "name": "White Balance URP",
+  "what": "Makes colours warmer or colder.",
+  "how": "Appears after you install the Universal Render Pipeline package. Needs MM White Balance Shaker URP on the object to change, on the same Channel."
+ },
+ {
+  "category": "Renderer",
+  "name": "Flicker",
+  "what": "Blinks an object’s colour.",
+  "how": "Set Bound Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "Fog",
+  "what": "Changes the scene’s fog.",
+  "how": "Turn fog on in the Lighting settings first."
+ },
+ {
+  "category": "Renderer",
+  "name": "Line Renderer",
+  "what": "Changes a line’s width and colour.",
+  "how": "Set Target Line Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "MMBlink",
+  "what": "Starts blinking on an MM Blink object.",
+  "how": "Set Target Blink."
+ },
+ {
+  "category": "Renderer",
+  "name": "Material",
+  "what": "Swaps the material each time it plays.",
+  "how": "Set Target Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "Material Set Property",
+  "what": "Sets one value on a material.",
+  "how": "Set Target Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "Shader Global",
+  "what": "Sets a shader value for the whole game.",
+  "how": "Type the shader property name and the value."
+ },
+ {
+  "category": "Renderer",
+  "name": "ShaderController",
+  "what": "Starts a one-time change on a Shader Controller.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Shader Controller."
+ },
+ {
+  "category": "Renderer",
+  "name": "Skybox",
+  "what": "Replaces the sky.",
+  "how": "Choose the sky materials."
+ },
+ {
+  "category": "Renderer",
+  "name": "Sprite",
+  "what": "Swaps a sprite.",
+  "how": "Set Bound Sprite Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "SpriteRenderer",
+  "what": "Changes a sprite’s colour or flips it.",
+  "how": "Set Bound Sprite Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "SpriteRenderer Alpha",
+  "what": "Fades a sprite.",
+  "how": "Set Bound Sprite Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "Texture Offset",
+  "what": "Slides a texture.",
+  "how": "Set Target Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "Texture Scale",
+  "what": "Stretches a texture.",
+  "how": "Set Target Renderer."
+ },
+ {
+  "category": "Renderer",
+  "name": "Trail Renderer",
+  "what": "Changes a trail’s length, width and colour.",
+  "how": "Set Target Trail Renderer."
+ },
+ {
+  "category": "Scene",
+  "name": "Load Scene",
+  "what": "Loads another scene.",
+  "how": "Set Destination Scene Name."
+ },
+ {
+  "category": "Scene",
+  "name": "Unload Scene",
+  "what": "Removes a loaded scene.",
+  "how": "Type the scene name or number."
+ },
+ {
+  "category": "Springs",
+  "name": "Spring Color",
+  "what": "Pushes a colour spring, so a colour bounces to a value.",
+  "how": "Needs a spring component on the thing to move, such as MM Spring Light Color or MM Spring Sprite Color (see Spring components)."
+ },
+ {
+  "category": "Springs",
+  "name": "Spring Float",
+  "what": "Pushes a number spring.",
+  "how": "Needs a spring component on the thing to move, such as MM Spring Light Intensity or MM Spring Camera Field Of View (see Spring components)."
+ },
+ {
+  "category": "Springs",
+  "name": "Spring Vector2",
+  "what": "Pushes a two-number spring.",
+  "how": "Needs a spring component on the thing to move, such as MM Spring Texture Offset or MM Spring Rect Transform Size Delta (see Spring components)."
+ },
+ {
+  "category": "Springs",
+  "name": "Spring Vector3",
+  "what": "Pushes a three-number spring.",
+  "how": "Needs a spring component on the thing to move, such as MM Spring Position or MM Spring Scale (see Spring components)."
+ },
+ {
+  "category": "Springs",
+  "name": "Spring Vector4",
+  "what": "Pushes a four-number spring.",
+  "how": "The engine has no ready-made component for this one. It is for your own code."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Alpha",
+  "what": "Fades text.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Character Spacing",
+  "what": "Changes the space between letters.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Color",
+  "what": "Changes text colour.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Count To",
+  "what": "Counts a number up or down in the text.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Count To Long",
+  "what": "The same for very large numbers.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Dilate",
+  "what": "Makes letters thicker or thinner.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Font Size",
+  "what": "Changes text size.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Line Spacing",
+  "what": "Changes the space between lines.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Outline Color",
+  "what": "Changes the outline colour.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Outline Width",
+  "what": "Changes the outline thickness.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Paragraph Spacing",
+  "what": "Changes the space between paragraphs.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Softness",
+  "what": "Makes letter edges softer.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Text",
+  "what": "Replaces the words.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Text Reveal",
+  "what": "Shows letters, words or lines one by one.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "TextMesh Pro",
+  "name": "TMP Word Spacing",
+  "what": "Changes the space between words.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target TMP Text."
+ },
+ {
+  "category": "Time",
+  "name": "Freeze Frame",
+  "what": "Stops time for a moment.",
+  "how": "Needs MM Time Manager in the scene (module 0.1 adds it)."
+ },
+ {
+  "category": "Time",
+  "name": "Timescale Modifier",
+  "what": "Slows down or speeds up time.",
+  "how": "Needs MM Time Manager in the scene (module 0.1 adds it)."
+ },
+ {
+  "category": "Transform",
+  "name": "Destination",
+  "what": "Moves, turns and sizes an object to match another.",
+  "how": "Set Target Transform, Destination."
+ },
+ {
+  "category": "Transform",
+  "name": "LookAt",
+  "what": "Turns an object to look at a target.",
+  "how": "Set the object to turn, or send to MM Look At Shaker."
+ },
+ {
+  "category": "Transform",
+  "name": "Position",
+  "what": "Moves an object along a path.",
+  "how": "Set Animate Position Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Position Shake",
+  "what": "Shakes an object’s position.",
+  "how": "Needs MM Position Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Transform",
+  "name": "Position Spring",
+  "what": "Moves an object with a bouncy spring.",
+  "how": "Set Animate Position Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Rotate Position Around",
+  "what": "Moves an object in a circle around a point.",
+  "how": "Set Animate Rotation Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Rotation",
+  "what": "Turns an object.",
+  "how": "Set Animate Rotation Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Rotation Shake",
+  "what": "Shakes an object’s rotation.",
+  "how": "Needs MM Rotation Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Transform",
+  "name": "Rotation Spring",
+  "what": "Turns an object with a bouncy spring.",
+  "how": "Set Animate Rotation Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Scale",
+  "what": "Grows or shrinks an object.",
+  "how": "Set Animate Scale Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Scale Shake",
+  "what": "Shakes an object’s size.",
+  "how": "Needs MM Scale Shaker on the object to change, on the same Channel."
+ },
+ {
+  "category": "Transform",
+  "name": "Scale Spring",
+  "what": "Resizes an object with a bouncy spring.",
+  "how": "Set Animate Scale Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Set Parent",
+  "what": "Moves an object under another parent.",
+  "how": "Set Object To Parent."
+ },
+ {
+  "category": "Transform",
+  "name": "Squash and Stretch",
+  "what": "Squashes one side while the others grow, like rubber.",
+  "how": "Set Squash And Stretch Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Squash and Stretch Spring",
+  "what": "The same, with a bouncy spring.",
+  "how": "Set Animate Scale Target."
+ },
+ {
+  "category": "Transform",
+  "name": "Wiggle",
+  "what": "Starts a wiggle on an object with MM Wiggle.",
+  "how": "Set Target Wiggle."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Background Color",
+  "what": "Changes the background colour of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Border Color",
+  "what": "Changes the border colour of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Border Radius",
+  "what": "Changes the rounded corners of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Border Width",
+  "what": "Changes the border thickness of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Class",
+  "what": "Changes the style class of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Font Size",
+  "what": "Changes the text size of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Image Tint",
+  "what": "Changes the image colour of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Opacity",
+  "what": "Changes the transparency of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Rotate",
+  "what": "Changes the rotation of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Scale",
+  "what": "Changes the size on screen of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Size",
+  "what": "Changes the width and height of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Stylesheet",
+  "what": "Changes the style sheet of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Text",
+  "what": "Changes the words of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Text Color",
+  "what": "Changes the text colour of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Transform Origin",
+  "what": "Changes the centre point for turning and sizing of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Translate",
+  "what": "Changes the position of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI Toolkit",
+  "name": "UITK Visible",
+  "what": "Changes the visibility of a UI Toolkit element.",
+  "how": "Set the UI Document and the element’s name."
+ },
+ {
+  "category": "UI",
+  "name": "CanvasGroup",
+  "what": "Fades a whole group of UI.",
+  "how": "Set Target Canvas Group."
+ },
+ {
+  "category": "UI",
+  "name": "CanvasGroup BlocksRaycasts",
+  "what": "Lets clicks pass through a UI group, or not.",
+  "how": "Set Target Canvas Group."
+ },
+ {
+  "category": "UI",
+  "name": "Cursor",
+  "what": "Changes, shows or locks the mouse pointer.",
+  "how": "Nothing else needed in the scene."
+ },
+ {
+  "category": "UI",
+  "name": "Floating Text",
+  "what": "Pops up a short text, such as a number.",
+  "how": "Needs an MM Floating Text Spawner in the scene, on the same Channel."
+ },
+ {
+  "category": "UI",
+  "name": "Graphic",
+  "what": "Changes the colour of a UI graphic.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Graphic."
+ },
+ {
+  "category": "UI",
+  "name": "Graphic CrossFade",
+  "what": "Cross-fades a UI graphic.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Graphic."
+ },
+ {
+  "category": "UI",
+  "name": "Image",
+  "what": "Changes a UI image’s colour.",
+  "how": "Needs the Unity UI package (most projects have it). Set Bound Image."
+ },
+ {
+  "category": "UI",
+  "name": "Image Alpha",
+  "what": "Fades a UI image.",
+  "how": "Needs the Unity UI package (most projects have it). Set Bound Image."
+ },
+ {
+  "category": "UI",
+  "name": "Image Fill",
+  "what": "Fills or empties a UI image, such as a bar.",
+  "how": "Needs the Unity UI package (most projects have it). Set Bound Image."
+ },
+ {
+  "category": "UI",
+  "name": "Image Material",
+  "what": "Swaps a UI image’s material.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Image."
+ },
+ {
+  "category": "UI",
+  "name": "Image RaycastTarget",
+  "what": "Lets a UI image catch clicks, or not.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Image."
+ },
+ {
+  "category": "UI",
+  "name": "Image Sprite",
+  "what": "Swaps a UI image’s picture.",
+  "how": "Needs the Unity UI package (most projects have it). Set Bound Image."
+ },
+ {
+  "category": "UI",
+  "name": "Image Texture Offset",
+  "what": "Slides the texture of a UI image.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Image."
+ },
+ {
+  "category": "UI",
+  "name": "Image Texture Scale",
+  "what": "Stretches the texture of a UI image.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Image."
+ },
+ {
+  "category": "UI",
+  "name": "RectTransform Anchor",
+  "what": "Moves a UI element’s anchors.",
+  "how": "Set Target Rect Transform."
+ },
+ {
+  "category": "UI",
+  "name": "RectTransform Offset",
+  "what": "Moves a UI element’s edges.",
+  "how": "Set Target Rect Transform."
+ },
+ {
+  "category": "UI",
+  "name": "RectTransform Pivot",
+  "what": "Moves a UI element’s pivot point.",
+  "how": "Set Target Rect Transform."
+ },
+ {
+  "category": "UI",
+  "name": "RectTransformSizeDelta",
+  "what": "Resizes a UI element.",
+  "how": "Set Target Rect Transform."
+ },
+ {
+  "category": "UI",
+  "name": "Text",
+  "what": "Replaces the words of a UI Text.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Text."
+ },
+ {
+  "category": "UI",
+  "name": "Text Color",
+  "what": "Changes the colour of a UI Text.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Text."
+ },
+ {
+  "category": "UI",
+  "name": "Text Font Size",
+  "what": "Changes the size of a UI Text.",
+  "how": "Needs the Unity UI package (most projects have it). Set Target Text."
+ },
+ {
+  "category": "UI",
+  "name": "TopDown Engine Floating Text",
+  "what": "Pops up the damage done to a Health.",
+  "how": "Needs an MM Floating Text Spawner in the scene, on the same Channel."
+ },
+ {
+  "category": "UI",
+  "name": "Video Player",
+  "what": "Plays, pauses or steps a video.",
+  "how": "Set Target Video Player."
+ }
+]

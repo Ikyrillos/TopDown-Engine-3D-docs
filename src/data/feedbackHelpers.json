@@ -1,0 +1,422 @@
+[
+ {
+  "name": "MMF Player",
+  "what": "Holds the list of feedbacks and plays it.",
+  "how": "Add it, then Add new feedback..."
+ },
+ {
+  "name": "MM AudioSource Sequencer",
+  "what": "A rhythm that plays Audio Sources on the beat.",
+  "how": "Put an Audio Source in each track."
+ },
+ {
+  "name": "MM Feedbacks Sequencer",
+  "what": "A rhythm that plays feedback lists on the beat.",
+  "how": "Put a feedback list in each track."
+ },
+ {
+  "name": "MM Input Sequence Recorder",
+  "what": "Records a rhythm from your button presses.",
+  "how": "Press record, then tap."
+ },
+ {
+  "name": "MM Sequencer",
+  "what": "Plays a rhythm of steps in time.",
+  "how": "Set the tempo and the steps."
+ },
+ {
+  "name": "MM Sound Sequencer",
+  "what": "A rhythm that plays sounds on the beat.",
+  "how": "Put a sound in each track."
+ },
+ {
+  "name": "MM Audio Filter Distortion Shaker",
+  "what": "Listener for: Audio Filter Distortion.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Audio Filter Echo Shaker",
+  "what": "Listener for: Audio Filter Echo.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Audio Filter High Pass Shaker",
+  "what": "Listener for: Audio Filter High Pass.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Audio Filter Low Pass Shaker",
+  "what": "Listener for: Audio Filter Low Pass.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Audio Filter Reverb Shaker",
+  "what": "Listener for: Audio Filter Reverb.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Audio Source Pitch Shaker",
+  "what": "Listener for: AudioSource Pitch.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Audio Source Stereo Pan Shaker",
+  "what": "Listener for: AudioSource Stereo Pan.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Audio Source Volume Shaker",
+  "what": "Listener for: AudioSource Volume.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Camera Clipping Planes Shaker",
+  "what": "Listener for: Clipping Planes.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Camera Field Of View Shaker",
+  "what": "Listener for: Field of View.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Camera Orthographic Size Shaker",
+  "what": "Listener for: Orthographic Size.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Camera Shaker",
+  "what": "Listener for: Camera Shake.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Camera Zoom",
+  "what": "Listener for: Camera Zoom.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Camera Shaker",
+  "what": "Listener for: Camera Shake.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Clipping Planes Shaker",
+  "what": "Listener for: Clipping Planes.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Dutch Shaker",
+  "what": "Listener for: Cinemachine Dutch.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Field Of View Shaker",
+  "what": "Listener for: Field of View.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Free Look Zoom",
+  "what": "Listener for: Camera Zoom.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Orthographic Size Shaker",
+  "what": "Listener for: Orthographic Size.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Priority Brain Listener",
+  "what": "Listener for: Cinemachine Transition.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Priority Listener",
+  "what": "Listener for: Cinemachine Transition.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Cinemachine Zoom",
+  "what": "Listener for: Camera Zoom.",
+  "how": "Needs the Cinemachine package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Feedbacks Shaker",
+  "what": "Listener for: Feedbacks Player.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Light 2DShaker URP",
+  "what": "Listener for: Light2D_URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Light Shaker",
+  "what": "Listener for: Light.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Auto Focus",
+  "what": "Keeps depth of field focused on chosen targets.",
+  "how": "Needs the Post Processing package. Add targets on a post-processing volume."
+ },
+ {
+  "name": "MM Auto Focus URP",
+  "what": "Keeps depth of field focused on chosen targets (URP).",
+  "how": "Needs the Universal Render Pipeline package. Add targets on a volume."
+ },
+ {
+  "name": "MM Bloom Shaker",
+  "what": "Listener for: Bloom.",
+  "how": "Needs the Post Processing package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Bloom Shaker HDRP",
+  "what": "Listener for: Bloom HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Bloom Shaker URP",
+  "what": "Listener for: Bloom URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Channel Mixer Shaker HDRP",
+  "what": "Listener for: Channel Mixer HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Channel Mixer Shaker URP",
+  "what": "Listener for: Channel Mixer URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Chromatic Aberration Shaker",
+  "what": "Listener for: Chromatic Aberration.",
+  "how": "Needs the Post Processing package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Chromatic Aberration Shaker HDRP",
+  "what": "Listener for: Chromatic Aberration HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Chromatic Aberration Shaker URP",
+  "what": "Listener for: Chromatic Aberration URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Color Adjustments Shaker HDRP",
+  "what": "Listener for: Color Adjustments HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Color Adjustments Shaker URP",
+  "what": "Listener for: Color Adjustments URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Color Grading Shaker",
+  "what": "Listener for: Color Grading.",
+  "how": "Needs the Post Processing package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Depth Of Field Shaker",
+  "what": "Listener for: Depth Of Field.",
+  "how": "Needs the Post Processing package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Depth Of Field Shaker HDRP",
+  "what": "Listener for: Depth of Field HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Depth Of Field Shaker URP",
+  "what": "Listener for: Depth Of Field URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Exposure Shaker HDRP",
+  "what": "Listener for: Exposure HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Film Grain Shaker HDRP",
+  "what": "Listener for: Film Grain HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Film Grain Shaker URP",
+  "what": "Listener for: Film Grain URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Global Post Processing Volume Auto Blend",
+  "what": "Listener for: Global PP Volume Auto Blend.",
+  "how": "Needs the Post Processing package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Global Post Processing Volume Auto Blend URP",
+  "what": "Listener for: Global PP Volume Auto Blend URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Lens Distortion Shaker",
+  "what": "Listener for: Lens Distortion.",
+  "how": "Needs the Post Processing package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Lens Distortion Shaker HDRP",
+  "what": "Listener for: Lens Distortion HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Lens Distortion Shaker URP",
+  "what": "Listener for: Lens Distortion URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Motion Blur Shaker HDRP",
+  "what": "Listener for: Motion Blur HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Motion Blur Shaker URP",
+  "what": "Listener for: Motion Blur URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Panini Projection Shaker HDRP",
+  "what": "Listener for: Panini Projection HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Panini Projection Shaker URP",
+  "what": "Listener for: Panini Projection URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Vignette Shaker",
+  "what": "Listener for: Vignette.",
+  "how": "Needs the Post Processing package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Vignette Shaker HDRP",
+  "what": "Listener for: Vignette HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Vignette Shaker URP",
+  "what": "Listener for: Vignette URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM White Balance Shaker HDRP",
+  "what": "Listener for: White Balance HDRP.",
+  "how": "Needs the High Definition Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM White Balance Shaker URP",
+  "what": "Listener for: White Balance URP.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Volume Blend Shaker URP",
+  "what": "Blends a post-processing volume in or out.",
+  "how": "Needs the Universal Render Pipeline package. Add it to the thing that should react. Use the same Channel."
+ },
+ {
+  "name": "MM Sprite Renderer Shaker",
+  "what": "Listener for: SpriteRenderer.",
+  "how": "Add it to the thing that should react. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Blink",
+  "what": "Makes an object blink.",
+  "how": "Add it to the object, then use the MMBlink feedback."
+ },
+ {
+  "name": "MM Flash",
+  "what": "Shows a colour flash on a UI Image.",
+  "how": "Put it on a full-screen UI Image."
+ },
+ {
+  "name": "MM Time Manager",
+  "what": "Slows or stops time for freeze and slow-motion feedbacks.",
+  "how": "One in the scene."
+ },
+ {
+  "name": "MM Wiggle",
+  "what": "Moves, turns or resizes an object again and again, or for a moment.",
+  "how": "Add it to the object and tick Position, Rotation or Scale."
+ },
+ {
+  "name": "MM Audio Analyzer",
+  "what": "Reads the music and sends beat events.",
+  "how": "Choose the audio to listen to."
+ },
+ {
+  "name": "MM Playlist",
+  "what": "Plays songs one after another.",
+  "how": "Add the songs to the list."
+ },
+ {
+  "name": "MM Playlist Remote",
+  "what": "Buttons or events that control a playlist.",
+  "how": "Point it at an MM Playlist."
+ },
+ {
+  "name": "MM Sound Manager",
+  "what": "Plays sounds on tracks and keeps volume settings.",
+  "how": "One in the scene."
+ },
+ {
+  "name": "MM Countdown",
+  "what": "Counts down and shows the time on screen.",
+  "how": "Set the start time and the text."
+ },
+ {
+  "name": "MM Position Shaker",
+  "what": "Listener for: Position Shake.",
+  "how": "Add Component, then search its name. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Rotation Shaker",
+  "what": "Listener for: Rotation Shake.",
+  "how": "Add Component, then search its name. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Scale Shaker",
+  "what": "Listener for: Scale Shake.",
+  "how": "Add Component, then search its name. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Look At Shaker",
+  "what": "Listener for: LookAt.",
+  "how": "Add Component, then search its name. Use the same Channel as the feedback."
+ },
+ {
+  "name": "MM Floating Text Spawner",
+  "what": "Creates the floating texts.",
+  "how": "One in the scene, on the same Channel as the feedback."
+ },
+ {
+  "name": "MM Fader",
+  "what": "A screen that fades in and out, for the Fade feedback.",
+  "how": "Put it on a UI object that covers the screen."
+ },
+ {
+  "name": "MM Fader Directional",
+  "what": "A fade that slides across the screen.",
+  "how": "Put it on a UI object."
+ },
+ {
+  "name": "MM Fader Round",
+  "what": "A fade shaped as a circle.",
+  "how": "Put it on a UI object."
+ },
+ {
+  "name": "MM Post Processing Moving Filter",
+  "what": "Slides a filter in or out, for the PPMovingFilter feedback.",
+  "how": "Put it on the filter object."
+ }
+]

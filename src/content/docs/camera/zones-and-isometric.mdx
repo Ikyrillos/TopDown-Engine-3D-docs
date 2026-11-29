@@ -1,0 +1,255 @@
+---
+title: 8.3 Zones, Confiner & Turned Camera
+description: Switch TopDown Engine cameras with a Cinemachine zone, keep the camera inside the level with a confiner, build an isometric view with matching controls, and look up every camera script.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../components/ModuleHeader.astro';
+import Words from '../../../components/Words.astro';
+import UnityInspector from '../../../components/UnityInspector.astro';
+import Predict from '../../../components/Predict.astro';
+import Checkpoint from '../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../components/Troubleshoot.astro';
+import Sources from '../../../components/Sources.astro';
+import NextModule from '../../../components/NextModule.astro';
+import CameraDiagram from '../../../components/camera/CameraDiagram.astro';
+import ScriptList from '../../../components/ScriptList.astro';
+import { engineCameraScripts, positionControls, rotationControls, cameraExtras } from '../../../data/cameraScripts';
+
+<ModuleHeader
+  id="8.3"
+  goal="Give one area its own camera, keep the camera inside the level, and turn it without breaking the controls."
+  needs={[{ id: '8.1', label: 'Camera Concepts & Follow Camera', href: '/camera/concepts-and-follow/' }]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6.6 / Cinemachine 6.6)"
+  verifiedDate={null}
+/>
+
+Names and behaviour on this page were checked against the TopDown Engine 5.1 scripts and the Cinemachine 6.6.0 package. The steps and the script have **not** been run or compiled in Unity yet.
+
+<Words use={['priority', 'blend', 'confiner', 'orthographic', 'tilt', 'trigger']} />
+
+## Part 1: A camera for one area
+
+The idea: a second camera with a **higher priority** that switches on only while you stand in a box.
+
+<Steps>
+
+1. Make an empty object `ArenaZone` where your dummy stands. Add a **Box Collider**.
+
+2. Add the component **Top Down Cinemachine Zone 3D**. If **Add Component** does not show it, drag its script from the Project window onto the object.
+
+3. Right-click `ArenaZone` and choose **Cinemachine → Cinemachine Camera**. Name it `ArenaCamera`. Give it **Position Composer**.
+
+4. On `ArenaZone`, fill the zone settings below.
+
+5. Select **Main Camera**. In **Cinemachine Brain**, shorten **Default Blend**.
+
+6. Save, press **Play**, and walk into the box and out again.
+
+   <Predict ask="FollowCamera has priority 0 and ArenaCamera gets 10 inside the zone. Which one do you see inside?">
+   ArenaCamera. The highest priority wins, and the Cinemachine Brain blends to it.
+   </Predict>
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="ArenaZone"
+  caption="The zone makes the collider a trigger by itself."
+  components={[
+    { builtIn: 'Transform', fields: [{ name: 'Position', from: '(any)', to: '(0, 1, 6)' }] },
+    { builtIn: 'Box Collider', fields: [{ name: 'Size', from: '(1, 1, 1)', to: '(8, 3, 6)' }] },
+    {
+      builtIn: 'Top Down Cinemachine Zone 3D',
+      fields: [
+        { name: 'Mode', from: 'Priority', to: 'Priority' },
+        { name: 'Virtual Camera', from: 'None', to: 'ArenaCamera' },
+        { name: 'Enabled Priority', from: '10', to: '10' },
+        { name: 'Trigger Mask', from: 'Nothing', to: 'Player', why: 'With Nothing, the zone ignores you.' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="ArenaCamera"
+  components={[
+    { builtIn: 'Transform', fields: [{ name: 'Rotation', from: '(any)', to: '(75, 0, 0)' }] },
+    { builtIn: 'Cinemachine Position Composer', fields: [{ name: 'Camera Distance', from: '10', to: '24' }] },
+  ]}
+/>
+
+<UnityInspector
+  objectName="Main Camera"
+  components={[{ builtIn: 'Cinemachine Brain', fields: [{ name: 'Default Blend', from: 'Ease In Out, 2 s', to: 'Ease In Out, 1 s' }] }]}
+/>
+
+## Part 2: Keep the camera inside the level (optional)
+
+A **confiner** stops the camera from going past a volume. It limits where the **camera** is, not what it sees.
+
+<CameraDiagram kind="confiner" />
+
+With tilt 55 and distance 18, your camera flies about 16 units up and 10 units behind you. The box must contain that.
+
+<Steps>
+
+1. Select the object that has **Level Manager**. Check that it is at `(0, 0, 0)`.
+2. Add a **Box Collider** to it, tick **Is Trigger**, and set the values below. The engine does not tick it for you: without it, the box is a solid wall.
+3. Select `FollowCamera`. In **Cinemachine Camera**, use **Add Extension** and choose **Cinemachine Confiner 3D**.
+4. Leave its **Bounding Volume** empty. The engine puts the Level Manager’s box there when the level starts.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="LevelManager"
+  caption="For the 20 × 20 floor of module 0.1, with tilt 55 and distance 18."
+  components={[
+    {
+      builtIn: 'Box Collider',
+      fields: [
+        { name: 'Is Trigger', from: 'Off', to: 'On' },
+        { name: 'Center', from: '(0, 0, 0)', to: '(0, 12, -10)' },
+        { name: 'Size', from: '(1, 1, 1)', to: '(14, 24, 14)' },
+      ],
+    },
+    { type: 'LevelManager', fields: [{ name: 'Use Level Bounds', to: 'On' }] },
+  ]}
+/>
+
+Walk towards an edge. The camera stops when you are about 7 units from the middle, and you keep walking.
+
+You still see past the edges of this small floor, because the view is about 23 units wide. The box only stops the camera from drifting further. If you change tilt or distance, move the box too: the camera is behind you by distance × cos(tilt).
+
+## Part 3: A turned, isometric camera
+
+<Steps>
+
+1. On `FollowCamera`, set **Rotation** to `(35, 45, 0)`.
+
+2. For the flat isometric look, select **Main Camera** and set **Projection** to **Orthographic**. Then on `FollowCamera`, set **Orthographic Size** in **Lens** to `7`.
+
+3. Press **Play**.
+
+   <Predict ask="the camera is turned 45 degrees. Where does the W key take you?">
+   Diagonally on screen. The keys still follow the world, not the picture.
+   </Predict>
+
+4. Stop. Make a C# script `GuideCameraInput` with the code below, and add it to the object with **Input System Manager**.
+
+   ```csharp
+   using MoreMountains.TopDownEngine;
+   using UnityEngine;
+
+   public class GuideCameraInput : MonoBehaviour
+   {
+       private void Start()
+       {
+           // Tell the input manager which camera to follow, then switch the option on.
+           InputManager.Instance.SetCamera(Camera.main, true);
+           InputManager.Instance.RotateInputBasedOnCameraDirection = true;
+       }
+   }
+   ```
+
+5. Press **Play**. Now **W** moves you up the screen.
+
+</Steps>
+
+:::caution
+Do not only tick **Rotate Input Based On Camera Direction** on the input manager. In the 5.1 scripts nothing gives it a camera by itself, so it would stop with an error. The script does both.
+:::
+
+**Values you changed**
+
+<UnityInspector
+  objectName="FollowCamera"
+  components={[
+    { builtIn: 'Transform', fields: [{ name: 'Rotation', from: '(55, 0, 0)', to: '(35, 45, 0)' }] },
+    { builtIn: 'Cinemachine Camera', fields: [{ name: 'Lens → Orthographic Size', from: '10', to: '7', why: 'Shown only when the Main Camera is Orthographic.' }] },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/8.3/</code>):</strong> A short clip of the zone switching cameras, and a screenshot of the isometric view.
+</div>
+
+## Scripts you can use
+
+### Camera scripts in TopDown Engine
+
+<ScriptList rows={engineCameraScripts} />
+
+### Cinemachine: how the camera moves
+
+<ScriptList rows={positionControls} />
+
+### Cinemachine: where the camera looks
+
+<ScriptList rows={rotationControls} />
+
+### Cinemachine: extras
+
+<ScriptList rows={cameraExtras} />
+
+## Verification check
+
+<Checkpoint
+  moduleId="8.3"
+  checks={[
+    "Walking into the box changes the view, and walking out changes it back.",
+    "With the confiner, the camera stops near the edge of the floor.",
+    "With the turned camera and the script, W moves you up the screen.",
+    "The script compiles without red errors."
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Nothing happens when I walk into the zone.",
+      cause: "Trigger Mask is Nothing, Virtual Camera is empty, or your character’s layer is not Player.",
+      fix: "Check the three settings."
+    },
+    {
+      symptom: "The camera jumps down near the floor when the confiner is on.",
+      cause: "The box is flat or too low, so the camera is pulled into it.",
+      fix: "Make the box tall enough to hold the camera."
+    },
+    {
+      symptom: "My character cannot move, or is pushed away, after adding the level box.",
+      cause: "Is Trigger is off.",
+      fix: "Tick Is Trigger."
+    },
+    {
+      symptom: "A NullReferenceException names the input manager.",
+      cause: "Rotate Input Based On Camera Direction is ticked but no camera was given.",
+      fix: "Untick it in the Inspector and use the script, which does both."
+    }
+  ]}
+/>
+
+## Your turn
+
+Make a zone with a **close** camera for a small room, so the character looks big.
+
+<details>
+<summary>Compare with one answer</summary>
+
+Copy `ArenaZone`, move it, and on its camera set **Camera Distance** `9` with tilt `50`. Give each zone its own camera. The one you stand in has priority 10; the others drop to 0.
+
+</details>
+
+<Sources id="8.3" />
+
+<NextModule
+  id="Overview"
+  title="Overview and learning map"
+  href="/"
+  summary="Go back to the map and pick your next module."
+/>

@@ -1,5 +1,5 @@
 ---
-// One primary source per module, plus where to ask. Every URL here was loaded on 2026-11-27.
+// One primary source per module, plus where to ask. Every URL here was loaded on 2026-11-27, and those for 7.1 to 8.3 on 2026-11-29.
 interface Props {
   id: string;
 }
@@ -36,6 +36,12 @@ const sources: Record<string, [page: string, title: string]> = {
   '5.3': ['health-damage.html', 'Health & Damage'],
   '6.1': ['inventory.html', 'Inventory'],
   '6.2': ['inventory.html', 'Inventory'],
+  '7.1': ['https://feel-docs.moremountains.com/mmf-player.html', 'The MMF_Player component'],
+  '7.2': ['save-and-load.html', 'Save and Load'],
+  '7.3': ['character-abilities.html', 'Character Abilities'],
+  '8.1': ['https://docs.unity3d.com/Packages/com.unity.cinemachine@6.6/manual/get-started.html', 'Get started with Cinemachine'],
+  '8.2': ['https://docs.unity3d.com/Packages/com.unity.cinemachine@6.6/manual/CinemachinePositionComposer.html', 'Position Composer'],
+  '8.3': ['https://docs.unity3d.com/Packages/com.unity.cinemachine@6.6/manual/CinemachineConfiner3D.html', 'Cinemachine Confiner 3D'],
 };
 
 const unity = 'https://docs.unity.com/en-us/engine/current/manual/';
@@ -54,7 +60,7 @@ const [page, title] = entry;
 
 <aside class="tde-sources" aria-label="Sources and help">
   <p>
-    Read the official source: <a href={docs + page}>{title}</a> (More Mountains).
+    Read the official source: <a href={page.startsWith('https://') ? page : docs + page}>{title}</a> ({page.includes('docs.unity3d.com') ? 'Unity' : 'More Mountains'}).
   </p>
   {extra && (
     <p>
