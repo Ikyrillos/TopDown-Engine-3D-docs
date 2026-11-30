@@ -23,7 +23,7 @@ import { animationSets } from '../data/animationSets';
           ))}
         </dd>
         <dt>Weapon Animation ID</dt>
-        <dd><code>{set.animationId}</code></dd>
+        <dd>{set.animationId < 0 ? 'none' : <code>{set.animationId}</code>}</dd>
         <dt>IK</dt>
         <dd>{set.ik}</dd>
       </dl>

@@ -35,7 +35,7 @@ The output in `dist/` is a static site that needs no backend. Set `site` in `ast
 | 0 · Start here | Test scene, project versions and layers |
 | 1 · Character | Logic root and Model, spawning, abilities, target dummy |
 | 2 · Weapons | Weapon anatomy, melee weapon, projectile weapons, pistol, assault rifle, SMG, LMG, shotgun, sniper rifle, rocket launcher, grenade launcher |
-| 3 · Animation | Animation basics, Animator parameters, attack timing, choosing Mixamo animations, aimed movement and layers |
+| 3 · Animation | Animation basics, Animator parameters, attack timing, choosing Mixamo animations, aimed movement and layers, movement, holding and aiming, put away and draw |
 | 4 · Equip and grip | Hand socket, weapon switching, two-hand IK for long guns |
 | 5 · Damage | Damage and layers, health reactions, first hit check |
 | 6 · Inventory | Inventory setup, item pickers |
@@ -43,9 +43,9 @@ The output in `dist/` is a static site that needs no backend. Set `site` in `ast
 | 8 · Camera and Cinemachine | Camera ideas and follow camera, framing and feel, zones, confiner and isometric view |
 | Reference | Glossary, printable values sheet, animation helpers and parameters |
 
-The shortest path to a first melee hit is `0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3`. The route to an animated rifle is `2.3 → 3.3 → 3.4 → 4.3`.
+The shortest path to a first melee hit is `0.1 → 1.1 → 1.2 → 1.4 → 2.2 → 4.1 → 5.1 → 5.3`. The route to an animated rifle is `2.3 → 3.3 → 3.4 → 4.3`, then `3.5 → 3.6 → 3.7`.
 
-Modules 7.2, 7.3 and 8.3 contain C# scripts written for this guide. They have not been compiled in Unity yet.
+Modules 3.7, 7.2, 7.3 and 8.3 contain C# scripts written for this guide. They have not been compiled in Unity yet.
 
 Modules 7.1 to 7.3 list the engine’s scripts (`src/data/feedbackList.json`, `feedbackHelpers.json`, `feedbackSprings.json`, `abilityList.ts`, `saveScripts.ts`). Names and requirements were read from the TopDown Engine 5.1 scripts; the descriptions are written for this guide. The generator is not part of this repository, so edit the files by hand, and recheck them and the counts in `tests/scriptLists.test.mjs` when the engine version changes.
 

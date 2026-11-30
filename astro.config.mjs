@@ -71,6 +71,9 @@ export default defineConfig({
             { label: '3.2 Attack Timing & Calculator', slug: 'animation/attack-timing' },
             { label: '3.3 Choosing Mixamo Animations', slug: 'animation/mixamo-animations' },
             { label: '3.4 Aimed Movement & Layers', slug: 'animation/aimed-movement' },
+            { label: '3.5 Movement & a Clean Animator', slug: 'animation/movement' },
+            { label: '3.6 Holding & Aiming', slug: 'animation/holding-and-aiming' },
+            { label: '3.7 Put Away & Draw', slug: 'animation/put-away-and-draw' },
           ],
         },
         {
