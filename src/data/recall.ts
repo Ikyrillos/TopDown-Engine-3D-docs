@@ -23,16 +23,16 @@ export interface Question {
 
 /** Where each tested module lives, so a wrong answer can send the reader back. */
 export const moduleLinks: Record<string, string> = {
-  '0.1': '/start/test-scene/',
-  '1.1': '/character/root-and-model/',
-  '1.2': '/character/spawn/',
-  '1.4': '/character/dummy/',
-  '2.1': '/weapons/weapon-anatomy/',
-  '2.2': '/weapons/melee-weapon/',
-  '3.1': '/animation/animator-params/',
-  '3.3': '/animation/mixamo-animations/',
-  '4.1': '/equip/hand-socket/',
-  '5.1': '/damage/damage-on-touch/',
+  '0.1': '/tde/start/test-scene/',
+  '1.1': '/tde/character/root-and-model/',
+  '1.2': '/tde/character/spawn/',
+  '1.4': '/tde/character/dummy/',
+  '2.1': '/tde/weapons/weapon-anatomy/',
+  '2.2': '/tde/weapons/melee-weapon/',
+  '3.1': '/tde/animation/animator-params/',
+  '3.3': '/tde/animation/mixamo-animations/',
+  '4.1': '/tde/equip/hand-socket/',
+  '5.1': '/tde/damage/damage-on-touch/',
 };
 
 export const recall: Record<string, Question[]> = {

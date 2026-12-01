@@ -1,0 +1,149 @@
+---
+title: 1.1 Logic Root & Model Child
+description: Keep TopDown Engine 3D components on the logic root, separate from the Model child that rotates.
+---
+
+import Words from '../../../../components/Words.astro';
+import Predict from '../../../../components/Predict.astro';
+import Sources from '../../../../components/Sources.astro';
+import Recall from '../../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import CharacterHierarchyDiagram from '../../../../components/diagrams/CharacterHierarchyDiagram.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="1.1"
+  goal="Make the PlayerCharacter prefab: the scripts on the top object, the visible part in a child called Model."
+  needs={[
+    { id: '0.1', label: 'Minimal 3D Test Scene', href: '/tde/start/test-scene/' },
+  ]}
+  engineVersion="TDE 5.1 · Unity 6000.6.8f1"
+  verifiedDate="2026-11-27"
+  verifiedNote="Tested in Unity on 27 November, before this page was reworded. The values you type did not change. The starting values in the boxes are new and not tested yet."
+  shortestPath={true}
+/>
+
+<Recall id="1.1" />
+
+<Words use={['root', 'child', 'component', 'collider', 'prefab', 'layer', 'ability']} />
+
+## The idea
+
+Think of a shop mannequin standing on a trolley. The trolley moves and bumps into walls. The mannequin turns to look the way you are going. In Unity the trolley is the top object, called the **logic root**. The mannequin is a child called **Model**. Because they are separate, turning never disturbs movement.
+
+<CharacterHierarchyDiagram />
+
+## Steps
+
+<Steps>
+
+1. Make an empty GameObject at `(0, 0, 0)` and name it `PlayerCharacter`. Set its **Layer** to `Player`.
+
+2. Right-click `PlayerCharacter` → **3D Object → Capsule**. Name the child `Model`. Put it at `(0, 0, 0)`.
+
+3. **Remove the collider** from `Model`. The top object gets its own collider later.
+   - Add a small cube to the front of `Model` (the `+Z` side), like a nose. Then you can see which way the character faces.
+
+4. Select `PlayerCharacter` (the top object) and add the **Character** component.
+
+5. In **Character**:
+   - Press the **AutoBuild Player Character 3D** button at the bottom. It adds the movement components for you. It also sets the layer, the tag, **Character Type** and **Player ID**.
+   - Drag `Model` into **Character Model**.
+   - Press **Add Component** and add **Character Handle Weapon**. AutoBuild does **not** add it. Module 4.1 needs it.
+
+6. Check the other components on `PlayerCharacter`:
+   - **Character Controller** (the character’s collider): change **Height** so the green capsule goes from the feet to the head of your `Model`.
+   - **TopDown Controller 3D**: change **Update Mode**.
+   - **Character Orientation 3D**: choose how the character turns, and give it your `Model`.
+
+   <Predict ask="if you later turn the character left, which object's rotation changes?">
+   Only the Model's. The logic root keeps its rotation.
+   </Predict>
+
+7. Drag `PlayerCharacter` from the Hierarchy into the folder `Assets/_Guide/Prefabs/`. This saves it as a prefab. Then delete the copy in the scene.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  layer="Player"
+  tag="Player"
+  caption="Lines marked “only check” were set by the AutoBuild button."
+  components={[
+    {
+      type: 'Character',
+      fields: [
+        { name: 'Character Type', from: 'Player', to: 'Player' },
+        { name: 'Player ID', from: 'Player1', to: 'Player1' },
+        { name: 'Character Model', to: 'Model' },
+      ],
+    },
+    {
+      builtIn: 'Character Controller',
+      fields: [{ name: 'Height', from: '2', to: 'the height of your Model' }],
+    },
+    {
+      type: 'TopDownController3D',
+      fields: [
+        { name: 'Update Mode', to: 'Update' },
+        { name: 'Obstacles Layer Mask', from: 'Obstacles, Ground, and others', to: 'Obstacles, Ground, and others' },
+      ],
+    },
+    {
+      type: 'CharacterOrientation3D',
+      fields: [
+        { name: 'Rotation Mode', to: 'Movement Direction', why: 'The Model turns to face where you walk.' },
+        { name: 'Movement Rotating Model', to: 'Model' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/1.1/</code>):</strong> Add a screenshot of the <code>PlayerCharacter</code> prefab Inspector showing <code>Character</code>, <code>TopDown Controller 3D</code>, and <code>Character Orientation 3D</code> with <code>Model</code> bound.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="1.1"
+  checks={[
+    "The top object is on the Player layer and shows no shape itself.",
+    "Model has no collider, and you can see which side is the front.",
+    "You pressed AutoBuild, and Model is in Character Model and in Movement Rotating Model.",
+    "Character Handle Weapon has been added by hand.",
+    "PlayerCharacter is saved as a prefab, and the copy in the scene is deleted."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The character does not move, or it shakes when it appears.",
+      cause: "Model still has a collider. It pushes against the character’s own collider.",
+      fix: "Select Model and remove its collider."
+    },
+    {
+      symptom: "The character moves but does not turn.",
+      cause: "Movement Rotating Model and Character Model are empty, or Rotation Mode is None.",
+      fix: "Drag Model into Movement Rotating Model. Set Rotation Mode to Movement Direction."
+    }
+  ]}
+/>
+
+<Sources id="1.1" />
+
+<NextModule
+  id="1.2"
+  title="Spawning via LevelManager"
+  href="/tde/character/spawn/"
+  summary="Tell the Level Manager to create your player when the game starts."
+/>

@@ -1,0 +1,149 @@
+---
+title: 0.1 Minimal 3D Test Scene
+description: Assemble the minimum Unity 3D scene objects and TopDown Engine managers required to spawn a character and read input.
+---
+
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Predict from '../../../../components/Predict.astro';
+import Sources from '../../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="0.1"
+  goal="Make a small 3D test scene with the engine’s managers, a floor and a spawn point. Press Play with no errors."
+  needs={[]}
+  engineVersion="TDE 5.1 · Unity 6000.6.8f1"
+  verifiedDate="2026-11-27"
+  verifiedNote="Tested in Unity on 27 November, before this page was reworded. The values you type did not change. The starting values in the boxes are new and not tested yet."
+  shortestPath={true}
+/>
+
+<Words use={['scene', 'component', 'inspector', 'hierarchy', 'collider', 'layer', 'spawn', 'prefab']} />
+
+## The idea
+
+A TopDown Engine scene needs a few **managers**. A manager is an object you cannot see that runs one part of the game. One creates the player. One reads your keyboard and mouse. One pauses the game. You will build the smallest scene that has them.
+
+## Steps
+
+<Steps>
+
+1. Make a new empty scene and save it, for example as `Assets/_Guide/Scenes/Sandbox3D.unity`.
+
+2. Make the floor: add a 3D **Cube** and name it `Ground`. Make it wide and flat. Keep its collider. Set its **Layer** to `Ground`. If there is no `Ground` layer yet, leave `Default` for now: module 0.2 adds it.
+
+3. Select the **Main Camera**. Move it up and back, and turn it to look down. This lets you see the whole floor.
+
+4. Make an empty GameObject named `Managers`. Add these four, as components or as the engine’s prefabs:
+   - `GameManager`: pauses the game and keeps it running.
+   - `Input System Manager`: reads the keyboard, mouse and gamepad. Use this one. The older `InputManager` fails if your project uses only the new Input System.
+   - `LevelManager`: creates the player when the game starts.
+   - `MM Time Manager`: slows or stops time for effects.
+
+5. Make an empty GameObject named `InitialSpawnPoint`. Put it a little above the floor, so the character does not appear inside the ground. **Add the `CheckPoint` component** to it. Unity shows it as **Checkpoint**.
+
+6. Select `LevelManager`. Find **Initial Spawn Point**, under the **Checkpoints** heading, and drag `InitialSpawnPoint` into it. Leave **Player Prefabs** empty until module `1.2`.
+
+   <Predict ask="when you press Play now, will a character appear?">
+   No. **Player Prefabs** is still empty, so the Level Manager has nothing to create. The Console should show no red errors.
+   </Predict>
+
+7. Press **Play** and look at the Console window.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="Ground"
+  components={[
+    {
+      builtIn: 'Transform',
+      fields: [
+        { name: 'Position', from: 'anywhere', to: '(0, 0, 0)' },
+        { name: 'Scale', from: '(1, 1, 1)', to: '(20, 1, 20)' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="Main Camera"
+  components={[
+    {
+      builtIn: 'Transform',
+      fields: [
+        { name: 'Position', from: '(0, 1, -10)', to: '(0, 14, -10)' },
+        { name: 'Rotation', from: '(0, 0, 0)', to: '(55, 0, 0)', why: '55 on X makes the camera look down.' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="InitialSpawnPoint"
+  components={[{ builtIn: 'Transform', fields: [{ name: 'Position', from: 'anywhere', to: '(0, 1, 0)' }] }]}
+/>
+
+<UnityInspector
+  objectName="LevelManager"
+  components={[{ type: 'LevelManager', fields: [{ name: 'Initial Spawn Point', to: 'InitialSpawnPoint' }] }]}
+/>
+
+:::tip
+If you would rather not assemble the scene, copy `Assets/TopDownEngine/Demos/Minimal3D/MinimalScene3D.unity` into your own folder. Its camera rig already carries the input manager.
+:::
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/0.1/</code>):</strong> Add a clean screenshot of the <code>Sandbox3D</code> Hierarchy showing the 4 managers, <code>InitialSpawnPoint</code>, and <code>Ground</code> once verified in Unity.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="0.1"
+  checks={[
+    "The floor in Sandbox3D has a collider that is on.",
+    "The scene has GameManager, Input System Manager, LevelManager and MM Time Manager.",
+    "InitialSpawnPoint has a CheckPoint component, is above the floor (Y about 1), and is in the Level Manager.",
+    "When you press Play, the Console shows no NullReferenceException errors."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "On Play, an error says NullReferenceException and names GameManager or InputManager.",
+      cause: "A manager is missing from the scene, or it is switched off.",
+      fix: "Check that all the managers are switched on. Do not put them inside an object that is switched off."
+    },
+    {
+      symptom: "Later, the character appears in the wrong place or falls through the floor.",
+      cause: "InitialSpawnPoint has no CheckPoint component, it is not in the Level Manager, or it is too low.",
+      fix: "Drag InitialSpawnPoint into Initial Spawn Point on the Level Manager. Set its Y position to 0.5 or higher."
+    },
+    {
+      symptom: "The character is there, but your keys do nothing.",
+      cause: "Input System Manager is missing, its Player ID is different from the character’s, or you added the old InputManager.",
+      fix: "Use Input System Manager. Keep Player ID as Player1 on it and on the Character component."
+    }
+  ]}
+/>
+
+The official page describes the spawn point simply as a transform. In the 5.1 scripts the Level Manager field is typed `CheckPoint`, which is why step 5 adds that component.
+
+<Sources id="0.1" />
+
+<NextModule
+  id="1.1"
+  title="Logic Root & Model Child"
+  href="/tde/character/root-and-model/"
+  summary="Make the player prefab: scripts on the top object, the visible part in a child called Model."
+/>

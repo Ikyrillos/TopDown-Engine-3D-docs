@@ -1,15 +1,25 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import { packageFor } from '../data/packages';
+
+const pkg = packageFor(Astro.locals.starlightRoute.id);
 ---
 
 <Default {...Astro.props} />
 
 <div class="tde-unofficial-footer">
-  <p>
-    <strong>Unofficial Build Guide:</strong> Independent community documentation for{' '}
-    <strong>TopDown Engine 3D</strong>. Not affiliated with, endorsed by, or maintained by
-    More Mountains. No engine source code or paid asset files are included.
-  </p>
+  {pkg ? (
+    <p>
+      <strong>Unofficial Build Guide:</strong> Independent community documentation for{' '}
+      <strong>{pkg.name}</strong>. Not affiliated with, endorsed by, or maintained by{' '}
+      {pkg.maker}. No engine source code or paid asset files are included.
+    </p>
+  ) : (
+    <p>
+      <strong>Unofficial guides:</strong> Independent community documentation. Not affiliated with,
+      endorsed by, or maintained by the makers of any package listed here.
+    </p>
+  )}
 </div>
 
 <style>

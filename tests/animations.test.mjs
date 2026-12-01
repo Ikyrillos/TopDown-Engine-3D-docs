@@ -16,7 +16,7 @@ for (const set of animationSets) {
 const byId = Object.fromEntries(animationSets.map((s) => [s.id, s]));
 assert.equal(byId.rifle.animationId, byId.shotgun.animationId, 'shotgun reuses the rifle states');
 assert.notEqual(byId.rifle.animationId, byId.pistol.animationId);
-const page = readFileSync(new URL('../src/content/docs/animation/aimed-movement.mdx', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../src/content/docs/tde/animation/aimed-movement.mdx', import.meta.url), 'utf8');
 assert.ok(page.includes(`**Weapon Animation ID**: \`${byId.rifle.animationId}\``), '3.4 uses another rifle ID');
 assert.ok(page.includes(`**Weapon Animation ID** \`${byId.pistol.animationId}\``), '3.4 uses another pistol ID');
 
@@ -26,7 +26,7 @@ assert.ok(page.includes('0.375') && page.includes('0.265'), '3.4 blend positions
 assert.ok(Math.abs(0.375 * Math.SQRT1_2 - 0.265) < 0.001);
 
 // modules 3.5 to 3.7 build on those numbers
-const read = (name) => readFileSync(new URL(`../src/content/docs/animation/${name}.mdx`, import.meta.url), 'utf8');
+const read = (name) => readFileSync(new URL(`../src/content/docs/tde/animation/${name}.mdx`, import.meta.url), 'utf8');
 assert.ok(read('movement').includes('| `Unarmed_Run` (your jog or run clip) | `0.375` |'), '3.5 walk threshold differs from 3.4');
 const hold = read('holding-and-aiming');
 assert.ok(hold.includes(`**Equals** \`${byId.pistol.animationId}\``), '3.6 uses another pistol ID');

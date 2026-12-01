@@ -1,0 +1,368 @@
+---
+title: 3.7 Put Away & Draw
+description: Holster or sheathe a weapon in TopDown Engine with Mixamo draw animations, a model on the character's back and one small character ability.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Predict from '../../../../components/Predict.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import Sources from '../../../../components/Sources.astro';
+import NextModule from '../../../../components/NextModule.astro';
+import AnimatorPlanDiagram from '../../../../components/diagrams/AnimatorPlanDiagram.astro';
+
+<ModuleHeader
+  id="3.7"
+  goal="Press P to put the rifle on your back, and press P again to take it out."
+  needs={[
+    { id: '3.6', label: 'Holding & Aiming', href: '/tde/animation/holding-and-aiming/' },
+    { id: '4.3', label: 'Two-Hand IK for Long Guns', href: '/tde/equip/two-hand-ik/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Names used by the code were checked against the TopDown Engine 5.1 scripts. The script has **not** been compiled in Unity, and the steps have **not** been run there yet.
+
+<Words use={['putAway', 'draw', 'stance', 'bone', 'animatorTrigger', 'ability', 'script', 'ik', 'magazine']} />
+
+## The idea
+
+TopDown Engine has no “put away” action. It can **remove** a weapon and **give it back**. So putting away is removing, drawing is giving back, and the animation makes it look right. A second copy of the gun’s shape on your back shows where it went.
+
+**Picture it:** a magician’s swap. The hand goes behind the back, and that hides the moment the gun changes place.
+
+**Where that stops being true:** a magician watches their own hands. The script only counts seconds. This is [dubbing a film](/tde/animation/basics/#8-damage-timing-is-dubbing-a-film) again: if you change the clip, time it again.
+
+<AnimatorPlanDiagram kind="lanes" />
+
+## Without code, if you use the inventory
+
+If you did [module 6](/tde/inventory/pickers-and-equip/), set **Character Inventory → Weapon Rotation Mode** to `Add Empty Slot`. Then the `T` key goes through your weapons and also through empty hands. The change is instant: no animation, and nothing on the back.
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[{ type: 'CharacterInventory', fields: [{ name: 'Weapon Rotation Mode', to: 'Add Empty Slot' }] }]}
+/>
+
+The rest of this page is for a weapon given by **Initial Weapon**, with no inventory. The script does not update the inventory, so do not use both for the same weapon.
+
+## Part 1: The gun on the back
+
+<Steps>
+
+1. In `PlayerCharacter.prefab`, find the upper chest bone (`mixamorig:Spine2`). Make an empty child named `RifleBackModel`.
+
+2. Give it the same shape as your gun, with **no collider**.
+
+3. Press **Play**, pause, and move and turn it until it sits on the back. Write the numbers down, stop, and type them into the prefab.
+
+4. Switch `RifleBackModel` off. The script switches it on when needed.
+
+</Steps>
+
+## Part 2: The two animations
+
+Search Mixamo for `draw`, `holster` or `put away`. Choose a pair where one hand reaches over the shoulder. Import them as **Humanoid**, with **Loop Time** off.
+
+<Steps>
+
+1. Add two parameters: `PutAway` and `Draw`, both of type **Trigger**.
+
+2. In the `UpperBody` layer, add the states `PutAway` and `Draw` with your two clips.
+
+3. Add these arrows:
+
+   | From → To | Condition | Has Exit Time |
+   | --- | --- | --- |
+   | Any State → `PutAway` | `PutAway` | Off |
+   | Any State → `Draw` | `Draw` | Off |
+   | `PutAway` → Empty | none | On |
+   | `Draw` → Empty | none | On |
+
+4. Watch each clip in the preview. Note two numbers in seconds: when the hand **reaches the back**, and how long the **whole clip** is.
+
+</Steps>
+
+## Part 3: The script
+
+**Picture it:** you give a library book back, and later borrow a fresh copy. Your bookmark is gone unless you wrote the page number down. Putting a weapon away is the same: `_ammoLeft` is your note of the bullets.
+
+**Where that stops being true:** with a book you only lose the bookmark. The new weapon is a new object, so anything else the old one remembered is gone too.
+
+<Steps>
+
+1. In `Assets/_Guide/Scripts/`, create a C# script named `GuidePutAwayWeapon`. The file name must match the class name.
+
+2. Replace everything in it with this code:
+
+   ```csharp
+   using System.Collections;
+   using MoreMountains.Tools;
+   using MoreMountains.TopDownEngine;
+   using UnityEngine;
+
+   public class GuidePutAwayWeapon : CharacterAbility
+   {
+       [Header("Put away and draw")]
+       public Weapon WeaponPrefab;
+       public GameObject BackModel;
+       public WeaponModel HandModel;
+       public float SwapTime = 0.5f;
+       public float TotalTime = 1f;
+
+       private CharacterHandleWeapon _handleWeapon;
+       private WeaponIK _weaponIK;
+       private Coroutine _move;
+       private bool _isAway;
+       private int _ammoLeft;
+       private bool _leftHandWasOn;
+       private int _putAwayParameter;
+       private int _drawParameter;
+
+       protected override void Initialization()
+       {
+           base.Initialization();
+           _handleWeapon = _character.FindAbility<CharacterHandleWeapon>();
+           if (_animator != null) _weaponIK = _animator.GetComponent<WeaponIK>();
+           _handleWeapon.OnWeaponChange -= OnWeaponChanged;
+           _handleWeapon.OnWeaponChange += OnWeaponChanged;
+           ShowBackModel(false);
+       }
+
+       protected override void HandleInput()
+       {
+           // The P key. The engine calls this button Switch Character.
+           if (_inputManager.SwitchCharacterButton.State.CurrentState == MMInput.ButtonStates.ButtonDown)
+           {
+               Toggle();
+           }
+       }
+
+       public void Toggle()
+       {
+           if (_move != null || WeaponPrefab == null || !AbilityAuthorized) return;
+           if (_condition.CurrentState != CharacterStates.CharacterConditions.Normal) return;
+
+           if (_isAway) _move = StartCoroutine(Draw());
+           else if (HoldsItAndIdle()) _move = StartCoroutine(PutAway());
+       }
+
+       private bool HoldsItAndIdle()
+       {
+           Weapon held = _handleWeapon.CurrentWeapon;
+           return held != null
+                  && held.WeaponName == WeaponPrefab.WeaponName
+                  && held.WeaponState.CurrentState == Weapon.WeaponStates.WeaponIdle;
+       }
+
+       private IEnumerator PutAway()
+       {
+           BeginMove(_putAwayParameter);
+           yield return new WaitForSeconds(SwapTime);
+
+           if (HoldsItAndIdle())
+           {
+               _ammoLeft = _handleWeapon.CurrentWeapon.CurrentAmmoLoaded;
+               _isAway = true;
+               _handleWeapon.ChangeWeapon(null, "");
+           }
+
+           yield return new WaitForSeconds(TotalTime - SwapTime);
+           EndMove();
+       }
+
+       private IEnumerator Draw()
+       {
+           BeginMove(_drawParameter);
+           yield return new WaitForSeconds(SwapTime);
+
+           if (_isAway)
+           {
+               _handleWeapon.ChangeWeapon(WeaponPrefab, WeaponPrefab.WeaponName);
+               // A new weapon starts full, so put the old bullet count back.
+               _handleWeapon.CurrentWeapon.CurrentAmmoLoaded = _ammoLeft;
+           }
+
+           yield return new WaitForSeconds(TotalTime - SwapTime);
+           EndMove();
+       }
+
+       private void BeginMove(int parameter)
+       {
+           _handleWeapon.PermitAbility(false);
+
+           if (_weaponIK != null)
+           {
+               _leftHandWasOn = _weaponIK.AttachLeftHand;
+               _weaponIK.AttachLeftHand = false;
+           }
+
+           if (HandModel != null) HandModel.AimWeaponModelAtTarget = false;
+
+           if (_animator != null)
+           {
+               MMAnimatorExtensions.UpdateAnimatorTrigger(_animator, parameter,
+                   _character._animatorParameters, _character.RunAnimatorSanityChecks);
+           }
+       }
+
+       private void EndMove()
+       {
+           _move = null;
+           _handleWeapon.PermitAbility(true);
+           if (_weaponIK != null) _weaponIK.AttachLeftHand = _leftHandWasOn;
+           if (HandModel != null) HandModel.AimWeaponModelAtTarget = true;
+       }
+
+       // The engine calls this after every weapon change, ours or not.
+       private void OnWeaponChanged()
+       {
+           if (_handleWeapon.CurrentWeapon != null) _isAway = false;
+           ShowBackModel(_isAway);
+       }
+
+       private void ShowBackModel(bool show)
+       {
+           if (BackModel != null) BackModel.SetActive(show);
+       }
+
+       protected override void OnDeath()
+       {
+           base.OnDeath();
+
+           if (_move != null)
+           {
+               StopCoroutine(_move);
+               EndMove();
+           }
+
+           _isAway = false;
+           ShowBackModel(false);
+       }
+
+       protected override void InitializeAnimatorParameters()
+       {
+           RegisterAnimatorParameter("PutAway", AnimatorControllerParameterType.Trigger, out _putAwayParameter);
+           RegisterAnimatorParameter("Draw", AnimatorControllerParameterType.Trigger, out _drawParameter);
+       }
+   }
+   ```
+
+3. Wait for Unity to finish compiling. The Console must show no red errors.
+
+4. Select the **top object** of `PlayerCharacter`, add **Guide Put Away Weapon**, and fill it in.
+
+   <AnimatorPlanDiagram kind="wiring" />
+
+   <Predict ask="you put the rifle away. Which blend tree do the legs use?">
+   UnarmedMove. With no weapon, WeaponEquippedID is -1, so your arrow from module 3.5 changes the stance by itself.
+   </Predict>
+
+5. Press **Play**. Shoot a few times, press `P`, walk around, and press `P` again.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="PlayerCharacter (the top object)"
+  components={[
+    {
+      builtIn: 'Guide Put Away Weapon',
+      fields: [
+        { name: 'Weapon Prefab', from: 'None', to: 'BasicRifleWeapon' },
+        { name: 'Back Model', from: 'None', to: 'RifleBackModel' },
+        { name: 'Hand Model', from: 'None', to: 'RifleHandModel' },
+        { name: 'Swap Time', from: '0.5', to: 'when the hand reaches the back', why: 'Seconds, from your clip.' },
+        { name: 'Total Time', from: '1', to: 'the length of the clip', why: 'Seconds.' },
+      ],
+    },
+  ]}
+/>
+
+### What each part does
+
+| Part | In plain words |
+| --- | --- |
+| `ChangeWeapon(null, "")` | The engine removes the weapon and hides the gun in the hand. |
+| `ChangeWeapon(WeaponPrefab, …)` | The engine gives a new copy of the weapon. |
+| `_ammoLeft` | Remembers the bullets, because a new copy starts full. |
+| `PermitAbility(false)` | No shooting or reloading while the hands are busy. |
+| `AttachLeftHand = false` | The left hand follows the clip, not the gun. |
+| `AimWeaponModelAtTarget = false` | The gun follows the hand, not the mouse. |
+| `OnWeaponChange` | If anything else changes your weapon, the back gun updates. |
+
+## Limits of this version
+
+- It handles **one** weapon.
+- A [crosshair](/tde/weapons/crosshair/) disappears while the gun is away, and your mouse arrow comes back.
+- If you use **Move Camera Target Towards Reticle** (module 8.2), the camera stays leaned the way you last aimed while the gun is away.
+- It keeps the bullet count for a weapon like the rifle, which has no **Weapon Ammo** component. Ammo from the inventory is not covered.
+- The change happens after a set time, not by watching the clip. If you change a clip or a state’s speed, set the two times again. This is the same idea as damage timing in [module 3.2](/tde/animation/attack-timing/).
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/3.7/</code>):</strong> A short clip of the rifle going to the back and coming out again.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="3.7"
+  checks={[
+    "The script compiles without red errors.",
+    "P moves the gun from the hands to the back, and the legs use the unarmed clips.",
+    "While the gun is away, shooting does nothing.",
+    "P again brings it back, with the same number of bullets."
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "P does nothing.",
+      cause: "Weapon Prefab is empty, you hold another weapon, the weapon is still firing or reloading, or Input System Manager is missing.",
+      fix: "Set Weapon Prefab, hold that weapon, and wait until it is idle."
+    },
+    {
+      symptom: "The gun moves to the back but no animation plays.",
+      cause: "The PutAway or Draw parameter is missing, is not a Trigger, or is spelled differently.",
+      fix: "Check the two names and the Any State arrows."
+    },
+    {
+      symptom: "The gun jumps to the back before the hand gets there.",
+      cause: "Swap Time is too short for the clip.",
+      fix: "Raise it until the change happens as the hand reaches the back."
+    },
+    {
+      symptom: "The rifle does not appear again after drawing.",
+      cause: "The rifle's Weapon Name differs from the Weapon ID in its Weapon Model.",
+      fix: "Make both texts the same, as in module 4.3."
+    }
+  ]}
+/>
+
+## Your turn
+
+Make the script work for the **pistol** instead, worn at the hip. Which fields change?
+
+<details>
+<summary>Compare with one answer</summary>
+
+Only the Inspector changes. Make `PistolBackModel` under the hip bone (`mixamorig:Hips`). Set **Weapon Prefab** to `Pistol`, **Back Model** to `PistolBackModel`, **Hand Model** to `PistolHandModel`, and new times for your pistol clips. The code stays the same, because it only knows “the weapon” and “the model”.
+
+</details>
+
+<Sources id="3.7" />
+
+<NextModule
+  id="5.1"
+  title="Damage On Touch & Layer Masks"
+  href="/tde/damage/damage-on-touch/"
+  summary="Check why a hit counts or does not count."
+/>

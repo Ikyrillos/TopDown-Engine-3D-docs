@@ -1,0 +1,259 @@
+---
+title: 7.1 Feedbacks (Feel)
+description: Use the MMF Player feedback system that ships inside TopDown Engine to make hits, swings and sounds feel stronger, with squash and stretch, flicker, freeze frame, camera shake and sound.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Predict from '../../../../components/Predict.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import Sources from '../../../../components/Sources.astro';
+import NextModule from '../../../../components/NextModule.astro';
+import FeedbackCatalogue from '../../../../components/FeedbackCatalogue.astro';
+
+<ModuleHeader
+  id="7.1"
+  goal="Make a hit and a swing feel strong, without writing any code."
+  needs={[
+    { id: '1.4', label: 'Target Dummy with Health', href: '/tde/character/dummy/' },
+    { id: '4.1', label: 'Hand Socket & Grip Offset', href: '/tde/equip/hand-socket/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Field names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+<Words use={['feedback', 'listener', 'channel', 'freezeFrame', 'prefab', 'child', 'component']} />
+
+## The idea
+
+A **feedback** is one effect the player notices: a squash, a flash, a shake, a sound. It changes nothing in the rules of the game. It only makes things **feel** better.
+
+An **MMF Player** is a component that holds a list of feedbacks. Think of a playlist: you add effects to the list, and when something presses play, they all start.
+
+This system comes with TopDown Engine, in `Assets/TopDownEngine/ThirdParty/MoreMountains/MMFeedbacks`. More Mountains also sells it as part of their asset **Feel**. This page covers only what you already have inside TopDown Engine.
+
+Two things are always needed:
+
+1. A **player**: an object with MMF Player and your list.
+2. A **trigger**: a field on another component that plays it, for example Health when it takes damage.
+
+## Part 1: The dummy reacts to a hit
+
+<Steps>
+
+1. Open `TargetDummy.prefab`. Right-click the top object and make an **empty child** named `HitReaction`.
+
+2. On `HitReaction`, add the **MMF Player** component.
+
+3. Click **Add new feedback...** and choose **Transform → Squash and Stretch**. Open that line. Drag the child `DummyModel` into **Squash And Stretch Target**.
+
+4. Click **Add new feedback...** again and choose **Renderer → Flicker**. Open that line. Drag `DummyModel` into **Bound Renderer**.
+
+5. Select the top object, `TargetDummy`. In **Health**, open the **Damage** group and drag `HitReaction` into **Damage MM Feedbacks**.
+
+6. Save the prefab.
+
+</Steps>
+
+**Value you changed**
+
+<UnityInspector
+  objectName="TargetDummy (the top object)"
+  components={[{ type: 'Health', fields: [{ name: 'Damage MM Feedbacks', to: 'HitReaction', why: 'Health plays it every time it takes damage.' }] }]}
+/>
+
+<Steps>
+
+1. Press **Play**. In the Hierarchy, select `HitReaction` and click the **Play** button on its MMF Player.
+
+   <Predict ask="you have not hit the dummy. Will it still react?">
+   Yes. The Play button runs the list directly, so you can test effects without fighting.
+   </Predict>
+
+2. Now hit the dummy with your sword. It reacts by itself.
+
+</Steps>
+
+## Part 2: A tiny pause on hit
+
+A **freeze frame** stops time for a moment. It makes a hit feel heavy. It needs an **MM Time Manager** in the scene. You added one in [module 0.1](/tde/start/test-scene/).
+
+<Steps>
+
+1. Open `TargetDummy.prefab` and select `HitReaction`.
+2. Click **Add new feedback...** and choose **Time → Freeze Frame**.
+3. Leave **Freeze Frame Duration** at `0.1`. Save and hit the dummy.
+
+</Steps>
+
+## Part 3: Shake the camera on a swing
+
+:::note
+This part is for the plain Main Camera. If your camera uses Cinemachine, do [8.2 Framing & Feel](/tde/camera/framing-and-feel/), Part 3, instead.
+:::
+
+Some effects need a **listener**: a second component that hears the feedback and does the work. For camera shake, the listener sits on the camera. The two find each other by **Channel**, a number. Both start at `0`.
+
+### Prepare the camera
+
+<Steps>
+
+1. Select **Main Camera** and add **MM Camera Shaker**. Unity also adds **MM Wiggle**, the part that moves the camera.
+
+2. In **MM Wiggle**, find the **Position** bar. Tick the box on that bar, then click the bar to open it.
+
+3. Under it, **untick Wiggle Permitted**. If you leave it ticked, the camera moves all the time.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="Main Camera"
+  components={[
+    {
+      builtIn: 'MM Wiggle',
+      fields: [
+        { name: 'Position (box on the bar)', from: 'Off', to: 'On' },
+        { name: 'Wiggle Permitted', from: 'On', to: 'Off', why: 'Inside Position. A shake switches it on for a moment, then off again.' },
+      ],
+    },
+  ]}
+/>
+
+### Add the shake to the sword
+
+<Steps>
+
+1. Open `BasicSwordWeapon.prefab`. Make an **empty child** named `SwingFeedback`.
+
+2. Add **MMF Player** to it, then **Add new feedback... → Camera → Camera Shake**.
+
+3. Select the top object. In **Melee Weapon**, open the **Feedbacks** group and drag `SwingFeedback` into **Weapon Used MM Feedback**.
+
+</Steps>
+
+**Value you changed**
+
+<UnityInspector
+  objectName="BasicSwordWeapon (the top object)"
+  components={[{ type: 'MeleeWeapon', fields: [{ name: 'Weapon Used MM Feedback', to: 'SwingFeedback' }] }]}
+/>
+
+## Part 4: Add a sound
+
+Use a sound file that you made or are allowed to use.
+
+<Steps>
+
+1. In the scene, make an empty object named `SoundManager` and add **MM Sound Manager** to it.
+2. On `SwingFeedback`, click **Add new feedback... → Audio → MMSoundManager Sound**.
+3. Open that line and put your sound file in **Sfx**.
+
+</Steps>
+
+## Where you can plug feedbacks in
+
+| Component | Field | Plays when |
+| --- | --- | --- |
+| Health | Damage MM Feedbacks | It takes damage |
+| Health | Death MM Feedbacks | It reaches 0 |
+| Melee Weapon or Projectile Weapon | Weapon Used MM Feedback | Each swing or shot |
+| Melee Weapon or Projectile Weapon | Weapon Reload MM Feedback | A reload starts |
+| Damage On Touch | Hit Damageable Feedback | It hits something with Health |
+| Any ability | Ability Start Feedbacks | The ability starts (used in [7.3](/tde/systems/custom-skill/)) |
+
+The [rocket launcher](/tde/weapons/rocket-launcher/) uses the same system: its **Instantiate Object** feedback creates the explosion.
+
+## Scripts you can use
+
+Every feedback is added the same way: select your MMF Player, click **Add new feedback...**, and pick the category and then the name. Open its line to fill in what the list below asks for.
+
+Three words in the lists:
+
+- **Set …** means: fill that field on the feedback line.
+- **Needs …** means: add that component too. It listens, on the same **Channel**.
+- **Appears after you install …** means: the menu entry is missing until that package is in your project.
+
+### The ones you will use most
+
+<FeedbackCatalogue part="common" />
+
+### Every feedback, and the helper components
+
+Click a category to open it. The lists come from TopDown Engine 5.1. Only the feedbacks used in the parts above have been followed step by step, and none has been run in Unity for this guide.
+
+<FeedbackCatalogue part="all" />
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/7.1/</code>):</strong> A short clip of the dummy squashing and flashing while the camera shakes.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="7.1"
+  checks={[
+    "The MMF Player Play button makes the dummy squash.",
+    "A sword hit makes the dummy react without pressing the button.",
+    "The camera is still when nothing happens, and shakes on each swing.",
+    "The swing makes your sound."
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The Play button works, but a real hit does nothing.",
+      cause: "The field that should play the list is empty.",
+      fix: "Check Health, Damage MM Feedbacks on the dummy, or the Feedbacks field on the weapon."
+    },
+    {
+      symptom: "The dummy squashes but does not flash.",
+      cause: "The material may use another name for its colour. Flicker looks for _Color at first.",
+      fix: "Open the Flicker line, set Mode to Property Name, and type _BaseColor, the name URP materials often use."
+    },
+    {
+      symptom: "The camera never shakes.",
+      cause: "The box on the Position bar of MM Wiggle is not ticked, the Channel numbers differ, or your camera is moved by a Cinemachine rig, which overrides the shake.",
+      fix: "Check MM Wiggle and both Channel numbers. This page uses the plain Main Camera from module 0.1."
+    },
+    {
+      symptom: "The camera moves all the time.",
+      cause: "Wiggle Permitted is still ticked.",
+      fix: "Untick it inside the Position bar of MM Wiggle."
+    },
+    {
+      symptom: "No freeze, or no sound.",
+      cause: "MM Time Manager or MM Sound Manager is missing from the scene, or Sfx is empty.",
+      fix: "Add the manager, and put a sound file in Sfx."
+    }
+  ]}
+/>
+
+## Your turn
+
+Make the dummy do something when it **dies**, not only when it is hit.
+
+<details>
+<summary>Compare with one answer</summary>
+
+Make a second child `DeathReaction` with its own MMF Player, and put it in **Health → Death MM Feedbacks**. A dead dummy is switched off at once, so an effect that changes the dummy itself cannot be seen. Use an **Instantiate Object** feedback, which creates a separate object, or a camera shake.
+
+</details>
+
+<Sources id="7.1" />
+
+<NextModule
+  id="7.2"
+  title="Save & Load"
+  href="/tde/systems/save-and-load/"
+  summary="Keep progress after you stop the game."
+/>

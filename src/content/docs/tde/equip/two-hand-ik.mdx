@@ -1,0 +1,265 @@
+---
+title: 4.3 Two-Hand IK for Long Guns
+description: Hold a rifle with both hands in TopDown Engine using Weapon IK and a Weapon Model component, fire from the muzzle, and free the left hand during reloads.
+---
+
+import Words from '../../../../components/Words.astro';
+import SpotMistake from '../../../../components/SpotMistake.astro';
+import Predict from '../../../../components/Predict.astro';
+import Recall from '../../../../components/Recall.astro';
+import Sources from '../../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import TwoHandDiagram from '../../../../components/diagrams/TwoHandDiagram.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="4.3"
+  goal="Hold a rifle with both hands while you walk, shoot from its muzzle, and reload."
+  needs={[
+    { id: '3.4', label: 'Aimed Movement & Weapon Layers', href: '/tde/animation/aimed-movement/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+<Recall id="4.3" />
+
+This follows how the engine's own rifle demo is built. Field names and behaviour were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+<Words use={['ik', 'humanoid', 'bone', 'grip', 'muzzle', 'barrel', 'reload', 'feedback', 'clip', 'animatorLayer']} />
+
+## The idea
+
+An animation holds an average rifle, not exactly yours. So the left hand floats near the gun, not on it. **IK** fixes this: you mark a point on the gun, and Unity bends the arm until the hand reaches that point.
+
+Now two objects share the work. The **weapon** you already have decides how fast it shoots, its bullets and its damage. You cannot see it. A **gun model** inside the right hand is what the player sees.
+
+<TwoHandDiagram />
+
+## Turn IK on
+
+<Steps>
+
+1. Select the object that has your character’s **Animator** (the one in **Character Animator**). Add the **Weapon IK** component to this same object.
+
+2. In **Weapon IK**, choose which hand IK moves. Only the left one: the animation already places the right hand. Also stop the head from turning to look at the left hand.
+
+3. In the Animator window, open **Layers**. Press the small wheel on the **Base Layer** and tick **IK Pass**. Do the same on `UpperBody`. Without it there, the fire animation can pull the left hand off the gun.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="The object with your Animator"
+  components={[
+    {
+      type: 'WeaponIK',
+      fields: [
+        { name: 'Attach Left Hand', to: 'On' },
+        { name: 'Attach Right Hand', to: 'Off', why: 'The animation already places the right hand.' },
+        { name: 'Head Weights', from: 'Min 0, Max 1', to: 'Min 0, Max 0', why: 'With Max 1, the head turns to look at the left hand.' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="Base Layer, and then UpperBody"
+  components={[{ builtIn: 'Layer settings', fields: [{ name: 'IK Pass', from: 'Off', to: 'On' }] }]}
+/>
+
+## Build the gun in the hand
+
+<Steps>
+
+1. Double-click the `PlayerCharacter` prefab to open it. Find the right hand bone. On a Mixamo character its name is `mixamorig:RightHand`.
+
+2. Make an empty child of that bone and name it `RifleHandModel`. Keep it **switched on**.
+
+3. Inside `RifleHandModel`, make a child named `Gun`. Give it a shape you can see, with **no collider**. A long thin cube is enough. The barrel points along `+Z`.
+
+4. Inside `Gun`, make two empty objects:
+   - `LeftHandHandle`, where the left hand grips the front of the gun. Its **rotation** sets the wrist, so rotate it too.
+   - `Muzzle`, at the tip of the barrel.
+
+5. On `RifleHandModel`, add the **Weapon Model** component. This is the engine’s component, not the cube you named `WeaponModel` in earlier modules. Then fill it in, as shown in the box after these steps.
+   - **Weapon ID** must be exactly the same text as the weapon’s **Weapon Name**.
+   - **Bind Feedbacks** must be off. If it is on, the empty effect boxes of this component replace your weapon’s sounds and effects.
+   - **Weapon Use Transform** `Muzzle` makes bullets start at the end of the barrel.
+
+6. On `BasicRifleWeapon.prefab`, delete the `WeaponModel` cube. The gun in the hand replaces it.
+
+   <Predict ask="you equip the sword again. What happens to the left hand?">
+   IK stops holding it. The sword has no hand handles and no Weapon Model with its name, so the left hand follows the animation again.
+   </Predict>
+
+</Steps>
+
+**Values you changed on the gun in the hand**
+
+<UnityInspector
+  objectName="RifleHandModel"
+  caption="If Weapon ID does not match the weapon’s name, the gun never appears."
+  components={[
+    {
+      type: 'WeaponModel',
+      fields: [
+        { name: 'Weapon ID', to: 'BasicRifleWeapon' },
+        { name: 'Target Model', to: 'Gun' },
+        { name: 'Aim Weapon Model At Target', to: 'On' },
+        { name: 'Lock Vertical Rotation', to: 'On' },
+        { name: 'Override Weapon Use Transform', to: 'On' },
+        { name: 'Weapon Use Transform', to: 'Muzzle' },
+        { name: 'Use IK', to: 'On' },
+        { name: 'Left Hand Handle', to: 'LeftHandHandle' },
+        { name: 'Bind Feedbacks', to: 'Off' },
+      ],
+    },
+  ]}
+/>
+
+## Fit the grip
+
+<Steps>
+
+1. Press **Play**, then pause with the rifle equipped.
+2. Move and rotate `Gun` until its grip sits in the right hand.
+3. Move and rotate `LeftHandHandle` until the left hand holds the front of the gun.
+4. Write the numbers down. Stop Play mode. Type them into the prefab. Unity does not keep changes made during Play.
+
+</Steps>
+
+## Free the hand during reloads
+
+During a reload, the left hand must leave the gun. IK would keep it there.
+
+<Steps>
+
+1. On `PlayerCharacter`, add **Character Disable IK On Reload**.
+2. **Bound Weapon IK**: drag in the Weapon IK you added above. The component does not find it by itself.
+3. **Detach Left Hand** on, **Detach Right Hand** off.
+4. **Weapon Models**: add `RifleHandModel`, and keep **Disable Aim Weapon Model At Target During Reload** on.
+
+</Steps>
+
+**Values you changed for reloading**
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[
+    {
+      type: 'CharacterDisableIKOnReload',
+      fields: [
+        { name: 'Bound Weapon IK', to: 'your Weapon IK' },
+        { name: 'Detach Left Hand', to: 'On' },
+        { name: 'Detach Right Hand', to: 'Off' },
+        { name: 'Disable Aim Weapon Model At Target During Reload', to: 'On' },
+        { name: 'Weapon Models', to: '1 item: RifleHandModel' },
+      ],
+    },
+  ]}
+/>
+
+The hand is free for the weapon’s **Reload Time**. Then it goes back.
+
+:::tip[With the Inventory Engine]
+A weapon from the inventory is found by its **Item ID**, not its Weapon Name. If you made an item called `RifleItem` in module 6, type `RifleItem` in **Weapon ID**. If the gun must work both ways, make the Item ID and the Weapon Name the same text.
+:::
+
+:::tip[Related helpers]
+A gun with its own moving parts can have its own Animator: turn **Add Animator** on in Weapon Model and set **Target Animator**. To free the hands during a roll or a strike, there is **Weapon IK Disabler**; do not combine it with Character Disable IK On Reload. See [animation helpers](/tde/reference/animation-helpers/#hands-and-held-weapons).
+:::
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/4.3/</code>):</strong> Add a clip of the rifle held in both hands while strafing and reloading, with <code>LeftHandHandle</code> shown in the Scene view.
+</div>
+
+## Spot the mistake
+
+<SpotMistake id="4.3" />
+
+## Verification check
+
+<Checkpoint
+  moduleId="4.3"
+  checks={[
+    "The rifle appears in the right hand when BasicRifleWeapon is equipped, and only then.",
+    "The left hand stays on the front of the gun while walking, strafing and turning.",
+    "Bullets start at the end of the barrel and hit the dummy.",
+    "During a reload the left hand leaves the gun, then returns."
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "No gun appears in the hand, and there is no error.",
+      cause: "Weapon ID is not the same as the Weapon Name (or the Item ID, with the inventory), or RifleHandModel was switched off at the start.",
+      fix: "Make the two texts exactly the same and keep RifleHandModel switched on. The component hides Gun by itself."
+    },
+    {
+      symptom: "The gun appears but the left hand ignores it.",
+      cause: "IK Pass is off, the avatar is not Humanoid, Use IK is off, or Left Hand Handle is empty.",
+      fix: "Check all four."
+    },
+    {
+      symptom: "The left hand leaves the gun only while firing.",
+      cause: "IK Pass is ticked on the Base Layer but not on UpperBody, or the mask switched the hand IK markers off.",
+      fix: "Tick IK Pass on UpperBody and keep the hand IK markers green in the UpperBody mask."
+    },
+    {
+      symptom: "A NullReferenceException appears when the rifle is equipped.",
+      cause: "Use IK is on but there is no Weapon IK on the object with the Animator, or Auto IK is off on Character Handle Weapon.",
+      fix: "Add Weapon IK to the object that has the Animator, and keep Auto IK on."
+    },
+    {
+      symptom: "The head tilts down toward the gun.",
+      cause: "Head Weights Max is 1, so the head looks at the left-hand target.",
+      fix: "Set Max to 0."
+    },
+    {
+      symptom: "The wrist is bent the wrong way.",
+      cause: "IK copies the handle's rotation to the hand.",
+      fix: "Rotate LeftHandHandle until the wrist looks natural."
+    },
+    {
+      symptom: "The gun points sideways or backwards.",
+      cause: "The component turns RifleHandModel like the weapon, so the barrel must point along its +Z.",
+      fix: "Rotate Gun, not RifleHandModel, until the barrel points along +Z."
+    },
+    {
+      symptom: "Bullets come from the side of the character instead of the barrel.",
+      cause: "The weapon still shoots from its own starting point at the hand socket.",
+      fix: "Turn Override Weapon Use Transform on and assign Muzzle."
+    }
+  ]}
+/>
+
+## Your turn
+
+Add a shotgun that uses the rifle animations. Do it **without looking back**. Write down what must be new, and what you can use again.
+
+<details>
+<summary>Compare with one answer</summary>
+
+- **New:** a weapon prefab `BasicShotgunWeapon` with its own Weapon Name, and a second child under the right hand bone with its own Weapon Model, gun shape, `LeftHandHandle` and `Muzzle`. Add it to **Weapon Models** on Character Disable IK On Reload.
+- **Reused:** the clips, blend tree, upper-body layer and Weapon IK, because the Weapon Animation ID stays `1`.
+- **Small bullets (pellets):** set **Projectiles Per Shot** and **Spread** as in module 2.3. Set **Invincibility Duration** to `0` on the bullet, so every pellet counts.
+
+</details>
+
+<Sources id="4.3" />
+
+<NextModule
+  id="3.5"
+  title="Movement & a Clean Animator"
+  href="/tde/animation/movement/"
+  summary="Tidy your Animator, then add movement without a weapon, more weapon poses and putting a gun away."
+/>

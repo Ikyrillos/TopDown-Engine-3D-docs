@@ -1,0 +1,129 @@
+---
+title: 6.2 Item Pickers & Auto-Equip
+description: Add world ItemPickers, prefilled AutoPick starting items, and weapon cycling to complete the Version 1 loop.
+---
+
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Sources from '../../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="6.2"
+  goal="Pick up a weapon in the level, or start the game with weapons."
+  needs={[
+    { id: '6.1', label: 'Inventory Engine & Item Assets', href: '/tde/inventory/inventory-setup/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+<Words use={['picker', 'item', 'inventory', 'equip', 'trigger', 'collider', 'spawn']} />
+
+## The idea
+
+There are two ways to give the player an item. Put it in the level as a **picker**, an object you walk into. Or give it to the character when the game starts. Both put it in the same inventory.
+
+## Two ways to get a weapon
+
+1. **Pick it up**: an object on the floor gives you the item when you walk over it (**Item Picker**).
+2. **Start with it**: **Character Inventory** gives you items and equips one when the game starts.
+
+## Steps
+
+<Steps>
+
+1. **Make a pickup.**
+   - In `Sandbox3D`, make an empty GameObject named `SwordPickup` near your spawn point. Add a small shape as a child, so you can see it.
+   - Add a **Box Collider** and tick **Is Trigger**.
+   - Add the **Item Picker** component. It reacts only to objects with the `Player` tag.
+
+2. **Or start with items.** First make a second item, `BlasterItem`, the same way as `SwordItem` (module 6.1), with `BasicBlasterWeapon` as its weapon. Then fill **Character Inventory** on `PlayerCharacter`.
+
+3. **Test the change of weapon.**
+   - Press **Play**.
+   - Walk over `SwordPickup`, or start with items. The sword should appear in your hand.
+   - Press the **Switch Weapon** key (`T` at first) to change between the weapons you carry. Then attack the dummy.
+
+</Steps>
+
+**Values for the pickup**
+
+<UnityInspector
+  objectName="SwordPickup"
+  components={[
+    { builtIn: 'Transform', fields: [{ name: 'Position', from: 'anywhere', to: '(2, 0.5, 2)' }] },
+    { builtIn: 'Box Collider', fields: [{ name: 'Is Trigger', from: 'Off', to: 'On' }] },
+    {
+      type: 'ItemPicker',
+      fields: [
+        { name: 'Item', to: 'SwordItem' },
+        { name: 'Quantity', to: '1' },
+        { name: 'Require Player Tag', to: 'On' },
+      ],
+    },
+  ]}
+/>
+
+**Values to start with items**
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[
+    {
+      type: 'CharacterInventory',
+      fields: [
+        { name: 'Auto Pick Items', to: 'SwordItem × 1, BlasterItem × 1' },
+        { name: 'Auto Equip Weapon On Start', to: 'SwordItem' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/6.2/</code>):</strong> Add a short clip of walking over an <code>Item Picker</code>, seeing the weapon equip in <code>WeaponAttachment</code>, and hitting <code>TargetDummy</code>.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="6.2"
+  checks={[
+    "Walking into SwordPickup puts SwordItem in your inventory.",
+    "Auto Equip Weapon On Start, or Equip in the inventory, puts the weapon in the hand socket.",
+    "The Switch Weapon key changes between your weapons.",
+    "The weapon still does 10 damage to the dummy."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "You walk through the pickup and get nothing.",
+      cause: "Is Trigger is off on the pickup, or the two layers cannot touch.",
+      fix: "Turn Is Trigger on. Check that PlayerCharacter has the Player tag. With Require Player Tag on, other tags are ignored."
+    },
+    {
+      symptom: "Pressing the Switch Weapon key does nothing.",
+      cause: "You have only one weapon, an item’s Item Class is not Weapon, or the SwitchWeapon action has no key.",
+      fix: "Carry two weapon items with different Item IDs and Item Class Weapon. Check SwitchWeapon in TopDownEngineInputActions."
+    }
+  ]}
+/>
+
+<Sources id="6.2" />
+
+<NextModule
+  id="Overview"
+  title="Back to Guide Overview & Learning Map"
+  href="/tde/"
+  summary="See your saved progress."
+  alsoHref="/tde/systems/feedbacks/"
+  alsoLabel="Or go on to 7.1 Feedbacks: make hits feel strong."
+/>

@@ -1,0 +1,59 @@
+---
+title: TopDown Engine 3D build guide
+description: Unofficial modular guide for TopDown Engine 3D. Build from an empty Unity scene to melee and projectile weapons that deal damage.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import ShortestPath from '../../../components/ShortestPath.astro';
+import LearningPathDiagram from '../../../components/diagrams/LearningPathDiagram.astro';
+import ProgressTracker from '../../../components/ProgressTracker.astro';
+
+Go from an empty Unity scene to a character that equips a weapon and does damage, one small module at a time.
+
+:::caution[Unofficial guide, partly tested in Unity]
+This is an independent resource for **TopDown Engine 3D**, not affiliated with More Mountains. A module is marked **Verified** only after its steps have been run in Unity. The eight modules on the shortest path were run on 27 November 2026, with Unity 6000.6.8f1 and TopDown Engine 5.1. All other modules are **Draft**.
+:::
+
+## Shortest path to your first hit
+
+Follow these eight modules in order. Each one starts with a short recall of the last, asks you to predict what Unity will do, and ends with a check. Keep the [glossary](/tde/reference/glossary/) and [values sheet](/tde/reference/values/) open.
+
+<ShortestPath />
+
+## Then add more
+
+<CardGrid>
+  <LinkCard title="2.3 Projectile Weapons" description="A pooled bullet and a blaster, with a firing range to test your values." href="/tde/weapons/projectile-weapon/" />
+  <LinkCard title="2.4 to 2.11 Guns and launchers" description="Pistol, assault rifle, SMG, LMG, shotgun, sniper rifle, rocket launcher and grenade launcher." href="/tde/weapons/pistol/" />
+  <LinkCard title="2.12 Crosshair" description="A mark that follows your mouse, and bullets that go where it points." href="/tde/weapons/crosshair/" />
+  <LinkCard title="7.1 Feedbacks (Feel)" description="Squash, flash, camera shake and sound with MMF Player, no code needed." href="/tde/systems/feedbacks/" />
+  <LinkCard title="7.2 Save and load" description="What the engine saves, and how to save your own data." href="/tde/systems/save-and-load/" />
+  <LinkCard title="7.3 Build your own skill" description="A blast skill on a key, written as your first ability script." href="/tde/systems/custom-skill/" />
+  <LinkCard title="8.1 to 8.3 Camera and Cinemachine" description="Camera ideas with pictures and a camera lab, follow, framing, shake, zones and isometric view." href="/tde/camera/concepts-and-follow/" />
+  <LinkCard title="3.0 Animation basics" description="Eight animation ideas with everyday comparisons. Start here if animation is new to you." href="/tde/animation/basics/" />
+  <LinkCard title="Animation helpers" description="Every parameter the engine writes, and the components that help, on one lookup page." href="/tde/reference/animation-helpers/" />
+  <LinkCard title="3.3 Choosing Mixamo animations" description="Pick clips for rifles, pistols, shotguns and swords, then import them." href="/tde/animation/mixamo-animations/" />
+  <LinkCard title="4.3 Two-hand IK" description="Hold long guns with both hands, with aimed movement and reloads (do 3.4 first)." href="/tde/equip/two-hand-ik/" />
+  <LinkCard title="3.5 to 3.7 Move, hold, aim, put away" description="One tidy Animator with Mixamo clips: movement, weapon poses, quick aim, and a gun that goes to your back." href="/tde/animation/movement/" />
+  <LinkCard title="3.2 Attack timing" description="Turn animation contact frames into weapon delay values." href="/tde/animation/attack-timing/" />
+  <LinkCard title="4.2 Weapon switching" description="Swap between weapons while the game runs." href="/tde/equip/switching/" />
+  <LinkCard title="6.1 Inventory" description="Hold weapons as items and pick them up in the world." href="/tde/inventory/inventory-setup/" />
+</CardGrid>
+
+## How the modules connect
+
+<LearningPathDiagram />
+
+## Your progress
+
+<ProgressTracker />
+
+## What version 1 covers
+
+| Included | Not covered |
+| --- | --- |
+| 3D scenes, characters, melee and projectile weapons, equip, damage | 2D workflows |
+| Animation basics, Animator parameters, Mixamo animation choice, movement, weapon poses, aiming, putting a weapon away, two-hand IK, attack timing | Enemy AI and patrols |
+| Inventory Engine basics and item pickers | Multiplayer, translations |
+| Feedbacks, save and load, your own skills | Skill trees |
+| Camera and Cinemachine | Split screen, 2D cameras |

@@ -1,0 +1,390 @@
+---
+title: 2.12 Crosshair
+description: Add a crosshair that follows the mouse to a TopDown Engine weapon, and make the bullets go where it points.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import CrosshairDiagram from '../../../../components/diagrams/CrosshairDiagram.astro';
+import Predict from '../../../../components/Predict.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import Sources from '../../../../components/Sources.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="2.12"
+  goal="Show a crosshair that follows your mouse while you hold the pistol."
+  needs={[
+    { id: "2.3", label: "Projectile Weapons, with “Aim with the mouse”", href: "/tde/weapons/projectile-weapon/#aim-with-the-mouse" },
+    { id: "2.4", label: "Pistol", href: "/tde/weapons/pistol/" },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Field names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+<Words use={["reticle", "sprite", "aim", "prefab", "component", "inspector"]} />
+
+## The idea
+
+A **crosshair** is the small mark that shows where you aim. Unity and TopDown Engine call it a **reticle**.
+
+You do not write code. **Weapon Aim 3D** already knows how to show a crosshair. You give it two things:
+
+- **Reticle Type**: where the mark lives.
+- **Reticle**: a prefab that is the mark.
+
+| Reticle Type | The mark is | Use it when |
+| --- | --- | --- |
+| `UI` | A picture on the screen. It follows your mouse and keeps the same size. | You aim with the mouse. **Start here.** |
+| `Scene` | An object in the game world. | You want a mark in the world, or you aim with keys or a gamepad. |
+| `None` | Nothing. This is the starting value. | The weapon needs no mark, such as a sword. |
+
+**Picture it:** a `UI` crosshair is a sticker on the window you look through. A `Scene` mark is a chalk cross in the room behind the window.
+
+**Where that stops being true:** a sticker does not move. This one follows your mouse.
+
+The crosshair belongs to **the weapon**, not to the character. Each gun that needs one gets its own setting.
+
+## Before you start
+
+The pistol must already aim with the mouse. Check these. They come from [“Aim with the mouse” in module 2.3](/tde/weapons/projectile-weapon/#aim-with-the-mouse).
+
+- `Pistol` has **Weapon Aim 3D**, with **Aim Control** `Mouse`. If it has no Weapon Aim 3D, add it.
+- On `PlayerCharacter`, **Character Orientation 3D** turns the character to where you aim.
+
+## Part 1: Give the scene a canvas
+
+A screen crosshair needs a **Canvas** to be drawn on. A Canvas is Unity’s flat sheet for things on the screen. The engine finds it through a component named **GUI Manager**. The scene from [module 0.1](/tde/start/test-scene/) has neither. You add them **once for each scene**.
+
+<Steps>
+
+1. If your scene already has a **GUI Manager** (a copied demo scene often does), only check that its **Main Canvas** box is filled. Then go to Part 2.
+
+2. In the top menu, choose **GameObject → UI → Canvas**. Some Unity 6 versions call the menu **UI (Canvas)**. Unity adds a `Canvas` and an `EventSystem`.
+
+3. Select `EventSystem`. If it shows a button named **Replace with InputSystemUIInputModule**, click it.
+
+4. Select `Canvas`. Add the **GUI Manager** component. Drag the `Canvas` object into its **Main Canvas** box. Leave the other boxes empty.
+
+5. Still on `Canvas`, change two values in **Canvas Scaler**, so the crosshair keeps a sensible size on every screen.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="Canvas"
+  components={[
+    {
+      builtIn: 'GUI Manager',
+      fields: [{ name: 'Main Canvas', from: 'None', to: 'Canvas' }],
+    },
+    {
+      builtIn: 'Canvas Scaler',
+      fields: [
+        { name: 'UI Scale Mode', from: 'Constant Pixel Size', to: 'Scale With Screen Size' },
+        { name: 'Reference Resolution', from: '(800, 600)', to: '(1920, 1080)' },
+      ],
+    },
+  ]}
+/>
+
+## Part 2: Build the crosshair
+
+A crosshair is **one picture** on the screen: one Unity **Image** that shows one picture file.
+
+<a class="tde-picture-download not-content" href="/downloads/guide-crosshair.png" download>
+  <img src="/downloads/guide-crosshair.png" alt="A white crosshair with a dark edge: four short lines around a small dot." width="96" height="96" />
+  <span>Download guide-crosshair.png</span>
+</a>
+
+This guide drew that picture, and you may use it in your game. You can use your own instead: a **PNG with a see-through background**, from a source whose licence allows it.
+
+<CrosshairDiagram kind="build" />
+
+<Steps>
+
+1. Drag the picture file into `Assets/_Guide/Sprites/` in Unity. Make the folder if you do not have it.
+
+2. Click the picture in the **Project** window. In the **Inspector**, change **Texture Type** to `Sprite (2D and UI)`. Check that **Sprite Mode** is `Single`. Click **Apply**.
+
+3. Right-click `Canvas` → **UI → Image**. Name it `BasicCrosshair`.
+
+4. In its **Image** component, drag the picture into **Source Image**.
+
+5. Change the other values in the box below. Do **not** click **Set Native Size**: it makes the crosshair as big as the file, which is `128`.
+
+6. Add the component **MMUIFollowMouse** to `BasicCrosshair`. Type that name, with no spaces, in the **Add Component** search box.
+
+7. Drag `BasicCrosshair` into `Assets/_Guide/Prefabs/` to make a prefab. Then **delete it from the Canvas**. The weapon makes its own copy when you equip it.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="guide-crosshair (the picture file)"
+  caption="This is not a component you add. These boxes appear in the Inspector when you click the picture file. Click Apply after you change them."
+  components={[
+    {
+      builtIn: 'Texture Import Settings',
+      fields: [
+        { name: 'Texture Type', from: 'Default', to: 'Sprite (2D and UI)' },
+        { name: 'Sprite Mode', from: 'Single', to: 'Single' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="BasicCrosshair"
+  caption="Set the size with Width and Height. The engine sets Scale back to 1."
+  components={[
+    {
+      builtIn: 'Rect Transform',
+      fields: [
+        { name: 'Width', from: '100', to: '48' },
+        { name: 'Height', from: '100', to: '48' },
+      ],
+    },
+    {
+      builtIn: 'Image',
+      fields: [
+        { name: 'Source Image', from: 'None', to: 'guide-crosshair' },
+        { name: 'Raycast Target', from: 'On', to: 'Off', why: 'So it never gets in the way of clicks on buttons.' },
+        { name: 'Preserve Aspect', from: 'Off', to: 'On', why: 'The picture is never stretched.' },
+      ],
+    },
+  ]}
+/>
+
+:::note[Why it needs MMUIFollowMouse]
+For a `UI` crosshair, the engine only puts a copy on your canvas. It does **not** move it. **MMUIFollowMouse** is the part that moves it with your mouse.
+:::
+
+The **middle** of the picture is the place you aim. If you use your own picture, keep the mark in its middle. To change the colour, change **Color** on the Image. The dark edge of this picture stays dark.
+
+## Part 3: Give it to the weapon
+
+<Steps>
+
+1. Open `Pistol.prefab` and select the top object.
+
+2. In **Weapon Aim 3D**, open the **Reticle** group.
+
+3. Change **Reticle Type** to `UI`. More boxes appear.
+
+4. Drag the `BasicCrosshair` prefab into **Reticle**.
+
+</Steps>
+
+<UnityInspector
+  objectName="Pistol"
+  components={[
+    {
+      type: 'WeaponAim3D',
+      fields: [
+        { name: 'Aim Control', from: 'Mouse', to: 'Mouse' },
+        { name: 'Reticle Type', to: 'UI' },
+        { name: 'Reticle', to: 'BasicCrosshair' },
+        { name: 'Replace Mouse Pointer', to: 'On', why: 'Hides the normal mouse arrow.' },
+        { name: 'Display Reticle', to: 'On' },
+      ],
+    },
+  ]}
+/>
+
+## Part 4: Test it
+
+<Steps>
+
+1. On `PlayerCharacter`, put `Pistol` in **Character Handle Weapon**, **Initial Weapon**.
+
+2. Press **Play** and move the mouse over the Game view.
+
+   <Predict ask="do you see the normal mouse arrow, the crosshair, or both?">
+   Only the crosshair. **Replace Mouse Pointer** hides the arrow.
+   </Predict>
+
+3. Shoot the dummy. Then stop Play mode and put `BasicSwordWeapon` back in **Initial Weapon**.
+
+</Steps>
+
+When you put the weapon away or switch weapons, the engine removes the crosshair. Your mouse arrow comes back, unless the next weapon hides it too. While the game is paused, you see the arrow, not the crosshair.
+
+:::note[Why the arrow may have vanished before today]
+A weapon with **Aim Control** `Mouse` hides the arrow even when **Reticle Type** is `None`, because **Replace Mouse Pointer** is on from the start. The box is only visible after you pick a Reticle Type.
+:::
+
+## Where the engine really aims
+
+Your screen is flat, but the world has height. The engine solves this with an invisible flat sheet at the height of your gun.
+
+<CrosshairDiagram kind="height" />
+
+**Picture it:** a glass table top, as high as your gun. You point at a spot on the glass. The bullet slides along the glass to that spot.
+
+**Where that stops being true:** there is no real glass. A box lower than your gun stops nothing, and the bullet flies over it.
+
+So point at the **middle** of a target, not at its feet or the top of its head. At the feet or the head, the real aim point is a little off from where you think it is.
+
+## Make bullets go through the crosshair
+
+Your gun is not in the middle of your body. With the starting value of **Aim Center**, `Owner`, the engine measures the direction from the **middle of the character**. The bullet then flies beside the crosshair, about as far to the side as your gun is from your middle.
+
+<CrosshairDiagram kind="center" />
+
+<Steps>
+
+1. On `Pistol`, in **Weapon Aim 3D**, open the **3D** group.
+2. Change **Aim Center** to `Weapon`.
+3. Press **Play** and move the pointer close to your character. If the gun shakes or turns around there, raise **Mouse Dead Zone Radius** in the **Reticle** group, for example to `1.5`, until it stops.
+
+</Steps>
+
+<UnityInspector
+  objectName="Pistol"
+  components={[
+    {
+      type: 'WeaponAim3D',
+      fields: [{ name: 'Aim Center', to: 'Weapon', why: 'Measure the direction from the gun.' }],
+    },
+  ]}
+/>
+
+## The other kind: a mark in the world
+
+This part is optional. A `Scene` mark needs **no Canvas** and no GUI Manager.
+
+<Steps>
+
+1. Make an empty GameObject named `AimMark`.
+2. Right-click it → **Create Empty** to make a child. Name the child `Picture`.
+3. On `Picture`, add a **Sprite Renderer** and drag the same crosshair picture into **Sprite**.
+4. Still on `Picture`, set **Rotation** to `(90, 0, 0)` so it lies flat, and **Scale** to `(0.5, 0.5, 0.5)`.
+5. Save `AimMark` as a prefab and delete it from the scene.
+6. On a copy of your gun, set **Reticle Type** to `Scene`, drag `AimMark` into **Reticle**, and pick one row from the table.
+
+</Steps>
+
+Turn the **child**, not the top object. With **Rotate Reticle** off, the engine sets the top object’s rotation back to zero all the time.
+
+| You want | Reticle At Mouse Position | Reticle Distance |
+| --- | --- | --- |
+| A mark under your mouse, in the world | On | leave `0` |
+| A mark always in front of the gun, for keys or a gamepad | Off | `5` |
+
+The first one follows your mouse with a small delay.
+
+In both rows the mark floats at the height of your gun, not on the floor. That is normal: it is on the flat sheet. Changing **Reticle Height** alone does not move it.
+
+:::caution[With the camera lean from module 8.2]
+**Move Camera Target Towards Reticle** follows the crosshair when there is one. From reading the engine code, a `UI` crosshair may make that camera jump when the game runs slowly. This is **not tested yet**. If you see it, use a `Scene` mark, or untick the lean.
+:::
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/2.12/</code>):</strong> A short clip of the crosshair moving, with shots that hit the dummy.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="2.12"
+  checks={[
+    "The scene has one Canvas, and GUI Manager has it in Main Canvas.",
+    "In Play mode the crosshair follows the mouse, and the normal arrow is hidden.",
+    "With Aim Center set to Weapon, bullets go through the middle of the crosshair.",
+    "With the sword equipped, there is no crosshair and the arrow is back.",
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "A red NullReferenceException appears when you get the gun, and an object named GUIManager_AutoCreated is in the Hierarchy.",
+      cause: "No GUI Manager was in the scene, or its Main Canvas box is empty.",
+      fix: "Do Part 1: add GUI Manager to the Canvas and drag the Canvas into Main Canvas."
+    },
+    {
+      symptom: "A NullReferenceException that names MMUIFollowMouse repeats all the time in Play mode.",
+      cause: "The BasicCrosshair you built is still on the Canvas. The engine only sets up the copy it makes itself.",
+      fix: "Delete BasicCrosshair from the Canvas. Keep the prefab. The weapon makes its own copy."
+    },
+    {
+      symptom: "You cannot drag the picture into Source Image.",
+      cause: "The picture is still imported as an ordinary texture.",
+      fix: "Click the picture, set Texture Type to Sprite (2D and UI), and click Apply."
+    },
+    {
+      symptom: "The crosshair is a plain white square.",
+      cause: "Source Image is empty.",
+      fix: "Open BasicCrosshair.prefab and drag the picture into Source Image."
+    },
+    {
+      symptom: "A coloured or white box shows around the crosshair.",
+      cause: "Your own picture has no see-through background.",
+      fix: "Use a PNG with a see-through background, or the picture from this page."
+    },
+    {
+      symptom: "The crosshair appears but does not move.",
+      cause: "The crosshair prefab has no MMUIFollowMouse.",
+      fix: "Open BasicCrosshair.prefab and add MMUIFollowMouse to it."
+    },
+    {
+      symptom: "No crosshair at all, but the mouse arrow is gone.",
+      cause: "Reticle Type is None, or the Reticle box is empty.",
+      fix: "Set Reticle Type to UI and drag BasicCrosshair into Reticle. Check Display Reticle is on."
+    },
+    {
+      symptom: "One gun has a crosshair and another does not.",
+      cause: "The crosshair is a setting on each weapon.",
+      fix: "Set Reticle Type and Reticle on each gun that needs it."
+    },
+    {
+      symptom: "The crosshair stays the same size when you change its Scale.",
+      cause: "The engine sets the top object's Scale to 1 when it makes the copy.",
+      fix: "Change Width and Height instead."
+    },
+    {
+      symptom: "The Console fills with input errors after you add the Canvas.",
+      cause: "The new EventSystem uses Unity's old input module.",
+      fix: "Select EventSystem and click Replace with InputSystemUIInputModule."
+    },
+    {
+      symptom: "Bullets fly beside the crosshair.",
+      cause: "Aim Center is still Owner, so the direction is measured from the middle of the character.",
+      fix: "Set Aim Center to Weapon."
+    }
+  ]}
+/>
+
+## Your turn
+
+The shotgun needs a different crosshair from the pistol: a wider one, because its shots spread. Make `ShotgunCrosshair` **without looking back at the steps**, and give it to the shotgun.
+
+<details>
+<summary>Compare with one answer</summary>
+
+- Copy `BasicCrosshair.prefab` with **Ctrl+D** and name the copy `ShotgunCrosshair`.
+- Set its **Width** and **Height** to `72`. The picture grows with them. You can also change **Color**, or use a different picture, such as a ring.
+- On the shotgun: **Weapon Aim 3D** with **Aim Control** `Mouse`, **Reticle Type** `UI`, **Reticle** `ShotgunCrosshair`.
+
+This crosshair is only a picture. It does not show the exact spread.
+
+</details>
+
+<Sources id="2.12" />
+
+<NextModule
+  id="4.2"
+  title="Runtime Equip & Weapon Switching"
+  href="/tde/equip/switching/"
+  summary="Swap between your weapons while the game runs."
+/>

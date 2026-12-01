@@ -52,7 +52,7 @@ for (const tilt of [15, 45, 90]) {
 }
 
 // the confiner box on module 8.3 must let the camera stop evenly in every direction
-const page = readFileSync(new URL('../src/content/docs/camera/zones-and-isometric.mdx', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../src/content/docs/tde/camera/zones-and-isometric.mdx', import.meta.url), 'utf8');
 const vector = (name) => {
   const hit = page.match(new RegExp(`name: '${name}', from: '[^']*', to: '\\(([^)]*)\\)'`));
   assert.ok(hit, `no ${name} on the confiner box`);

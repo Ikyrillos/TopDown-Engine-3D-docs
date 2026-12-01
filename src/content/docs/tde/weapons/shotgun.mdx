@@ -1,0 +1,277 @@
+---
+title: 2.8 Shotgun
+description: Build a pump-style shotgun in TopDown Engine, eight pellets in a spread, short range, and why pellet invincibility must be zero.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Predict from '../../../../components/Predict.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import Sources from '../../../../components/Sources.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="2.8"
+  goal="Make a shotgun: one click sends eight pellets, strong close up."
+  needs={[
+    { id: "2.3", label: "Projectile Weapons (Parts 1 to 3)", href: "/tde/weapons/projectile-weapon/" },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Field names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+<Words use={["prefab", "pellet", "spread", "magazine", "reload", "range", "invincibility", "recoil"]} />
+
+## The idea
+
+A shotgun sends **many small pellets at once**, in a fan shape. Think of throwing a handful of sand: close up it all hits the target, far away most of it misses.
+
+| This weapon | |
+| --- | --- |
+| Fires | 8 pellets for each click |
+| Damage for each pellet | 5 (40 if all hit) |
+| Clicks to destroy the 30 health dummy | 1 close up |
+| Fastest fire rate | Up to 1 shot every 0.8 seconds |
+| Range | 7.5 units |
+| Magazine / reload | 6 shots / 2.5 seconds |
+
+:::note[Where you start]
+You need `BasicBlasterWeapon` and `BasicBullet` from [module 2.3](/tde/weapons/projectile-weapon/), Parts 1 to 3. This page works on **copies**, so the blaster stays as it is. The numbers are this guide’s starting values. Change them later to suit your game. To compare all the guns, see the [values sheet](/tde/reference/values/#all-guns-side-by-side).
+:::
+
+## Part 1: The pellet
+
+A **pellet** is one of the small bullets. You need only one pellet prefab. The gun fires eight copies of it.
+
+<Steps>
+
+1. In the **Project** window, click `BasicBullet.prefab` and press **Ctrl+D**. Rename the copy `ShotgunPellet`.
+
+2. Double-click `ShotgunPellet` to open it. Select the top object and change the values below.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="ShotgunPellet (the top object)"
+  layer="Projectile"
+  components={[
+    {
+      type: "Projectile",
+      fields: [
+        { name: "Life Time", from: "2", to: "0.25", why: "Seconds the bullet lives." },
+        { name: "Speed", from: "300", to: "300" },
+      ],
+    },
+    {
+      type: "DamageOnTouch",
+      fields: [
+        { name: "Min Damage Caused", from: "10", to: "5" },
+        { name: "Max Damage Caused", from: "10", to: "5" },
+        { name: "Invincibility Duration", from: "0.1", to: "0", why: "Must be 0. All pellets hit at the same moment." },
+      ],
+    },
+  ]}
+/>
+
+## Part 2: The gun
+
+<Steps>
+
+1. In the **Project** window, click `BasicBlasterWeapon.prefab` and press **Ctrl+D**. Rename the copy `Shotgun`.
+
+2. Double-click `Shotgun` to open it. Select the child `WeaponModel` and change its size and position.
+
+3. Select the top object. In **Projectile Weapon**, change the values. Click ▼ to open the **Use**, **Projectiles** and **Magazine** groups.
+
+4. On the same object, find **MM Simple Object Pooler**. Put `ShotgunPellet` in **Game Object To Pool**. A copied gun still fires `BasicBullet` until you do this.
+
+5. Check that the small white wire ball is just in front of the barrel. Shots start there.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="WeaponModel (the child cube)"
+  components={[
+    {
+      builtIn: "Transform",
+      fields: [
+        { name: "Position", from: "(0, 0, 0.3)", to: "(0, 0, 0.4)" },
+        { name: "Scale", from: "(0.15, 0.15, 0.6)", to: "(0.15, 0.15, 0.8)" },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="Shotgun (the top object)"
+  caption="If you tried the extras in module 2.3, your old values may differ. Type the new value anyway."
+  components={[
+    {
+      type: "ProjectileWeapon",
+      fields: [
+        { name: "Trigger Mode", from: "Auto", to: "Semi Auto" },
+        { name: "Time Between Uses", from: "0.25", to: "0.8", why: "Seconds from one shot to the next." },
+        { name: "Time Between Uses Release Interruption", from: "Off", to: "Off", why: "A click that comes too early does nothing." },
+        { name: "Projectile Spawn Offset", from: "(0, 0, 0.7)", to: "(0, 0, 0.9)", why: "Just past the end of the new barrel." },
+        { name: "Projectiles Per Shot", from: "1", to: "8" },
+        { name: "Spread", from: "(0, 0, 0)", to: "(0, 12, 0)", why: "Type 12 in the Y box only." },
+        { name: "Random Spread", from: "On", to: "On", why: "Each shot gets a different angle." },
+        { name: "Magazine Based", from: "Off", to: "On" },
+        { name: "Magazine Size", from: "30", to: "6", why: "6 trigger pulls. One pull costs 1, not 8." },
+        { name: "Auto Reload", from: "Off", to: "On", why: "When the gun is empty, pressing fire starts the reload." },
+        { name: "Reload Time", from: "2", to: "2.5", why: "Seconds." },
+      ],
+    },
+    {
+      type: "MMSimpleObjectPooler",
+      fields: [
+        { name: "Game Object To Pool", from: "BasicBullet", to: "ShotgunPellet", why: "Do not miss this. It decides what comes out." },
+      ],
+    },
+  ]}
+/>
+
+## Part 3: Test it
+
+<Steps>
+
+1. Select `PlayerCharacter`. In **Character Handle Weapon**, put `Shotgun` in **Initial Weapon**.
+
+2. Press **Play**. Stand so that the **barrel** points at `TargetDummy`.
+
+3. Stand **very close** to the dummy and click once. Then run again and click once from farther away.
+
+   <Predict ask="8 pellets do 5 damage each. How many must hit to destroy the 30 health dummy?">
+   Six. Close up, all of them hit. Farther away they spread out and some miss.
+   </Predict>
+
+4. Stop Play mode. Put `BasicSwordWeapon` back in **Initial Weapon**.
+
+</Steps>
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  caption="When the test is done, change it back to BasicSwordWeapon."
+  components={[
+    {
+      type: "CharacterHandleWeapon",
+      fields: [
+        { name: "Initial Weapon", from: "BasicSwordWeapon", to: "Shotgun", why: "Only for this test." },
+      ],
+    },
+  ]}
+/>
+
+## Extra: push back when you fire
+
+**Recoil** pushes the character backwards. `5` is a number to try, not a tested value.
+
+<UnityInspector
+  objectName="Shotgun"
+  components={[
+    {
+      type: "ProjectileWeapon",
+      fields: [
+        { name: "Recoil Force", to: "5", why: "It is in the Recoil group." },
+      ],
+    },
+  ]}
+/>
+
+## Animation (optional)
+
+A long gun uses the **rifle** set: see [3.3 Choosing Mixamo animations](/tde/animation/mixamo-animations/). To hold it with two hands, follow [4.3 Two-hand IK](/tde/equip/two-hand-ik/).
+
+<UnityInspector
+  objectName="Shotgun"
+  components={[
+    {
+      type: "ProjectileWeapon",
+      fields: [
+        { name: "Weapon Animation ID", to: "1", why: "Nothing changes until your Animator reads it (module 3.4)." },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/2.8/</code>):</strong> A screenshot of the eight pellets in the air.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="2.8"
+  checks={[
+    "Shotgun has your new size, and its pooler makes ShotgunPellet.",
+    "One close shot destroys the dummy.",
+    "After the magazine is empty, the weapon reloads and fires again.",
+    "BasicBlasterWeapon still works as before.",
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The weapon does 10 damage, not the damage on this page.",
+      cause: "The pooler still makes BasicBullet. A copied weapon keeps the old setting.",
+      fix: "On the weapon, set MM Simple Object Pooler, Game Object To Pool to ShotgunPellet."
+    },
+    {
+      symptom: "Nothing happens when you fire after some shots.",
+      cause: "The magazine of 6 is empty.",
+      fix: "Press fire again, or your Reload key, and wait for the Reload Time."
+    },
+    {
+      symptom: "Shots do not hit anything.",
+      cause: "The shot goes where the barrel points, and the barrel is on the character’s right side.",
+      fix: "Point the barrel at the dummy, not the middle of your body. For mouse aim, see the extras in module 2.3."
+    },
+    {
+      symptom: "A close shot takes only 5 health.",
+      cause: "The pellet’s Invincibility Duration is above 0, so only the first pellet counts.",
+      fix: "Set Invincibility Duration to 0 on ShotgunPellet."
+    },
+    {
+      symptom: "All pellets fly in one line.",
+      cause: "Spread is still (0, 0, 0).",
+      fix: "Set Spread to (0, 12, 0)."
+    },
+  ]}
+/>
+
+## Your turn
+
+Make a **long barrel** shotgun that reaches farther and spreads less. First decide which values must change, **without looking back at the steps**.
+
+<details>
+<summary>Compare with one answer</summary>
+
+- **Spread** `(0, 7, 0)` on the gun.
+- **Life Time** `0.4` on `ShotgunPellet`. The range becomes 30 × 0.4 = 12 units.
+
+</details>
+
+:::note
+The engine’s magazine reloads all shells together. Loading one shell at a time is not a built-in setting that this guide covers.
+:::
+
+<Sources id="2.8" />
+
+<NextModule
+  id="2.9"
+  title="Sniper Rifle"
+  href="/tde/weapons/sniper-rifle/"
+  summary="Hit at once, with no flying bullet."
+/>

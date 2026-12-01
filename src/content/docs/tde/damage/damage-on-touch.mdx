@@ -1,0 +1,133 @@
+---
+title: 5.1 Damage On Touch & Layer Masks
+description: Configure Damage On Touch, Target Layer Mask, damage values, and knockback between your Melee Weapon and TargetDummy.
+---
+
+import Words from '../../../../components/Words.astro';
+import SpotMistake from '../../../../components/SpotMistake.astro';
+import Predict from '../../../../components/Predict.astro';
+import Sources from '../../../../components/Sources.astro';
+import Recall from '../../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import DamageFlowDiagram from '../../../../components/diagrams/DamageFlowDiagram.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="5.1"
+  goal="Check that each swing does exactly 10 damage to the dummy."
+  needs={[
+    { id: '1.4', label: 'Target Dummy with Health', href: '/tde/character/dummy/' },
+    { id: '4.1', label: 'Hand Socket & Grip Offset', href: '/tde/equip/hand-socket/' },
+  ]}
+  engineVersion="TDE 5.1 · Unity 6000.6.8f1"
+  verifiedDate="2026-11-27"
+  verifiedNote="Tested in Unity on 27 November, before this page was reworded. The values you type did not change. The starting values in the boxes are new and not tested yet."
+  shortestPath={true}
+/>
+
+<Recall id="5.1" />
+
+<Words use={['damageArea', 'layer', 'layerMask', 'collider', 'knockback', 'invincibility', 'trigger']} />
+
+## The idea
+
+Think of four doors in a row. A hit must pass through all of them. The damage area is on. The target’s layer is in the list. The object that was hit has **Health**. Unity lets the two objects touch. When a hit does nothing, one door is closed. Check them one at a time.
+
+<DamageFlowDiagram />
+
+## The four checks
+
+A hit counts only when **all four** are true at the same moment:
+
+1. The sword has switched its damage area on (during **Active Duration**).
+2. The target’s **layer** is ticked in **Target Layer Mask** (here `Enemies`).
+3. The object that has the **collider** also has **Health** (or points to a shared one with **Master Health**).
+4. Unity lets the two touch, and **Immune To Damage** is off on the target.
+
+## Steps
+
+<Steps>
+
+1. Open `BasicSwordWeapon.prefab`. In **Melee Weapon**, open the **Damage Caused** group. You set these in module 2.2. Check them now.
+   - Tick only `Enemies` in **Target Layer Mask**. Never tick `Player`, or you will hurt yourself.
+   - **Knockback** is the push the target gets. Leave it as `No Knockback` while you test a dummy that stands still.
+   - **Invincibility Duration** is set on the weapon, not on the target.
+
+2. In `Sandbox3D`, check that `TargetDummy` is on the `Enemies` layer, and that its **Box Collider** and **Health** are on the same object.
+
+   <Predict ask="if the dummy were left on the Default layer, what would a swing do?">
+   Nothing. `Default` is not in the Target Layer Mask, so health stays at 30.
+   </Predict>
+
+3. Open **Edit → Project Settings → Physics**. Check that your weapon’s layer (often `Default` or `Player`) can touch `Enemies`.
+
+</Steps>
+
+**Values to check**
+
+<UnityInspector
+  objectName="BasicSwordWeapon (the prefab)"
+  caption="The engine copies these to the damage area it creates. Change them here, on the weapon."
+  components={[
+    {
+      type: 'MeleeWeapon',
+      fields: [
+        { name: 'Target Layer Mask', from: 'Enemies', to: 'Enemies' },
+        { name: 'Min Damage Caused', from: '10', to: '10' },
+        { name: 'Max Damage Caused', from: '10', to: '10' },
+        { name: 'Knockback', to: 'No Knockback' },
+        { name: 'Invincibility Duration', from: '0.3', to: '0.3' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/5.1/</code>):</strong> Add an Inspector capture of <code>Melee Weapon</code>'s Damage settings side-by-side with <code>TargetDummy</code>'s Layer and <code>Health</code> component.
+</div>
+
+## Spot the mistake
+
+<SpotMistake id="5.1" />
+
+## Verification Check
+
+<Checkpoint
+  moduleId="5.1"
+  checks={[
+    "Target Layer Mask has Enemies ticked and Player not ticked.",
+    "Min/Max Damage Caused are both 10 (3 hits = 30 HP).",
+    "In the Layer Collision Matrix, the weapon’s layer can touch Enemies.",
+    "The dummy’s collider and Health are on the same object."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The sword goes through the dummy. No damage and no error.",
+      cause: "The dummy’s layer is not ticked in Target Layer Mask, or the Layer Collision Matrix does not let Default touch Enemies.",
+      fix: "Check that the dummy’s Layer (top of the Inspector) is Enemies, that Target Layer Mask is Enemies, and that the matrix box is ticked."
+    },
+    {
+      symptom: "One swing destroys the dummy at once.",
+      cause: "Melee Weapon Invincibility Duration is shorter than Active Duration, so the same swing damages the dummy more than once.",
+      fix: "Set Melee Weapon → Invincibility Duration to 0.3, which is longer than Active Duration 0.2."
+    }
+  ]}
+/>
+
+<Sources id="5.1" />
+
+<NextModule
+  id="5.3"
+  title="Shortest Path Integration Check: 3-Hit Dummy Kill"
+  href="/tde/damage/first-hit-check/"
+  summary="Test everything together: three hits take the dummy from 30 health to 0."
+/>

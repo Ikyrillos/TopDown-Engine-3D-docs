@@ -18,7 +18,7 @@ const renamed = Object.entries(catalogue).filter(
 
 const pages = readdirSync(docs, { recursive: true })
   .map(String)
-  .filter((f) => f.endsWith('.mdx') && !f.startsWith('reference'));
+  .filter((f) => f.endsWith('.mdx') && !f.split(/[\\/]/).includes('reference'));
 
 const found = [];
 let snapshots = 0;

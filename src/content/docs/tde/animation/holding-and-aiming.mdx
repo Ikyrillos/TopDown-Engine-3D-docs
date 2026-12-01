@@ -1,0 +1,303 @@
+---
+title: 3.6 Holding & Aiming
+description: Choose how TopDown Engine characters hold rifles, pistols and swords with Mixamo clips, add a pistol hold pose on the upper body, and make mouse aiming quick and smooth.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Predict from '../../../../components/Predict.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import Sources from '../../../../components/Sources.astro';
+import NextModule from '../../../../components/NextModule.astro';
+import AnimatorPlanDiagram from '../../../../components/diagrams/AnimatorPlanDiagram.astro';
+
+<ModuleHeader
+  id="3.6"
+  goal="Hold a pistol and a rifle each in their own way, and aim without delay."
+  needs={[
+    { id: '3.5', label: 'Movement & a Clean Animator', href: '/tde/animation/movement/' },
+    { id: '4.3', label: 'Two-Hand IK for Long Guns', href: '/tde/equip/two-hand-ik/' },
+    { id: '2.4', label: 'Pistol', href: '/tde/weapons/pistol/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+Names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
+
+<Words use={['stance', 'aim', 'grip', 'socket', 'ik', 'bone', 'animatorLayer', 'avatarMask', 'clip', 'reload']} />
+
+## The idea
+
+A weapon you hold is three separate things. Change each one in its own place.
+
+| Part | What it is | Where it is |
+| --- | --- | --- |
+| The **rules** | Damage, fire rate, bullets | The weapon prefab, held at **Weapon Attachment** |
+| The **look** | The gun the player sees | A **Weapon Model** on the right hand bone |
+| The **pose** | How the body and arms move | Your Animator |
+
+**Picture it:** a stage play. The gun the audience sees is a **prop**. The bang is made **backstage**, by the weapon you cannot see. The actor’s arms show how the gun is held.
+
+**Where that stops being true:** people backstage can look at the prop. Your weapon cannot, so you must tell it where the tip of the barrel is. That is **Weapon Use Transform**.
+
+Two keys join the three parts. **Weapon Name** is the text key. **Weapon Animation ID** is the number key: the engine writes it as `WeaponEquippedID`. With no weapon, that number is `-1`.
+
+<AnimatorPlanDiagram kind="keys" />
+
+## Decide the pose for each weapon
+
+First the **legs**. Ask: **does the body turn to face the mouse while I hold this weapon?** A weapon with **Weapon Aim 3D** does that. Then you also walk backwards and sideways, so the legs need a blend tree with four directions, as in [module 3.4](/tde/animation/aimed-movement/). `UnarmedMove` has forward clips only.
+
+**Picture it:** a runner looks where they run. A goalkeeper keeps watching the ball while stepping back and sideways. An aimed weapon turns your character into a goalkeeper.
+
+**Where that stops being true:** a goalkeeper can invent any step. Your blend tree can only mix the clips you gave it.
+
+<AnimatorPlanDiagram kind="facing" />
+
+Then the **arms**. A standing pose on the `UpperBody` layer is enough.
+
+| Weapon | ID | Legs | Arms (`UpperBody`) | IK |
+| --- | --- | --- | --- | --- |
+| Rifle, SMG, shotgun | `1` | `RifleMove` | `Fire`, `Reload` | Left hand |
+| Pistol | `2` | `PistolMove`, or borrow `RifleMove` | `PistolHold`, `PistolFire`, `PistolReload` | None |
+| Sword (no mouse aim) | `0` | `UnarmedMove` | Your swing (3.2) | None |
+
+## Put the pistol in the hand
+
+This is the same method as [module 4.3](/tde/equip/two-hand-ik/), without IK.
+
+<Steps>
+
+1. In `Pistol.prefab`, give the weapon a **Weapon Name**, and the two Animator names shown in the box below. Delete its `WeaponModel` cube. If the prefab has no **Weapon Aim 3D**, add it: mouse aim was an optional extra in [module 2.3](/tde/weapons/projectile-weapon/).
+
+2. In `PlayerCharacter.prefab`, make an empty child of the right hand bone (`mixamorig:RightHand`) named `PistolHandModel`. Keep it switched on.
+
+3. Inside it, make a child named `PistolGun`: a short shape with **no collider**, barrel along `+Z`. At its tip, make an empty object `PistolMuzzle`.
+
+4. Add **Weapon Model** to `PistolHandModel` and fill it in.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="Pistol (the weapon prefab)"
+  components={[
+    {
+      type: 'ProjectileWeapon',
+      fields: [
+        { name: 'Weapon Name', from: 'your value', to: 'Pistol' },
+        { name: 'Weapon Animation ID', from: '2', to: '2' },
+        { name: 'Single Use Animation Parameter', to: 'Shoot' },
+        { name: 'Reload Start Animation Parameter', to: 'Reload' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="PistolHandModel"
+  components={[
+    {
+      type: 'WeaponModel',
+      fields: [
+        { name: 'Weapon ID', to: 'Pistol' },
+        { name: 'Target Model', to: 'PistolGun' },
+        { name: 'Override Weapon Use Transform', to: 'On' },
+        { name: 'Weapon Use Transform', to: 'PistolMuzzle' },
+        { name: 'Use IK', to: 'Off' },
+        { name: 'Bind Feedbacks', to: 'Off' },
+      ],
+    },
+  ]}
+/>
+
+## Give the pistol legs
+
+Choose one.
+
+- **You have pistol walk and run clips for four directions:** build a `PistolMove` blend tree like `RifleMove`. Go in with `WeaponEquippedID` **Equals** `2`, and out with **NotEqual** `2`.
+- **You do not:** borrow the rifle legs. The arms pose below covers the rifle arms.
+
+To borrow the rifle legs:
+
+<Steps>
+
+1. Add a second arrow `UnarmedMove` → `RifleMove`, with `WeaponEquippedID` **Equals** `2`, and **Has Exit Time** off.
+
+2. On the arrow `RifleMove` → `UnarmedMove`, keep **NotEqual** `1` and add a second condition, **NotEqual** `2`. An arrow needs **all** its conditions.
+
+</Steps>
+
+<AnimatorPlanDiagram kind="graph" pistol />
+
+## Add the pistol poses
+
+Search Mixamo for `pistol idle`, `pistol shooting` and `pistol reload`. **Loop Time** is on for the idle only. If you made pistol states in the practice at the end of module 3.4, delete them first. The states below replace them.
+
+<Steps>
+
+1. In the `UpperBody` layer, add three states: `PistolHold`, `PistolFire`, `PistolReload`.
+
+2. Add these arrows:
+
+   | From → To | Condition | Has Exit Time |
+   | --- | --- | --- |
+   | Empty → `PistolHold` | `WeaponEquippedID` **Equals** `2` | Off |
+   | `PistolHold` → Empty | `WeaponEquippedID` **NotEqual** `2` | Off |
+   | `PistolHold` → `PistolFire` | `Shoot` `true` | Off |
+   | `PistolFire` → `PistolHold` | none | On |
+   | `PistolHold` → `PistolReload` | `Reload` `true` | Off |
+   | `PistolReload` → `PistolHold` | none | On |
+
+3. On your two old arrows, Empty → `Fire` and Empty → `Reload`, add a second condition: `WeaponEquippedID` **Equals** `1`.
+
+   <Predict ask="you skip step 3 and shoot the pistol while the layer is in Empty. What could play?">
+   The rifle's Fire, because that arrow only looks at Shoot.
+   </Predict>
+
+4. Make the `PistolReload` state as long as the reload: **Speed** = clip seconds ÷ **Reload Time**.
+
+5. Set the pistol as **Initial Weapon**, press **Play**, walk, shoot and reload.
+
+</Steps>
+
+The pose from the `idle` clip now holds the arms up while the legs move underneath. If the arms look twisted while running, check the **Avatar Mask**, then try a pose clip where the chest faces forward.
+
+## Make the aim exact
+
+The gun has its own smoothing: **Weapon Aim 3D → Weapon Rotation Speed**. It starts at `1`. `0` points the gun, and its bullets, straight at the mouse.
+
+Your gun sits inside `Model`, so the body also carries it round. With an `Instant` body turn you may see no difference. With a `Smooth` body turn, or a body that does not face the aim, `1` leaves the gun behind. Set `0` on every weapon you aim.
+
+**Values you changed**
+
+<UnityInspector
+  objectName="Each gun prefab (BasicRifleWeapon, Pistol)"
+  components={[
+    {
+      type: 'WeaponAim3D',
+      fields: [
+        { name: 'Aim Control', from: 'your value', to: 'Mouse', why: 'For a gamepad right stick, use Secondary Movement.' },
+        { name: 'Weapon Rotation Speed', to: '0', why: 'No smoothing for the gun.' },
+      ],
+    },
+  ]}
+/>
+
+The **body** turns by its own setting. `Instant` is sharp. `Smooth` looks softer. Try both and keep the one that feels right.
+
+<UnityInspector
+  objectName="PlayerCharacter"
+  components={[
+    {
+      type: 'CharacterOrientation3D',
+      fields: [
+        { name: 'Rotation Mode', from: 'Both', to: 'Both' },
+        { name: 'Weapon Rotation Speed', to: 'Smooth' },
+        { name: 'Rotate To Face Weapon Direction Speed', from: '10', to: '15', why: 'A number to try. Higher turns faster.' },
+      ],
+    },
+  ]}
+/>
+
+:::note[Two settings with almost the same name]
+**Weapon Aim 3D → Weapon Rotation Speed** turns the **gun**. It is a number. **Character Orientation 3D → Weapon Rotation Speed** turns the **body**. It is a list.
+:::
+
+## Test the aim
+
+Aim in one direction and walk in another. This finds almost every mistake.
+
+| Aim | Walk | You should see |
+| --- | --- | --- |
+| Up | `W` | Forward clip |
+| Up | `S` | Backward clip |
+| Up | `D` | Sideways-right clip |
+| Right | `W` | Sideways-left clip |
+
+Then move the mouse in a fast circle. The gun should keep up with it. With a `Smooth` body turn, the gun can lead the body for a moment.
+
+## What you do not need yet
+
+- Clips for turning on the spot.
+- Aiming up and down. A top-down gun stays level (**Lock Vertical Rotation** in Weapon Model).
+- Extra rigging packages for aim poses.
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/3.6/</code>):</strong> A short clip of the pistol hold while running, then a fast mouse circle with a Smooth body turn.
+</div>
+
+## Verification check
+
+<Checkpoint
+  moduleId="3.6"
+  checks={[
+    "The pistol appears in the right hand, and its arms pose holds while you run.",
+    "With the pistol, walking backwards plays a backward clip, not the forward one.",
+    "Shooting and reloading the pistol play the pistol clips, not the rifle clips.",
+    "The rifle still plays its own clips and keeps the left hand on the gun.",
+    "The gun points at the mouse, also while you move the mouse fast."
+  ]}
+/>
+
+## Common failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "No pistol appears in the hand.",
+      cause: "Weapon ID in Weapon Model is not the same text as the weapon's Weapon Name, or the model object is switched off.",
+      fix: "Make both Pistol, and keep PistolHandModel switched on."
+    },
+    {
+      symptom: "The arms do not change for the pistol.",
+      cause: "Weapon Animation ID is not 2, or the UpperBody layer weight is 0.",
+      fix: "Check the pistol prefab and the layer settings."
+    },
+    {
+      symptom: "The pistol arms flicker between two poses.",
+      cause: "An arrow from Empty has no weapon condition, or Has Exit Time is on where it should be off.",
+      fix: "Compare every arrow with the table."
+    },
+    {
+      symptom: "The legs run forward while the character walks backwards.",
+      cause: "The pistol is still on UnarmedMove, which has no direction.",
+      fix: "Give the pistol its own blend tree, or borrow RifleMove as above."
+    },
+    {
+      symptom: "The pistol does not follow the mouse.",
+      cause: "The prefab has no Weapon Aim 3D, or Aim Control is not Mouse.",
+      fix: "Add it and set Aim Control to Mouse."
+    },
+    {
+      symptom: "The left hand reaches for a gun that is not there.",
+      cause: "Use IK is on in the pistol's Weapon Model.",
+      fix: "Turn Use IK off."
+    }
+  ]}
+/>
+
+## Your turn
+
+Give the sword an arms pose of its own, so the character holds it ready while running.
+
+<details>
+<summary>Compare with one answer</summary>
+
+The sword uses ID `0`. Give it a number no other weapon uses, for example `5`, on the sword prefab. Add a state `SwordHold` with the sword idle clip, and the same two arrows as `PistolHold`, with `5`. If your swing starts from a state that expects `0`, update that condition too. The legs stay on `UnarmedMove`, because the sword has no mouse aim.
+
+</details>
+
+<Sources id="3.6" />
+
+<NextModule
+  id="3.7"
+  title="Put Away & Draw"
+  href="/tde/animation/put-away-and-draw/"
+  summary="Move the gun to your back and take it out again, with animations."
+/>

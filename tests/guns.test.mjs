@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (page) =>
-  readFileSync(new URL(`../src/content/docs/${page}.mdx`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  readFileSync(new URL(`../src/content/docs/tde/${page}.mdx`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 
 /** The value a page's first snapshot of `field` ends with, optionally after the object `owner`. */
 function value(text, field, owner) {

@@ -1,0 +1,117 @@
+---
+title: 1.2 Spawning via LevelManager
+description: Spawn your 3D player prefab at runtime through LevelManager and verify WASD movement in Sandbox3D.
+---
+
+import Words from '../../../../components/Words.astro';
+import Predict from '../../../../components/Predict.astro';
+import Sources from '../../../../components/Sources.astro';
+import Recall from '../../../../components/Recall.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="1.2"
+  goal="Press Play: your character appears at the spawn point and you can move it."
+  needs={[
+    { id: '0.1', label: 'Minimal 3D Test Scene', href: '/tde/start/test-scene/' },
+    { id: '1.1', label: 'Logic Root & Model Child', href: '/tde/character/root-and-model/' },
+  ]}
+  engineVersion="TDE 5.1 · Unity 6000.6.8f1"
+  verifiedDate="2026-11-27"
+  verifiedNote="Tested in Unity on 27 November, before this page was reworded. The values you type did not change. The starting values in the boxes are new and not tested yet."
+  shortestPath={true}
+/>
+
+<Recall id="1.2" />
+
+<Words use={['spawn', 'prefab', 'scene', 'hierarchy']} />
+
+## The idea
+
+Do not put your player in the scene yourself. Give the player prefab to the **Level Manager**. When the game starts, it creates the player at the **spawn point**. This is also how the engine knows which character is yours.
+
+## Steps
+
+<Steps>
+
+1. Open `Sandbox3D`. Select `LevelManager` in the Hierarchy.
+
+2. In **Level Manager**, find the **Instantiate Characters** heading. Under it, open **Player Prefabs** and set its size to `1`.
+
+3. Drag `Assets/_Guide/Prefabs/PlayerCharacter.prefab` into **Element 0**.
+
+4. Check that **Initial Spawn Point** still shows your `InitialSpawnPoint` object.
+
+5. Our camera does not move yet. If you add a moving Cinemachine camera later, it must follow the player that the Level Manager creates.
+
+   <Predict ask="after you press Play, how many player objects will the Hierarchy hold, and where?">
+   One, named `PlayerCharacter`, at your spawn point. The engine removes Unity's usual `(Clone)` at the end of the name.
+   </Predict>
+
+6. Press **Play**. Move with `W`, `A`, `S` and `D`. The arrow keys do not move the character with the engine’s starting key settings.
+
+7. Look at the Scene view. The character appears standing at the spawn point, drops to the floor, and its `Model` turns as you move.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="LevelManager"
+  components={[
+    {
+      type: 'LevelManager',
+      fields: [
+        { name: 'Player Prefabs', to: '1 item: PlayerCharacter' },
+        { name: 'Initial Spawn Point', from: 'InitialSpawnPoint', to: 'InitialSpawnPoint' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/1.2/</code>):</strong> Add a short clip or screenshot of <code>LevelManager</code> spawning <code>PlayerCharacter</code> and moving across <code>Sandbox3D</code>.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="1.2"
+  checks={[
+    "Player Prefabs, Element 0, is PlayerCharacter.",
+    "On Play, one PlayerCharacter appears at the spawn point.",
+    "W, A, S and D move the character on the floor. It does not sink.",
+    "The nose of Model turns to where you walk."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "Two players appear on Play.",
+      cause: "A copy of PlayerCharacter is still in the scene, and the Level Manager makes a second one.",
+      fix: "Delete the copy in the scene. Keep the prefab only in Player Prefabs."
+    },
+    {
+      symptom: "The player appears, but W, A, S and D do nothing.",
+      cause: "Input System Manager is missing, or Character Movement is disabled or missing on PlayerCharacter.",
+      fix: "Check that Input System Manager is on, with Player ID Player1, and that Character Movement is on."
+    }
+  ]}
+/>
+
+<Sources id="1.2" />
+
+<NextModule
+  id="1.4"
+  title="Target Dummy with Health"
+  href="/tde/character/dummy/"
+  summary="Make a practice target with Health, so you have something to hit."
+/>

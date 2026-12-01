@@ -1,0 +1,120 @@
+---
+title: 3.2 Attack Timing & Calculator
+description: Align Melee Weapon Initial Delay, Delay Before Use, and Active Duration with animation clip contact frames using the interactive calculator.
+---
+
+import Words from '../../../../components/Words.astro';
+import UnityInspector from '../../../../components/UnityInspector.astro';
+import Sources from '../../../../components/Sources.astro';
+import { Steps } from '@astrojs/starlight/components';
+import ModuleHeader from '../../../../components/ModuleHeader.astro';
+import AttackTimingDiagram from '../../../../components/diagrams/AttackTimingDiagram.astro';
+import TimingCalculator from '../../../../components/TimingCalculator.astro';
+import Checkpoint from '../../../../components/Checkpoint.astro';
+import Troubleshoot from '../../../../components/Troubleshoot.astro';
+import NextModule from '../../../../components/NextModule.astro';
+
+<ModuleHeader
+  id="3.2"
+  goal="Find when your swing touches, and type those times into the sword."
+  needs={[
+    { id: '2.2', label: 'Melee Weapon Setup', href: '/tde/weapons/melee-weapon/' },
+    { id: '3.1', label: 'Animator Parameters & Overrides', href: '/tde/animation/animator-params/' },
+  ]}
+  engineVersion="Pending test (target: TDE 5.1 / Unity 6)"
+  verifiedDate={null}
+/>
+
+<AttackTimingDiagram />
+
+<Words use={['frame', 'clip', 'windUp', 'damageArea', 'state']} />
+
+## The idea
+
+A swing should hurt at the moment the blade looks like it touches, not when you click. Find the **frames** (pictures) of your animation where the blade touches. Turn them into seconds. Then tell the weapon to switch its damage area on only for that time.
+
+## Two different delays
+
+Both are in **Melee Weapon**.
+
+- **Delay Before Use** (group **Use**): waits *before anything starts*, even the animation. Keep it `0`, so your character moves as soon as you click.
+- **Initial Delay** (group **Damage Area Timing**): the animation starts at once, and the damage area switches on after this many seconds.
+
+## Interactive Attack Timing Calculator
+
+Look at your attack animation in Unity. Write down the first and last frame where the blade touches (**Contact Start Frame**, **Contact End Frame**), the number of frames, and the frames per second. The calculator gives you the seconds to type into **Melee Weapon**.
+
+<TimingCalculator />
+
+## Steps
+
+<Steps>
+
+1. Open your attack animation in Unity’s **Animation** preview. Move to the first frame where the blade reaches the target. Write down the number.
+2. Move to the last frame where the blade should still hurt. Write down the number.
+3. Type the numbers into the calculator above, with the total frames, the frames per second and the state’s speed.
+4. Select your sword and copy the results into **Melee Weapon**. **Time Between Uses** must be at least **Initial Delay** plus **Active Duration**. It can be as long as the whole animation.
+
+</Steps>
+
+**Values you changed**
+
+<UnityInspector
+  objectName="BasicSwordWeapon (the prefab)"
+  components={[
+    {
+      type: 'MeleeWeapon',
+      fields: [
+        { name: 'Delay Before Use', to: '0' },
+        { name: 'Time Between Uses', from: '0.4', to: 'Initial Delay + Active Duration, or more' },
+        { name: 'Time Between Uses Release Interruption', from: 'Off', to: 'Off' },
+        { name: 'Initial Delay', from: '0', to: 'from the calculator' },
+        { name: 'Active Duration', from: '0.2', to: 'from the calculator' },
+      ],
+    },
+  ]}
+/>
+
+<div class="tde-media-slot">
+  <strong>Capture Slot (<code>assets/3.2/</code>):</strong> Add a clip showing the red <code>damage area</code> collider flashing on precisely as the swing animation crosses the target dummy.
+</div>
+
+## Verification Check
+
+<Checkpoint
+  moduleId="3.2"
+  checks={[
+    "Delay Before Use is 0, so the animation starts when you click.",
+    "Initial Delay is the time before the blade touches.",
+    "Active Duration is only the time the blade is touching.",
+    "Time Between Uses is at least Initial Delay + Active Duration, and Time Between Uses Release Interruption is off."
+  ]}
+/>
+
+## Common Failures
+
+<Troubleshoot
+  items={[
+    {
+      symptom: "The dummy is hurt before the sword reaches it.",
+      cause: "Initial Delay is 0, but the animation first lifts the sword (the wind-up).",
+      fix: "Set Initial Delay to: first touching frame ÷ (frames per second × speed). Keep Delay Before Use at 0."
+    },
+    {
+      symptom: "When you click quickly, some swings play but deal no damage.",
+      cause: "You attacked again before the last attack ended, so the new swing did not hurt. Time Between Uses is too short, or Time Between Uses Release Interruption is on.",
+      fix: "Make Time Between Uses at least Initial Delay + Active Duration and turn Time Between Uses Release Interruption off."
+    }
+  ]}
+/>
+
+<Sources id="3.2" />
+
+<NextModule
+  id="4.1"
+  title="Hand Socket & Grip Offset"
+  href="/tde/equip/hand-socket/"
+  summary="Put the sword in the right place in the hand."
+  alsoHref="/tde/animation/mixamo-animations/"
+  alsoLabel="Using guns? Go to 3.3, Choosing Mixamo Animations"
+/>

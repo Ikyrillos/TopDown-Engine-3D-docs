@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const src = fileURLToPath(new URL('../src', import.meta.url));
-const glossary = readFileSync(join(src, 'content/docs/reference/glossary.mdx'), 'utf8');
+const glossary = readFileSync(join(src, 'content/docs/tde/reference/glossary.mdx'), 'utf8');
 const banned = [...glossary.matchAll(/\*Not: ([^*]+?)\.\*/g)].flatMap((m) => m[1].split(',').map((w) => w.trim()));
 assert.ok(banned.length >= 8, 'no banned words found in the glossary');
 

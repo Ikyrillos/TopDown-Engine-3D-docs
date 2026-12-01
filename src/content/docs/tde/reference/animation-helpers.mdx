@@ -1,0 +1,240 @@
+---
+title: Animation helpers and parameters
+description: Every 3D Animator parameter TopDown Engine writes, and the components and feedbacks that help with character animation, with the GameObject each one goes on.
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+A lookup page: find the job, then the component. For the ideas behind it, start with [3.0 Animation Basics](/tde/animation/basics/).
+
+:::caution[Not yet run in Unity]
+Names, types and behaviour here were read from the TopDown Engine 5.1 scripts. Nothing on this page has been tried in the Unity Editor.
+:::
+
+This page covers 3D characters. Names used only by the engine's 2D components are left out.
+
+## Helpers by job
+
+**Goes on** matters: many of these look for the Animator on their own GameObject. "Animator object" means the one you drag into **Character → Character Animator**.
+
+Some of these have no entry in the Add Component menus. Use **Add Component** and search for the name.
+
+### Set up parameters
+
+| Helper | Goes on | What it does |
+| --- | --- | --- |
+| **Character Animation Parameters Initializer** | Animator object | A button adds the engine's parameter names to your Animator Controller |
+| **MM Animation Parameter** | Any object | Lets a button or other Unity event set one parameter on a chosen Animator |
+
+About the initializer:
+
+- It needs a plain Animator Controller. With an Animator Override Controller assigned, it fails with an error.
+- It adds up to 48 names, including 2D ones you can delete.
+- It is written to skip a name that already exists, even if its type is wrong. Afterwards, check the list for copies ending in a number, such as `Speed 0`.
+- It does not add every name below, and none of the names you type on a weapon.
+- By default it removes itself after you press the button.
+
+### Hands and held weapons
+
+| Helper | Goes on | What it does |
+| --- | --- | --- |
+| **Weapon IK** | Animator object | Puts hands on a weapon's handles and turns the head ([4.3](/tde/equip/two-hand-ik/)) |
+| **Weapon Model** | A child under the character, such as the hand bone | Shows the visible weapon whose **Weapon ID** matches, with its handles and muzzle |
+| **Weapon Model Enabler** | The object with Character Handle Weapon | Shows an object chosen by **Weapon Animation ID** and hides the others |
+| **Character Disable IK On Reload** | Character | Lets go of the handles for the reload |
+| **Weapon IK Disabler** | Animator object, beside Weapon IK | Turns hand IK off while chosen animations play |
+
+**Weapon Model or Weapon Model Enabler?** Weapon Model matches the weapon's own ID, so two guns that share animations still look different. The Enabler matches **Weapon Animation ID**: a rifle and a shotgun that both use `1` would both appear. Do not point the Enabler at an object that carries Weapon Model, because Weapon Model cannot be found on an object that starts switched off.
+
+**A gun with its own animation**, such as a moving bolt: on Weapon Model, turn **Add Animator** on and set **Target Animator** to the gun's Animator. The weapon's parameters are then sent to it too. The weapon's **Mirror Character Animator Parameters** option does the same kind of job for the character's values: it copies the parameters that both Animators have.
+
+**Weapon IK Disabler**, for a roll, a melee strike or anything where the hands must leave the weapon:
+
+1. List the `Bool` parameter names in **Animation Parameters Preventing IK**. While any is true, hand IK is off.
+2. Set **Weapon Attachment** to your hand socket, and **Weapon Attachment Parent No IK** to where the socket should hang meanwhile, such as the hand bone. Both are needed.
+3. Leave **Control Weapon Aim** off. It looks for Weapon Aim on this object, and Weapon Aim lives on the weapon.
+
+It switches IK back by turning **Attach Left Hand** and **Attach Right Hand** both on, and it does this as soon as it first runs (it needs **IK Pass**). In [4.3](/tde/equip/two-hand-ik/) the right hand is off; that stays harmless only while no **Right Hand Handle** is set. Use this component or Character Disable IK On Reload, not both, because both change the same boxes.
+
+### Sound, effects and timing
+
+| Helper | Goes on | What it does |
+| --- | --- | --- |
+| **Character Animation Feedbacks** | Animator object | Plays walk and run step feedbacks when a clip asks for them |
+| **MM Offset Animation** | Animator object | Starts the current clip at a random point, so a crowd does not move in step |
+| **MM Animation Modifier** | A state, through **Add Behaviour** | Gives the state a random start point and speed |
+| **MM Stop Motion Animation** | Animator object | Plays in jumps, for a stop-motion look |
+| **MM Squash And Stretch** | An extra object between the logic root and the visuals | Stretches the visuals as they move, without any clip |
+
+MM Animation Modifier and MM Stop Motion Animation change the speed of the whole Animator, every layer included. That also moves the contact frame you timed in [3.2](/tde/animation/attack-timing/).
+
+### Reactions from Feel feedbacks
+
+Add these to an `MMF_Player`, then assign that player to a feedback slot such as a weapon's, an ability's or **Health → Damage MMFeedbacks**.
+
+| Feedback | Group | What it does |
+| --- | --- | --- |
+| **Animation Parameter** | Animation | Sets a Bool, Int, Float or Trigger on the bound Animator |
+| **Animation Crossfade** | Animation | Blends to a named state |
+| **Animator Play State** | Animation | Jumps to a named state, with an optional layer weight |
+| **Animator Speed** | Animation | Changes an Animator's speed, once or over time |
+| **Squash and Stretch** | Transform | Squashes an object's scale |
+| **Wiggle** | Transform | Shakes an object |
+| **Flicker** | Renderer | Flashes a renderer |
+
+### Death and other models
+
+| Helper | Goes on | What it does |
+| --- | --- | --- |
+| **Character Ragdoll on Death** | Character | Hands the body to the ragdoller when Health reaches zero |
+| **MM Ragdoller** | Animator object that has the ragdoll bones | Switches between animation and physics |
+| **MM Ragdoller Ignore** | A part to leave alone, such as a held weapon | Keeps it out of the ragdoll |
+| **Character Switch Model** | Character | Swaps between several character models and binds the new one's Animator |
+
+A ragdoll or a death clip needs the model to stay visible; see [5.2](/tde/damage/health-reactions/). Character Switch Model looks for the Animator on the model object itself, not on its children.
+
+## Parameters the engine writes
+
+You create the ones you need, with this spelling and type. An ability writes only while it is on the character and enabled. "Briefly" means the value is on for a moment, so turn **Has Exit Time** off on a transition that waits for it.
+
+### Character
+
+| Parameter | Type | Meaning |
+| --- | --- | --- |
+| `Idle` | Bool | Standing still |
+| `Grounded` | Bool | On the ground |
+| `Alive` | Bool | Not dead |
+| `CurrentSpeed` | Float | Size of the movement being applied |
+| `xSpeed` | Float | That movement along the world X axis |
+| `ySpeed` | Float | The same, along Y |
+| `zSpeed` | Float | The same, along Z |
+| `xVelocity` | Float | The controller's velocity along X |
+| `yVelocity` | Float | The same, along Y |
+| `zVelocity` | Float | The same, along Z |
+| `TransformVelocityX` | Float | How fast the position really changes along X |
+| `TransformVelocityY` | Float | The same, along Y |
+| `TransformVelocityZ` | Float | The same, along Z |
+| `Random` | Float | A new number from 0 to 1 every frame |
+| `RandomConstant` | Int | A number from 0 to 999, picked once |
+
+Use `Random` in a condition to vary which clip plays. Use `RandomConstant` to give each copy of an enemy its own variant.
+
+### Movement and running
+
+Written by Character Movement (or Character Grid Movement) and Character Run.
+
+| Parameter | Type | Meaning |
+| --- | --- | --- |
+| `Speed` | Float | How fast the character is moving |
+| `Walking` | Bool | Walking; off while running |
+| `Idle` | Bool | Standing still |
+| `Running` | Bool | Running |
+
+### Character Orientation 3D
+
+These compare movement with where the rotating model faces. That is your aim once **Rotation Mode** makes the model face the weapon ([3.4](/tde/animation/aimed-movement/)).
+
+| Parameter | Type | Meaning |
+| --- | --- | --- |
+| `RelativeForwardSpeed` | Float | Forward and back movement, in speed units |
+| `RelativeLateralSpeed` | Float | Sideways movement, in speed units |
+| `RelativeForwardSpeedNormalized` | Float | Direction only, forward part, whatever the speed |
+| `RelativeLateralSpeedNormalized` | Float | Direction only, sideways part |
+| `RemappedForwardSpeedNormalized` | Float | Forward speed as a share of Run Speed (Walk Speed without Character Run) |
+| `RemappedLateralSpeedNormalized` | Float | Sideways speed, the same way |
+| `RemappedSpeedNormalized` | Float | Overall size of those two |
+| `YRotationSpeed` | Float | How much the model is turning, fading to 0 afterwards |
+| `YRotationOffset` | Float | Signed turn made this frame |
+| `YRotationOffsetSmoothed` | Float | The same, smoothed, for leaning or turn-in-place |
+
+### Weapon handling
+
+| Parameter | Type | Meaning |
+| --- | --- | --- |
+| `WeaponEquipped` | Bool | Holding a weapon |
+| `WeaponEquippedID` | Int | The weapon's **Weapon Animation ID**, or `-1` |
+
+**Character Handle Secondary Weapon** writes these same two names. Once it holds a weapon, both handlers share them and only one value survives, so do not rely on them to tell the two hands apart.
+
+### Other abilities
+
+| Parameter | Type | Meaning and ability |
+| --- | --- | --- |
+| `Jumping` | Bool | In a jump (Jump 3D) |
+| `DoubleJumping` | Bool | In a further jump (Jump 3D) |
+| `HitTheGround` | Bool | Briefly, on landing (Jump 3D) |
+| `Dashing` | Bool | Dashing (Dash 3D) |
+| `DashStarted` | Bool | Briefly, as a dash begins (Dash 3D) |
+| `DashingDirectionX` | Float | Dash direction along X (Dash 3D) |
+| `DashingDirectionY` | Float | The same, along Y |
+| `DashingDirectionZ` | Float | The same, along Z |
+| `DamageDashing` | Bool | Dashing, on a character with Damage Dash 3D |
+| `Crouching` | Bool | Crouched and still; also while moving if **Crawl Authorized** is off (Crouch) |
+| `Crawling` | Bool | Moving while crouched, if **Crawl Authorized** is on (Crouch) |
+| `Pushing` | Bool | Pushing something (Push 3D) |
+| `Stunned` | Bool | Stunned (Stun) |
+| `Activating` | Bool | Briefly, on using a button zone (Button Activation) |
+
+A button zone can also fire a `Trigger` of your own name: type it in the zone's **Animation Trigger Parameter Name**.
+
+### Health
+
+Health writes to its **Target Animator**. Left empty, it uses the character's.
+
+| Parameter | Type | Meaning |
+| --- | --- | --- |
+| `Damage` | Trigger | Fires when Health takes damage |
+| `Death` | Trigger | Fires at death; it must exist as a Trigger |
+| `Health` | Float | Current health |
+| `HealthAsInt` | Int | Current health as a whole number |
+
+### Level objects
+
+These drive the Animator of a thing in the level, not your character.
+
+| Parameter | Type | Written by |
+| --- | --- | --- |
+| `SwitchOn` | Bool | **Switch**, to its **Switch Animator** |
+| `Visible` | Bool | **Appear Disappear**, to its **Target Animator** |
+| `Error` | Trigger | A button zone, to its button prompt's Animator |
+
+## Names you type on a weapon
+
+Under **Animation Parameters Names**. An empty field sends nothing. Values go to the character's Animator when **Automatically Bind Animator** is on, and to any Animator in the weapon's own list.
+
+| Field (… Animation Parameter) | Type | On when |
+| --- | --- | --- |
+| **Idle** | Bool | The weapon is at rest |
+| **Start** | Bool | Briefly, as an attack starts |
+| **Delay Before Use** | Bool | Waiting before the attack |
+| **Single Use** | Bool | Briefly, for each shot or swing |
+| **Use** | Bool | From the delay before use to the end of the wait after |
+| **Delay Between Uses** | Bool | Waiting after a use |
+| **Stop** | Bool | Briefly, as the weapon stops |
+| **Reload Start** | Bool | Briefly, as a reload begins |
+| **Reload** | Bool | For the whole reload |
+| **Reload Stop** | Bool | Briefly, as the reload ends |
+| **Equipped** | Bool | This weapon is in hand |
+| **Weapon Angle** | Float | The aim angle (needs Weapon Aim) |
+| **Weapon Angle Relative** | Float | The same angle, or 0 when no character holds the weapon |
+| **Interrupted** | Trigger | The weapon is interrupted; keep **Perform Animator Sanity Checks** off |
+
+A **Combo Weapon** adds one more: **Combo In Progress Animation Parameter**, a Bool, `ComboInProgress` by default.
+
+Do not give a weapon field one of the character names above, such as `Idle`. Two writers would share one parameter.
+
+## Animation switches in the Inspector
+
+| Component | Setting | What it controls |
+| --- | --- | --- |
+| Character | **Character Animator** | Which Animator receives the values |
+| Character | **Use Default Mecanim** | Off stops the character and ability parameters |
+| Character | **Disable Animator Logs** | On hides Unity's warnings, so a typo is silent |
+| Character | **Run Animator Sanity Checks** | Writes only parameters it found at start; leave off |
+| Character Handle Weapon | **Automatically Bind Animator** | Sends weapon values to the character's Animator |
+| Character Handle Weapon | **Auto IK** | Connects Weapon IK to the equipped weapon |
+| Weapon | **Weapon Animation ID** | The number behind `WeaponEquippedID` |
+| Weapon | **Animators** | Extra Animators that receive this weapon's values |
+| Health | **Target Animator** | Where `Damage`, `Death` and `Health` go |
+| Health | **Disable Model On Death** | Hides the **Model** at once, death clip included |

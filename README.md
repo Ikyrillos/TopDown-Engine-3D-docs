@@ -1,8 +1,18 @@
-# TopDown Engine 3D: Modular Build Guide (unofficial)
+# Unofficial Package Guides
 
-A tutorial site that takes a reader from an empty Unity scene to a character that equips a weapon and does damage, one small module at a time. Built with [Astro Starlight](https://starlight.astro.build/).
+A tutorial site with one guide for each package. The home page shows the packages as a grid. Built with [Astro Starlight](https://starlight.astro.build/).
+
+The first guide is **TopDown Engine 3D** (`/tde/`). It takes a reader from an empty Unity scene to a character that equips a weapon and does damage, one small module at a time. The rest of this file is about that guide, unless it says otherwise.
 
 This is an independent project. It is not affiliated with or endorsed by More Mountains, the makers of TopDown Engine.
+
+## Adding a package
+
+1. Add an entry to `src/data/packages.ts`. This makes its card on the home page and its footer note.
+2. Put its pages in `src/content/docs/<slug>/`, with an `index.mdx` as its overview.
+3. Add its pages to the sidebar in `astro.config.mjs`. The sidebar is shared by all pages and holds only TopDown Engine 3D now, so split it by package when you add the second one.
+
+The components `ModuleHeader`, `Checkpoint`, `Sources`, `ProgressTracker` and `ShortestPath` still assume TopDown Engine: module ids, source links and saved progress would clash. Adapt them before another package uses them.
 
 ## Status
 
@@ -58,11 +68,12 @@ Version 1 is 3D only. 2D, enemy AI, multiplayer, accounts, comments, a CMS and t
 ```
 astro.config.mjs           Site title, sidebar, fonts
 src/
-  content/docs/            One .mdx file per module, grouped by category
+  content/docs/index.mdx   Home page: the package grid
+  content/docs/tde/        One .mdx file per module, grouped by category
     reference/             Glossary, values sheet, animation helpers
   components/              Module header, checkpoint, quiz, prediction, calculators
     diagrams/              Diagrams used inside modules
-  data/                    Recall questions, spot-the-mistake examples, weapon animation sets
+  data/                    Package list, recall questions, spot-the-mistake examples, weapon animation sets
   lib/                     Firing-range timing model, isometric drawing helpers
   styles/custom.css        Theme, layout and print styles
   assets/                  Screenshots and clips, grouped by module id
@@ -71,7 +82,7 @@ tests/                     Run with npm test
 
 ## Writing a module
 
-Each page follows the same order: `ModuleHeader`, recall questions (where used), **The idea**, diagram, steps, spot the mistake (where used), verification check, common failures, your turn (where used), official source, next module. After each block of steps, add a value snapshot of what that block changed. Copy an existing page such as `src/content/docs/weapons/melee-weapon.mdx`.
+Each page follows the same order: `ModuleHeader`, recall questions (where used), **The idea**, diagram, steps, spot the mistake (where used), verification check, common failures, your turn (where used), official source, next module. After each block of steps, add a value snapshot of what that block changed. Copy an existing page such as `src/content/docs/tde/weapons/melee-weapon.mdx`.
 
 When you add or renumber a module, update the places that list modules:
 
@@ -82,7 +93,7 @@ When you add or renumber a module, update the places that list modules:
 - the `NextModule` cards on neighbouring pages
 - `src/components/ShortestPath.astro` and `shortestIds` in the learning map, if it is on the first-hit path
 
-If you change a value readers type into Unity, also update `src/content/docs/reference/values.mdx` and any quiz question or prediction that mentions it.
+If you change a value readers type into Unity, also update `src/content/docs/tde/reference/values.mdx` and any quiz question or prediction that mentions it.
 
 ### Value snapshots
 
@@ -99,7 +110,7 @@ Many readers are still learning English. Use short sentences, one action in each
 
 ### Wording
 
-Use the words in the [glossary](src/content/docs/reference/glossary.mdx). `npm test` fails if a page uses a word the glossary lists under "Not:".
+Use the words in the [glossary](src/content/docs/tde/reference/glossary.mdx). `npm test` fails if a page uses a word the glossary lists under "Not:".
 
 ### Recall questions and predictions
 
@@ -130,7 +141,7 @@ Verification check boxes are stored in `localStorage` as `tde-guide-v1:<module i
 2. Fix any step that did not match.
 3. Save a screenshot or clip in `src/assets/<module id>/` and replace the page's `Capture Slot` box with it.
 4. On the page's `ModuleHeader`, set `verifiedDate` to the date and `engineVersion` to the Unity and TopDown Engine versions you used. Use `verifiedNote` if the page changed after the test, and say what was not checked.
-5. Update the "not yet run in Unity" notes on the home page, the values sheet and, for 2.3, the module itself.
+5. Update the "not yet run in Unity" notes on the guide's overview page, the values sheet and, for 2.3, the module itself.
 
 ## Content rules
 

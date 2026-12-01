@@ -1,0 +1,117 @@
+---
+// Home page: one card for each package guide.
+import { getCollection } from 'astro:content';
+import { packages } from '../data/packages';
+
+// Module pages only: a package's overview and reference pages are not modules.
+const pages = await getCollection('docs');
+const moduleCount = (slug: string) =>
+  pages.filter((p) => p.id.startsWith(`${slug}/`) && !p.id.startsWith(`${slug}/reference/`)).length;
+---
+
+<ul class="tde-packages not-content">
+  {packages.map((pkg) => (
+    <li>
+      <a class="tde-package" href={`/${pkg.slug}/`}>
+        <span class="tde-package-tile" aria-hidden="true">{pkg.short}</span>
+        <span class="tde-package-name">{pkg.name}</span>
+        <span class="tde-package-summary">{pkg.summary}</span>
+        <span class="tde-package-facts">{moduleCount(pkg.slug)} modules · {pkg.versions}</span>
+        <span class="tde-package-status">{pkg.status}</span>
+      </a>
+    </li>
+  ))}
+  <li class="tde-package-soon">More guides will appear here.</li>
+</ul>
+
+<style>
+  .tde-packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tde-packages li {
+    display: flex;
+    margin: 0;
+  }
+
+  .tde-package {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    background: var(--tde-card-bg);
+    border: 1px solid var(--tde-border-strong);
+    border-radius: 0.75rem;
+    color: var(--tde-text);
+    text-decoration: none;
+    transition: border-color 160ms var(--tde-ease-out);
+  }
+
+  .tde-package-tile {
+    display: grid;
+    place-items: center;
+    min-width: 3.25rem;
+    height: 3.25rem;
+    padding: 0 0.5rem;
+    border-radius: 0.6rem;
+    background: var(--tde-blue-bg);
+    border: 1px solid var(--tde-blue-border);
+    color: var(--tde-blue-text);
+    font-family: var(--sl-font-mono);
+    font-weight: 700;
+  }
+
+  .tde-package-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .tde-package-summary {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-package-facts {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--tde-text-muted);
+  }
+
+  .tde-package-status {
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--tde-amber-bg);
+    border: 1px solid var(--tde-amber-border);
+    color: var(--tde-amber-text);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .tde-package-soon {
+    align-items: center;
+    justify-content: center;
+    min-height: 10rem;
+    padding: 1.25rem;
+    border: 1px dashed var(--tde-border-strong);
+    border-radius: 0.75rem;
+    color: var(--tde-text-muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tde-package:hover {
+      border-color: var(--sl-color-accent);
+    }
+  }
+</style>
