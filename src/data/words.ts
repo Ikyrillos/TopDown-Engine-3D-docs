@@ -66,6 +66,7 @@ export const words: Record<string, [word: string, meaning: string]> = {
   range: ['Range', 'How far a shot can reach.'],
   recoil: ['Recoil', 'The push backwards when a gun fires.'],
   reload: ['Reload', 'To fill the gun with bullets again.'],
+  reticle: ['Reticle (crosshair)', 'The small mark that shows where you are aiming.'],
   rig: ['Rig', 'The skeleton inside a 3D character that makes it able to move.'],
   root: ['Root', 'The top object. All the other parts are inside it.'],
   scene: ['Scene', 'One level or screen of your game.'],

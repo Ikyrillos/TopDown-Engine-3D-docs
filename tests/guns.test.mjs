@@ -16,6 +16,15 @@ function value(text, field, owner) {
   return hit[1];
 }
 
+// the crosshair drawing uses the same bar numbers as the table the reader types from
+const crosshair = read('weapons/crosshair');
+const crosshairDrawing = readFileSync(new URL('../src/components/diagrams/CrosshairDiagram.astro', import.meta.url), 'utf8');
+const drawnBars = [...crosshairDrawing.matchAll(/\{ name: '(\w+)', x: (-?\d+), y: (-?\d+), w: (\d+), h: (\d+) \}/g)];
+assert.equal(drawnBars.length, 4, 'the crosshair drawing needs four bars');
+for (const [, name, x, y, w, h] of drawnBars) {
+  assert.ok(crosshair.includes(`| \`${name}\` | ${x} | ${y} | ${w} | ${h} |`), `crosshair table and drawing differ for ${name}`);
+}
+
 const sheet = read('reference/values');
 const cells = (name) => {
   const line = sheet.split('\n').find((l) => l.startsWith(`| ${name} |`));

@@ -61,6 +61,7 @@ export default defineConfig({
             { label: '2.9 Sniper Rifle', slug: 'weapons/sniper-rifle' },
             { label: '2.10 Rocket Launcher', slug: 'weapons/rocket-launcher' },
             { label: '2.11 Grenade Launcher', slug: 'weapons/grenade-launcher' },
+            { label: '2.12 Crosshair', slug: 'weapons/crosshair' },
           ],
         },
         {

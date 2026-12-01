@@ -1,0 +1,161 @@
+---
+// The drawings for module 2.12. The bar numbers are the same ones the page tells readers to type.
+export interface Props {
+  kind: 'build' | 'height' | 'center';
+}
+
+const { kind } = Astro.props;
+
+// Rect Transform values: position from the middle (y goes up), then width and height.
+const BARS = [
+  { name: 'Top', x: 0, y: 16, w: 4, h: 14 },
+  { name: 'Bottom', x: 0, y: -16, w: 4, h: 14 },
+  { name: 'Left', x: -16, y: 0, w: 14, h: 4 },
+  { name: 'Right', x: 16, y: 0, w: 14, h: 4 },
+];
+const SIZE = 48;
+const zoom = 4;
+const mid = 110;
+const bars = BARS.map((bar) => ({
+  ...bar,
+  left: mid + (bar.x - bar.w / 2) * zoom,
+  top: mid - (bar.y + bar.h / 2) * zoom,
+}));
+
+const labels: Record<Props['kind'], string> = {
+  build: `The crosshair, drawn 4 times bigger. Four small white bars inside a ${SIZE} by ${SIZE} box, with an empty middle so you can see the target.`,
+  height: 'Seen from the side. The engine aims at the place where your mouse crosses an invisible flat sheet at the height of your gun. Bullets fly flat along it.',
+  center: 'Seen from above. With Owner, the bullet flies beside the crosshair. With Weapon, it flies through the crosshair.',
+};
+const height = { build: 224, height: 222, center: 196 };
+const uid = `cross-${kind}`;
+---
+
+<figure class="tde-cross not-content" aria-label={labels[kind]}>
+  <svg viewBox={`0 0 420 ${height[kind]}`} role="img" aria-label={labels[kind]}>
+    <defs>
+      <marker id={`${uid}-head`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
+      </marker>
+    </defs>
+
+    {kind === 'build' && (
+      <g>
+        <rect class="box" x={mid - (SIZE / 2) * zoom} y={mid - (SIZE / 2) * zoom} width={SIZE * zoom} height={SIZE * zoom} />
+        {bars.map((bar) => (
+          <rect class="piece" x={bar.left} y={bar.top} width={bar.w * zoom} height={bar.h * zoom} />
+        ))}
+        <circle class="centre" cx={mid} cy={mid} r="2.5" />
+        <text x="226" y="34" class="strong">BasicCrosshair</text>
+        <text x="226" y="52" class="small muted">box {SIZE} × {SIZE}</text>
+        {bars.map((bar, index) => (
+          <g>
+            <text x="226" y={88 + index * 34}>{bar.name}</text>
+            <text x="296" y={88 + index * 34} class="small">at ({bar.x}, {bar.y})</text>
+            <text x="368" y={88 + index * 34} class="small muted">{bar.w} × {bar.h}</text>
+          </g>
+        ))}
+      </g>
+    )}
+
+    {kind === 'height' && (
+      <g>
+        <line class="floor" x1="12" y1="186" x2="408" y2="186" />
+        <text x="14" y="206" class="small muted">floor</text>
+        <line class="sheet" x1="12" y1="116" x2="408" y2="116" />
+        <text x="300" y="108" class="small">flat sheet, gun height</text>
+        <circle class="you" cx="46" cy="104" r="14" />
+        <path class="body" d="M 46 118 V 160 M 46 160 L 34 186 M 46 160 L 58 186" />
+        <path class="gun" d="M 46 130 L 72 116 L 90 116" />
+        <rect class="cam" x="92" y="14" width="30" height="20" rx="4" />
+        <text x="130" y="29">camera</text>
+        <line class="ray" x1="118" y1="34" x2="332" y2="186" />
+        <text x="190" y="66" class="small">line through your mouse</text>
+        <line class="bullet" marker-end={`url(#${uid}-head)`} x1="96" y1="116" x2="224" y2="116" />
+        <circle class="hit" cx="233.4" cy="116" r="7" />
+        <text x="238" y="140" class="ok" text-anchor="end">the engine aims here</text>
+        <circle class="miss" cx="332" cy="186" r="5" />
+        <text x="404" y="206" class="warn" text-anchor="end">not at this spot on the floor</text>
+      </g>
+    )}
+
+    {kind === 'center' && (
+      <g>
+        {[
+          { at: 0, title: 'Aim Center: Owner', note: 'passes beside', end: { x: 196, y: 126 }, tone: 'bad' },
+          { at: 214, title: 'Aim Center: Weapon', note: 'goes through', end: { x: 196, y: 82 }, tone: 'good' },
+        ].map((panel) => (
+          <g transform={`translate(${panel.at} 0)`}>
+            <rect class={`panel ${panel.tone}`} x="4" y="4" width="198" height="188" rx="8" />
+            <text x="103" y="26" text-anchor="middle" class="strong">{panel.title}</text>
+            <circle class="you" cx="38" cy="94" r="17" />
+            <path class="gun" d="M 38 126 L 68 126" />
+            <line class="guide" x1="38" y1="94" x2="160" y2="94" />
+            <circle class="hit" cx="160" cy="94" r="9" />
+            <path class="hit" d="M 160 79 V 85 M 160 103 V 109 M 145 94 H 151 M 169 94 H 175" />
+            <line class={`bullet ${panel.tone}`} marker-end={`url(#${uid}-head)`} x1="70" y1="126" x2={panel.end.x} y2={panel.end.y} />
+            <text x="38" y="68" text-anchor="middle" class="small">you</text>
+            <text x="54" y="146" text-anchor="middle" class="small">gun</text>
+            <text x="103" y="176" text-anchor="middle" class={panel.tone === 'good' ? 'ok' : 'warn'}>{panel.note}</text>
+          </g>
+        ))}
+      </g>
+    )}
+  </svg>
+  <figcaption>{labels[kind]}</figcaption>
+</figure>
+
+<style>
+  .tde-cross {
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .tde-cross svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 34rem;
+    border: 1px solid var(--tde-border);
+    border-radius: 0.6rem;
+    background: var(--tde-card-bg);
+  }
+
+  .tde-cross text {
+    fill: var(--tde-text);
+    font-family: var(--sl-font);
+    font-size: 13px;
+  }
+
+  .tde-cross text.muted { fill: var(--tde-text-muted); }
+  .tde-cross text.small { font-size: 11.5px; }
+  .tde-cross text.strong { font-weight: 700; }
+  .tde-cross text.ok { fill: var(--tde-green-text); font-weight: 700; }
+  .tde-cross text.warn { fill: var(--tde-red-text); font-weight: 700; }
+
+  .box { fill: #374151; stroke: var(--tde-border-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .piece { fill: #fff; }
+  .centre { fill: #f87171; }
+
+  .floor { stroke: var(--tde-border-strong); stroke-width: 4; }
+  .sheet { stroke: var(--tde-blue-text); stroke-width: 2; stroke-dasharray: 7 5; }
+  .you { fill: var(--tde-blue-bg); stroke: var(--tde-blue-text); stroke-width: 2; }
+  .body { fill: none; stroke: var(--tde-blue-text); stroke-width: 3; stroke-linecap: round; }
+  .gun { fill: none; stroke: var(--tde-text); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .cam { fill: var(--tde-card-bg-alt); stroke: var(--tde-border-strong); stroke-width: 2; }
+  .ray { stroke: var(--tde-text-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .guide { stroke: var(--tde-text-muted); stroke-width: 1; stroke-dasharray: 3 4; }
+  .bullet { stroke: var(--tde-amber-text); stroke-width: 3; fill: none; }
+  .bullet.bad { stroke: var(--tde-red-text); }
+  .bullet.good { stroke: var(--tde-green-text); }
+  .hit { fill: none; stroke: var(--tde-green-text); stroke-width: 2.5; }
+  .miss { fill: var(--tde-red-text); }
+  .panel { fill: none; stroke-width: 1.5; }
+  .panel.bad { stroke: var(--tde-red-border); }
+  .panel.good { stroke: var(--tde-green-border); }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--tde-text-muted);
+  }
+</style>
