@@ -1,33 +1,23 @@
 ---
-// The drawings for module 2.12. The bar numbers are the same ones the page tells readers to type.
+// The drawings for module 2.12. 'build' shows the same picture file that readers download.
 export interface Props {
   kind: 'build' | 'height' | 'center';
 }
 
 const { kind } = Astro.props;
 
-// Rect Transform values: position from the middle (y goes up), then width and height.
-const BARS = [
-  { name: 'Top', x: 0, y: 16, w: 4, h: 14 },
-  { name: 'Bottom', x: 0, y: -16, w: 4, h: 14 },
-  { name: 'Left', x: -16, y: 0, w: 14, h: 4 },
-  { name: 'Right', x: 16, y: 0, w: 14, h: 4 },
-];
+// the Width and Height the page tells readers to type, drawn 3 times bigger
 const SIZE = 48;
-const zoom = 4;
+const zoom = 3;
 const mid = 110;
-const bars = BARS.map((bar) => ({
-  ...bar,
-  left: mid + (bar.x - bar.w / 2) * zoom,
-  top: mid - (bar.y + bar.h / 2) * zoom,
-}));
+const box = SIZE * zoom;
 
 const labels: Record<Props['kind'], string> = {
-  build: `The crosshair, drawn 4 times bigger. Four small white bars inside a ${SIZE} by ${SIZE} box, with an empty middle so you can see the target.`,
+  build: `One picture in a ${SIZE} by ${SIZE} box, drawn ${zoom} times bigger. The middle of the box is the place you aim.`,
   height: 'Seen from the side. The engine aims at the place where your mouse crosses an invisible flat sheet at the height of your gun. Bullets fly flat along it.',
   center: 'Seen from above. With Owner, the bullet flies beside the crosshair. With Weapon, it flies through the crosshair.',
 };
-const height = { build: 224, height: 222, center: 196 };
+const height = { build: 220, height: 222, center: 196 };
 const uid = `cross-${kind}`;
 ---
 
@@ -41,20 +31,15 @@ const uid = `cross-${kind}`;
 
     {kind === 'build' && (
       <g>
-        <rect class="box" x={mid - (SIZE / 2) * zoom} y={mid - (SIZE / 2) * zoom} width={SIZE * zoom} height={SIZE * zoom} />
-        {bars.map((bar) => (
-          <rect class="piece" x={bar.left} y={bar.top} width={bar.w * zoom} height={bar.h * zoom} />
-        ))}
-        <circle class="centre" cx={mid} cy={mid} r="2.5" />
-        <text x="226" y="34" class="strong">BasicCrosshair</text>
-        <text x="226" y="52" class="small muted">box {SIZE} × {SIZE}</text>
-        {bars.map((bar, index) => (
-          <g>
-            <text x="226" y={88 + index * 34}>{bar.name}</text>
-            <text x="296" y={88 + index * 34} class="small">at ({bar.x}, {bar.y})</text>
-            <text x="368" y={88 + index * 34} class="small muted">{bar.w} × {bar.h}</text>
-          </g>
-        ))}
+        <rect class="box" x={mid - box / 2} y={mid - box / 2} width={box} height={box} />
+        <image href="/downloads/guide-crosshair.png" x={mid - box / 2} y={mid - box / 2} width={box} height={box} />
+        <circle class="centre" cx={mid} cy={mid} r="3" />
+        <line class="pointer" x1={mid + 3} y1={mid - 3} x2="214" y2="56" />
+        <text x="220" y="52" class="strong">the middle:</text>
+        <text x="220" y="70">you aim here</text>
+        <text x="220" y="120">one Image,</text>
+        <text x="220" y="138">one picture</text>
+        <text x="220" y="180" class="small muted">box {SIZE} × {SIZE}</text>
       </g>
     )}
 
@@ -133,7 +118,7 @@ const uid = `cross-${kind}`;
   .tde-cross text.warn { fill: var(--tde-red-text); font-weight: 700; }
 
   .box { fill: #374151; stroke: var(--tde-border-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
-  .piece { fill: #fff; }
+  .pointer { stroke: var(--tde-text-muted); stroke-width: 1.25; }
   .centre { fill: #f87171; }
 
   .floor { stroke: var(--tde-border-strong); stroke-width: 4; }

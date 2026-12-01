@@ -27,7 +27,7 @@ import NextModule from '../../../components/NextModule.astro';
 
 Field names and behaviour on this page were checked against the TopDown Engine 5.1 scripts. The steps have **not** been run in the Unity Editor yet.
 
-<Words use={["reticle", "aim", "prefab", "component", "inspector"]} />
+<Words use={["reticle", "sprite", "aim", "prefab", "component", "inspector"]} />
 
 ## The idea
 
@@ -96,30 +96,30 @@ A screen crosshair needs a **Canvas** to be drawn on. A Canvas is Unity’s flat
 
 ## Part 2: Build the crosshair
 
-You make it from four small white bars. A Unity **Image** with no picture draws as a plain white box, so you need no image file.
+A crosshair is **one picture** on the screen: one Unity **Image** that shows one picture file.
+
+<a class="tde-picture-download not-content" href="/downloads/guide-crosshair.png" download>
+  <img src="/downloads/guide-crosshair.png" alt="A white crosshair with a dark edge: four short lines around a small dot." width="96" height="96" />
+  <span>Download guide-crosshair.png</span>
+</a>
+
+This guide drew that picture, and you may use it in your game. You can use your own instead: a **PNG with a see-through background**, from a source whose licence allows it.
 
 <CrosshairDiagram kind="build" />
 
 <Steps>
 
-1. Right-click `Canvas` → **Create Empty**. Name it `BasicCrosshair`. Set its **Width** and **Height** to `48`.
+1. Drag the picture file into `Assets/_Guide/Sprites/` in Unity. Make the folder if you do not have it.
 
-2. Right-click `BasicCrosshair` and add an **Image** (under **UI**). Name it `Top`.
+2. Click the picture in the **Project** window. In the **Inspector**, change **Texture Type** to `Sprite (2D and UI)`. Check that **Sprite Mode** is `Single`. Click **Apply**.
 
-3. Do this three more times. Name them `Bottom`, `Left` and `Right`.
+3. Right-click `Canvas` → **UI → Image**. Name it `BasicCrosshair`.
 
-4. Set the position and size of each bar from the table. All numbers are in its **Rect Transform**.
+4. In its **Image** component, drag the picture into **Source Image**.
 
-   | Object | Pos X | Pos Y | Width | Height |
-   | --- | --- | --- | --- | --- |
-   | `Top` | 0 | 16 | 4 | 14 |
-   | `Bottom` | 0 | -16 | 4 | 14 |
-   | `Left` | -16 | 0 | 14 | 4 |
-   | `Right` | 16 | 0 | 14 | 4 |
+5. Change the other values in the box below. Do **not** click **Set Native Size**: it makes the crosshair as big as the file, which is `128`.
 
-5. Select all four bars together. In **Image**, untick **Raycast Target**. Then the crosshair never gets in the way of clicks on buttons.
-
-6. Select `BasicCrosshair`, the **top object**. Add the component **MMUIFollowMouse**. Type that name, with no spaces, in the **Add Component** search box.
+6. Add the component **MMUIFollowMouse** to `BasicCrosshair`. Type that name, with no spaces, in the **Add Component** search box.
 
 7. Drag `BasicCrosshair` into `Assets/_Guide/Prefabs/` to make a prefab. Then **delete it from the Canvas**. The weapon makes its own copy when you equip it.
 
@@ -128,7 +128,21 @@ You make it from four small white bars. A Unity **Image** with no picture draws 
 **Values you changed**
 
 <UnityInspector
-  objectName="BasicCrosshair (the top object)"
+  objectName="guide-crosshair (the picture file)"
+  caption="This is not a component you add. These boxes appear in the Inspector when you click the picture file. Click Apply after you change them."
+  components={[
+    {
+      builtIn: 'Texture Import Settings',
+      fields: [
+        { name: 'Texture Type', from: 'Default', to: 'Sprite (2D and UI)' },
+        { name: 'Sprite Mode', from: 'Single', to: 'Single' },
+      ],
+    },
+  ]}
+/>
+
+<UnityInspector
+  objectName="BasicCrosshair"
   caption="Set the size with Width and Height. The engine sets Scale back to 1."
   components={[
     {
@@ -138,24 +152,22 @@ You make it from four small white bars. A Unity **Image** with no picture draws 
         { name: 'Height', from: '100', to: '48' },
       ],
     },
-  ]}
-/>
-
-<UnityInspector
-  objectName="Top, Bottom, Left and Right"
-  components={[
     {
       builtIn: 'Image',
-      fields: [{ name: 'Raycast Target', from: 'On', to: 'Off' }],
+      fields: [
+        { name: 'Source Image', from: 'None', to: 'guide-crosshair' },
+        { name: 'Raycast Target', from: 'On', to: 'Off', why: 'So it never gets in the way of clicks on buttons.' },
+        { name: 'Preserve Aspect', from: 'Off', to: 'On', why: 'The picture is never stretched.' },
+      ],
     },
   ]}
 />
 
-:::note[Why the top object needs MMUIFollowMouse]
+:::note[Why it needs MMUIFollowMouse]
 For a `UI` crosshair, the engine only puts a copy on your canvas. It does **not** move it. **MMUIFollowMouse** is the part that moves it with your mouse.
 :::
 
-If the white is hard to see on your floor, change **Color** on the four Images.
+The **middle** of the picture is the place you aim. If you use your own picture, keep the mark in its middle. To change the colour, change **Color** on the Image. The dark edge of this picture stays dark.
 
 ## Part 3: Give it to the weapon
 
@@ -252,12 +264,15 @@ This part is optional. A `Scene` mark needs **no Canvas** and no GUI Manager.
 <Steps>
 
 1. Make an empty GameObject named `AimMark`.
-2. Add a child **Quad** (**GameObject → 3D Object → Quad**). Set its **Rotation** to `(90, 0, 0)` so it lies flat, and its **Scale** to `(0.3, 0.3, 0.3)`.
-3. **Remove the Quad’s collider**, so bullets cannot hit the mark. Give it a bright material.
-4. Save `AimMark` as a prefab and delete it from the scene.
-5. On a copy of your gun, set **Reticle Type** to `Scene`, drag `AimMark` into **Reticle**, and pick one row from the table.
+2. Right-click it → **Create Empty** to make a child. Name the child `Picture`.
+3. On `Picture`, add a **Sprite Renderer** and drag the same crosshair picture into **Sprite**.
+4. Still on `Picture`, set **Rotation** to `(90, 0, 0)` so it lies flat, and **Scale** to `(0.5, 0.5, 0.5)`.
+5. Save `AimMark` as a prefab and delete it from the scene.
+6. On a copy of your gun, set **Reticle Type** to `Scene`, drag `AimMark` into **Reticle**, and pick one row from the table.
 
 </Steps>
+
+Turn the **child**, not the top object. With **Rotate Reticle** off, the engine sets the top object’s rotation back to zero all the time.
 
 | You want | Reticle At Mouse Position | Reticle Distance |
 | --- | --- | --- |
@@ -303,9 +318,24 @@ In both rows the mark floats at the height of your gun, not on the floor. That i
       fix: "Delete BasicCrosshair from the Canvas. Keep the prefab. The weapon makes its own copy."
     },
     {
+      symptom: "You cannot drag the picture into Source Image.",
+      cause: "The picture is still imported as an ordinary texture.",
+      fix: "Click the picture, set Texture Type to Sprite (2D and UI), and click Apply."
+    },
+    {
+      symptom: "The crosshair is a plain white square.",
+      cause: "Source Image is empty.",
+      fix: "Open BasicCrosshair.prefab and drag the picture into Source Image."
+    },
+    {
+      symptom: "A coloured or white box shows around the crosshair.",
+      cause: "Your own picture has no see-through background.",
+      fix: "Use a PNG with a see-through background, or the picture from this page."
+    },
+    {
       symptom: "The crosshair appears but does not move.",
-      cause: "The top object of the crosshair prefab has no MMUIFollowMouse.",
-      fix: "Open BasicCrosshair.prefab and add MMUIFollowMouse to the top object, not to a bar."
+      cause: "The crosshair prefab has no MMUIFollowMouse.",
+      fix: "Open BasicCrosshair.prefab and add MMUIFollowMouse to it."
     },
     {
       symptom: "No crosshair at all, but the mouse arrow is gone.",
@@ -320,7 +350,7 @@ In both rows the mark floats at the height of your gun, not on the floor. That i
     {
       symptom: "The crosshair stays the same size when you change its Scale.",
       cause: "The engine sets the top object's Scale to 1 when it makes the copy.",
-      fix: "Change Width, Height and the bar sizes instead."
+      fix: "Change Width and Height instead."
     },
     {
       symptom: "The Console fills with input errors after you add the Canvas.",
@@ -342,8 +372,8 @@ The shotgun needs a different crosshair from the pistol: a wider one, because it
 <details>
 <summary>Compare with one answer</summary>
 
-- Copy `BasicCrosshair` with **Ctrl+D** and name it `ShotgunCrosshair`.
-- Move the bars out: `Pos` from `16` to `28`. Keep the minus signs. Set **Width** and **Height** of the top object to `72`.
+- Copy `BasicCrosshair.prefab` with **Ctrl+D** and name the copy `ShotgunCrosshair`.
+- Set its **Width** and **Height** to `72`. The picture grows with them. You can also change **Color**, or use a different picture, such as a ring.
 - On the shotgun: **Weapon Aim 3D** with **Aim Control** `Mouse`, **Reticle Type** `UI`, **Reticle** `ShotgunCrosshair`.
 
 This crosshair is only a picture. It does not show the exact spread.

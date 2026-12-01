@@ -540,6 +540,26 @@
   color: var(--tde-text);
 }
 
+/* A picture the reader downloads: white art, so it sits on a dark tile in both themes */
+.tde-picture-download {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1rem;
+  padding: 1rem 1.25rem 0.75rem;
+  border: 1px solid var(--tde-border-strong);
+  border-radius: 0.65rem;
+  background: #374151;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.tde-picture-download img {
+  width: 96px;
+  height: 96px;
+}
+
 /* Global reduced motion safeguard */
 @media (prefers-reduced-motion: reduce) {
   .iso-line[data-flow],

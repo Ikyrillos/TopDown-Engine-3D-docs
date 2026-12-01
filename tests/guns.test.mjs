@@ -16,14 +16,18 @@ function value(text, field, owner) {
   return hit[1];
 }
 
-// the crosshair drawing uses the same bar numbers as the table the reader types from
+// the crosshair page and its drawing show a picture that really ships with the site
 const crosshair = read('weapons/crosshair');
 const crosshairDrawing = readFileSync(new URL('../src/components/diagrams/CrosshairDiagram.astro', import.meta.url), 'utf8');
-const drawnBars = [...crosshairDrawing.matchAll(/\{ name: '(\w+)', x: (-?\d+), y: (-?\d+), w: (\d+), h: (\d+) \}/g)];
-assert.equal(drawnBars.length, 4, 'the crosshair drawing needs four bars');
-for (const [, name, x, y, w, h] of drawnBars) {
-  assert.ok(crosshair.includes(`| \`${name}\` | ${x} | ${y} | ${w} | ${h} |`), `crosshair table and drawing differ for ${name}`);
-}
+const picturePath = '/downloads/guide-crosshair.png';
+assert.ok(crosshair.includes(`href="${picturePath}" download`), 'the crosshair page must offer the picture');
+assert.ok(crosshairDrawing.includes(`href="${picturePath}"`), 'the drawing must show the same picture');
+const picture = readFileSync(new URL(`../public${picturePath}`, import.meta.url));
+assert.equal(picture.toString('latin1', 1, 4), 'PNG');
+assert.equal(picture.readUInt32BE(16), picture.readUInt32BE(20), 'the crosshair picture must be square');
+assert.equal(picture[25], 6, 'the crosshair picture needs a see-through background (RGBA)');
+// the size in the drawing is the size the reader types
+assert.equal(value(crosshair, 'Width', 'BasicCrosshair'), crosshairDrawing.match(/const SIZE = (\d+)/)[1]);
 
 const sheet = read('reference/values');
 const cells = (name) => {
